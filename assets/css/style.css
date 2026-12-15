@@ -609,17 +609,18 @@ main { padding-bottom: 4rem; }
   flex-direction: column;
 }
 
-/* My name is the one heading set in the body typeface, semi-bold: the
-   classic look of a personal page. The negative margin removes the empty
-   space that the line box leaves above the capital letters, so the top
-   of the letters is level with the top edge of the photo. */
+/* My name, in the same Times as the other titles. Times only comes in
+   regular and bold, and bold was too heavy, so a thin outline in the text
+   colour thickens the regular letters a little: a weight in between.
+   The negative margin removes the empty space that the line box leaves
+   above the capital letters, so the top of the letters is level with the
+   top edge of the photo. */
 .intro h1 {
-  margin-top: -0.5rem;
+  margin-top: -0.53rem;
   margin-bottom: 0.3rem;
-  font-family: var(--site-font);
-  font-size: 2.125rem;
-  font-weight: 600;
-  color: var(--site-ink);
+  font-size: 2.25rem;
+  font-weight: 400;
+  -webkit-text-stroke: 0.45px currentColor;
 }
 
 .intro-role {
