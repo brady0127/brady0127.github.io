@@ -8,8 +8,8 @@
   here). The other pages live in /pages, shared files live in /assets.
 
   Blocks on this page, top to bottom:
-    Header (navbar)  ->  Hero  ->  Research interests  ->  News
-    ->  Education  ->  Explore (links to the other pages)  ->  Footer
+    Header (navbar)  ->  Intro (photo + bio)  ->  Research interests
+    ->  News  ->  Selected publications  ->  Education  ->  Footer
 -->
 <head>
   <meta charset="UTF-8">
@@ -21,10 +21,10 @@
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
-  <!-- Google Fonts: Newsreader for headings, Inter for body text -->
+  <!-- Google Fonts: Source Sans 3, one family for the whole site -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap">
 
   <!-- Bootstrap 5.3 (grid + components) and Bootstrap Icons, both from the CDN -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
@@ -32,6 +32,10 @@
 
   <!-- my own stylesheet goes LAST so it can override Bootstrap -->
   <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Tiny script that picks light or dark BEFORE the page is drawn, so a
+       dark-mode visitor never sees a white flash. It has to be in <head>. -->
+  <script src="assets/js/theme.js"></script>
 </head>
 
 <body>
@@ -48,14 +52,29 @@
     <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
       <div class="container">
 
-        <a class="navbar-brand site-brand" href="index.html">Bin Zhang</a>
+        <!-- My name in Chinese and English is the logo. main.js types it out
+             letter by letter; the aria-label gives screen readers the plain
+             name so they do not read half-typed text. -->
+        <a class="navbar-brand site-brand" href="index.html" aria-label="Bin Zhang, home page">
+          <span class="brand-text" id="brandText">张斌 | Bin Zhang</span>
+        </a>
 
-        <!-- hamburger button, Bootstrap only shows it below the lg breakpoint -->
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#mainMenu" aria-controls="mainMenu"
-                aria-expanded="false" aria-label="Open or close the menu">
-          <span class="navbar-toggler-icon"></span>
-        </button>
+        <!-- These two buttons stay visible on phones (they are outside the
+             collapsing menu). order-lg-last moves them to the far right
+             on desktop, after the links. -->
+        <div class="header-tools order-lg-last">
+          <!-- light / dark switch, see block 1 in main.js -->
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
+            <i class="bi bi-moon" aria-hidden="true"></i>
+          </button>
+
+          <!-- hamburger button, Bootstrap only shows it below the lg breakpoint -->
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#mainMenu" aria-controls="mainMenu"
+                  aria-expanded="false" aria-label="Open or close the menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
 
         <!-- ms-auto pushes the links to the right, as drawn in my proposal -->
         <div class="collapse navbar-collapse" id="mainMenu">
@@ -80,125 +99,103 @@
 
   <main id="main">
 
-    <!-- ==================== Hero Start ==================== -->
-    <!-- First screen: who I am in a few lines. Text on the left (7 of 12
-         columns), portrait on the right (5 columns). On phones the columns
-         stack and the text comes first because it is first in the HTML. -->
-    <section class="hero" aria-labelledby="heroTitle">
+    <!-- ==================== Intro Start ==================== -->
+    <!-- First screen: photo on the left (4 of 12 columns), who I am on the
+         right (8 columns). Below the md breakpoint the two columns stack
+         and the photo is shown small above the text. -->
+    <section class="intro" aria-labelledby="introTitle">
       <div class="container">
-        <div class="row align-items-center g-5">
+        <div class="row g-4 g-lg-5">
 
-          <div class="col-lg-7">
+          <div class="col-md-4">
+            <!-- figure + figcaption: the caption belongs to the photo -->
+            <figure class="intro-photo">
+              <!-- TODO: swap in a real photo and describe it in the alt text -->
+              <img src="assets/img/portrait.svg" width="640" height="760"
+                   alt="Portrait of Bin Zhang (placeholder illustration)">
+              <figcaption>Montr&eacute;al, Canada</figcaption>
+            </figure>
+          </div>
+
+          <div class="col-md-8">
+            <!-- lang="zh" so a screen reader pronounces the two characters
+                 as Chinese instead of spelling them out -->
+            <h1 id="introTitle">Bin Zhang <span class="intro-alias" lang="zh">张斌</span></h1>
+
             <!-- TODO: replace the bracket placeholders with my real details -->
-            <p class="eyebrow">[Degree programme] &middot; McGill University</p>
-            <h1 id="heroTitle">Bin Zhang</h1>
-            <p class="hero-tagline">
-              [One sentence that says what I work on and why it matters.]
-            </p>
+            <p class="intro-role">[Degree programme] student, McGill University</p>
 
             <p>
-              Hello! I am a graduate student at
+              I am a graduate student at
               <a href="https://www.mcgill.ca/">McGill University</a> in
-              Montr&eacute;al. [Two or three sentences about my background:
-              what I study, who I work with, and what I did before.]
+              Montr&eacute;al, advised by [supervisor name]. [Two or three
+              sentences about my background: what I study, which group I am
+              in, and what I did before.]
             </p>
             <p>
-              [One or two sentences about what I am looking for right now, for
-              example research collaborations or internship opportunities.]
+              My research is about [one sentence that says what I work on
+              and why it matters]. [One sentence on the methods or data I
+              use most.]
+            </p>
+            <p>
+              [What I am looking for right now, for example: I am looking for
+              research collaborations and internships for summer 2027. The
+              best way to reach me is e-mail.]
             </p>
 
-            <!-- the two things most visitors want: the CV and the papers -->
-            <div class="d-flex flex-wrap gap-2 mt-4">
-              <a class="btn btn-accent" href="pages/cv.html">View my CV</a>
-              <a class="btn btn-outline-accent" href="pages/research.html">See my research</a>
-            </div>
-
-            <!-- Icon-only links. The icon font is decorative (aria-hidden),
-                 the real name of each link is the visually-hidden text. -->
-            <ul class="social-list">
+            <!-- The links most visitors come for. Each one has a word next
+                 to the icon, so the icon is decoration only (aria-hidden).
+                 TODO: put in my real address and profile links. -->
+            <ul class="contact-links">
               <li>
-                <!-- TODO: put my real address here -->
-                <a class="social-link" href="mailto:your.email@example.com">
-                  <i class="bi bi-envelope" aria-hidden="true"></i>
-                  <span class="visually-hidden">Send me an e-mail</span>
+                <a href="mailto:your.email@example.com">
+                  <i class="bi bi-envelope" aria-hidden="true"></i> Email
                 </a>
               </li>
               <li>
-                <a class="social-link" href="https://github.com/brady0127">
-                  <i class="bi bi-github" aria-hidden="true"></i>
-                  <span class="visually-hidden">My GitHub profile</span>
+                <a href="pages/cv.html">
+                  <i class="bi bi-file-earmark-text" aria-hidden="true"></i> CV
                 </a>
               </li>
               <li>
-                <!-- TODO: link to my own Scholar profile -->
-                <a class="social-link" href="https://scholar.google.com/">
-                  <i class="bi bi-mortarboard" aria-hidden="true"></i>
-                  <span class="visually-hidden">My Google Scholar profile</span>
+                <a href="https://scholar.google.com/">
+                  <i class="bi bi-mortarboard" aria-hidden="true"></i> Google Scholar
                 </a>
               </li>
               <li>
-                <!-- TODO: link to my own LinkedIn profile -->
-                <a class="social-link" href="https://www.linkedin.com/">
-                  <i class="bi bi-linkedin" aria-hidden="true"></i>
-                  <span class="visually-hidden">My LinkedIn profile</span>
+                <a href="https://github.com/brady0127">
+                  <i class="bi bi-github" aria-hidden="true"></i> GitHub
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/">
+                  <i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn
                 </a>
               </li>
             </ul>
           </div>
 
-          <div class="col-lg-5">
-            <!-- figure + figcaption: the caption belongs to the photo -->
-            <figure class="hero-portrait">
-              <!-- TODO: swap in a real photo and describe it in the alt text -->
-              <img src="assets/img/portrait.svg" width="640" height="760"
-                   alt="Portrait of Bin Zhang (placeholder illustration)">
-              <figcaption>
-                <i class="bi bi-geo-alt" aria-hidden="true"></i>
-                Montr&eacute;al, Canada
-              </figcaption>
-            </figure>
-          </div>
-
         </div>
       </div>
     </section>
-    <!-- ==================== Hero End ==================== -->
+    <!-- ==================== Intro End ==================== -->
 
 
     <!-- ==================== Research Interests Start ==================== -->
-    <!-- Three equal columns on desktop (col-md-4 x 3 = 12), one per row on
-         phones. Kept short: the details are on the Research page. -->
+    <!-- Kept to three lines on purpose: the details are on the Research
+         page. A plain list reads faster here than boxes would. -->
     <section class="section" id="interests" aria-labelledby="interestsTitle">
       <div class="container">
 
         <div class="section-head">
-          <p class="eyebrow">What I work on</p>
           <h2 id="interestsTitle">Research interests</h2>
         </div>
 
-        <div class="row g-4">
-          <div class="col-md-4">
-            <div class="interest">
-              <i class="bi bi-diagram-3 interest-icon" aria-hidden="true"></i>
-              <h3>[Interest one]</h3>
-              <p>[A short explanation of this topic in plain words, two lines at most.]</p>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="interest">
-              <i class="bi bi-search interest-icon" aria-hidden="true"></i>
-              <h3>[Interest two]</h3>
-              <p>[A short explanation of this topic in plain words, two lines at most.]</p>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="interest">
-              <i class="bi bi-bar-chart-line interest-icon" aria-hidden="true"></i>
-              <h3>[Interest three]</h3>
-              <p>[A short explanation of this topic in plain words, two lines at most.]</p>
-            </div>
-          </div>
-        </div>
+        <ul class="interest-list">
+          <li><strong>[Interest one]</strong> &ndash; [what the question is, in one plain sentence.]</li>
+          <li><strong>[Interest two]</strong> &ndash; [what the question is, in one plain sentence.]</li>
+          <li><strong>[Interest three]</strong> &ndash; [what the question is, in one plain sentence.]</li>
+        </ul>
 
       </div>
     </section>
@@ -206,62 +203,141 @@
 
 
     <!-- ==================== News Start ==================== -->
-    <!-- The "latest news" list from my proposal. Heading in a narrow left
-         column, list in a wide right column (4 + 8). -->
+    <!-- The "latest news" list from my proposal, newest first. -->
     <section class="section" id="news" aria-labelledby="newsTitle">
       <div class="container">
-        <div class="row g-4">
 
-          <div class="col-lg-4">
-            <div class="section-head">
-              <p class="eyebrow">Updates</p>
-              <h2 id="newsTitle">Latest news</h2>
-              <p class="text-soft">Newest first. The list scrolls if it gets long.</p>
-            </div>
-          </div>
-
-          <div class="col-lg-8">
-            <!-- tabindex="0" makes the scrolling box reachable with the
-                 keyboard, role + aria-label say what the box is -->
-            <div class="news-box" tabindex="0" role="region" aria-label="News list">
-              <!-- It is a list of items, so <ul>. Each date is a <time> with a
-                   machine readable datetime. To add news: copy one <li> to
-                   the top of the list. -->
-              <ul class="news-list">
-                <li class="news-item">
-                  <time class="news-date" datetime="2026-12">Dec 2026</time>
-                  <p>[News item: e.g. this website went live on GitHub Pages.]</p>
-                </li>
-                <li class="news-item">
-                  <time class="news-date" datetime="2026-10">Oct 2026</time>
-                  <p>[News item: e.g. a paper was accepted at a conference.]
-                     <a href="pages/research.html">See the publication list</a>.</p>
-                </li>
-                <li class="news-item">
-                  <time class="news-date" datetime="2026-09">Sep 2026</time>
-                  <p>[News item: e.g. started the second year of my programme.]</p>
-                </li>
-                <li class="news-item">
-                  <time class="news-date" datetime="2026-06">Jun 2026</time>
-                  <p>[News item: e.g. started a summer internship.]
-                     <a href="pages/projects.html">See my projects</a>.</p>
-                </li>
-                <li class="news-item">
-                  <time class="news-date" datetime="2026-03">Mar 2026</time>
-                  <p>[News item: e.g. gave a talk or presented a poster.]</p>
-                </li>
-                <li class="news-item">
-                  <time class="news-date" datetime="2025-09">Sep 2025</time>
-                  <p>[News item: e.g. joined McGill University.]</p>
-                </li>
-              </ul>
-            </div>
-          </div>
-
+        <div class="section-head">
+          <h2 id="newsTitle">News</h2>
         </div>
+
+        <!-- The box has a fixed height and scrolls when the list gets long.
+             tabindex="0" makes it reachable with the keyboard, role +
+             aria-label say what the box is. -->
+        <div class="news-box" tabindex="0" role="region" aria-label="News list">
+          <!-- It is a list of items, so <ul>. Each date is a <time> with a
+               machine readable datetime. To add news: copy one <li> to
+               the top of the list. -->
+          <ul class="news-list">
+            <li class="news-item">
+              <time class="news-date" datetime="2026-12">Dec 2026</time>
+              <p>[News item: e.g. this website went live on GitHub Pages.]</p>
+            </li>
+            <li class="news-item">
+              <time class="news-date" datetime="2026-10">Oct 2026</time>
+              <p>[News item: e.g. our paper was accepted at a conference.]</p>
+            </li>
+            <li class="news-item">
+              <time class="news-date" datetime="2026-09">Sep 2026</time>
+              <p>[News item: e.g. started the second year of my programme.]</p>
+            </li>
+            <li class="news-item">
+              <time class="news-date" datetime="2026-06">Jun 2026</time>
+              <p>[News item: e.g. started a summer internship at a company.]
+                 <a href="pages/projects.html">More on the Projects page</a>.</p>
+            </li>
+            <li class="news-item">
+              <time class="news-date" datetime="2026-03">Mar 2026</time>
+              <p>[News item: e.g. gave a talk or presented a poster.]</p>
+            </li>
+            <li class="news-item">
+              <time class="news-date" datetime="2025-12">Dec 2025</time>
+              <p>[News item: e.g. received a scholarship or an award.]</p>
+            </li>
+            <li class="news-item">
+              <time class="news-date" datetime="2025-09">Sep 2025</time>
+              <p>[News item: e.g. joined McGill University.]</p>
+            </li>
+          </ul>
+        </div>
+
       </div>
     </section>
     <!-- ==================== News End ==================== -->
+
+
+    <!-- ==================== Selected Publications Start ==================== -->
+    <!-- Two or three papers I want people to see first. The complete list,
+         with abstracts and BibTeX, is on the Research page. The entry uses
+         the same classes as on that page (.pub ...), so a paper looks the
+         same in both places: figure in 3 columns, text in 9.
+         TODO: replace the placeholder papers with my real ones. -->
+    <section class="section" id="papers" aria-labelledby="papersTitle">
+      <div class="container">
+
+        <div class="section-head">
+          <h2 id="papersTitle">Selected publications</h2>
+        </div>
+
+        <ul class="pub-list">
+
+          <li class="pub">
+            <article class="row g-3 g-md-4">
+              <div class="col-sm-4 col-md-3">
+                <!-- alt says what the figure shows, not "image of..." -->
+                <img class="pub-thumb" src="assets/img/paper-1.svg" width="600" height="400"
+                     alt="[Describe the key figure: e.g. diagram of the proposed model]">
+              </div>
+              <div class="col-sm-8 col-md-9">
+                <h3 class="pub-title">[Title of the first paper]</h3>
+                <!-- <strong> = this author is me -->
+                <p class="pub-authors"><strong>Bin Zhang</strong>, [Co-author], [Co-author]</p>
+                <p class="pub-meta">
+                  <span class="pub-venue">[Conference name and year]</span>
+                </p>
+                <ul class="link-row">
+                  <li>
+                    <!-- the hidden text makes each "Paper" link unique for
+                         screen readers -->
+                    <a class="btn btn-sm btn-line" href="https://arxiv.org/">
+                      Paper<span class="visually-hidden"> for [Title of the first paper]</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="btn btn-sm btn-line" href="https://github.com/brady0127">
+                      Code<span class="visually-hidden"> for [Title of the first paper]</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </li>
+
+          <li class="pub">
+            <article class="row g-3 g-md-4">
+              <div class="col-sm-4 col-md-3">
+                <img class="pub-thumb" src="assets/img/paper-3.svg" width="600" height="400"
+                     alt="[Describe the key figure: e.g. bar chart comparing six methods]">
+              </div>
+              <div class="col-sm-8 col-md-9">
+                <h3 class="pub-title">[Title of the third paper]</h3>
+                <p class="pub-authors"><strong>Bin Zhang</strong>, [Co-author]</p>
+                <p class="pub-meta">
+                  <span class="pub-venue">[Journal name, volume and year]</span>
+                </p>
+                <ul class="link-row">
+                  <li>
+                    <a class="btn btn-sm btn-line" href="https://scholar.google.com/">
+                      Paper<span class="visually-hidden"> for [Title of the third paper]</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="btn btn-sm btn-line" href="https://github.com/brady0127">
+                      Code<span class="visually-hidden"> for [Title of the third paper]</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </li>
+
+        </ul>
+
+        <p class="more-link"><a href="pages/research.html">All publications, grouped by year</a></p>
+
+      </div>
+    </section>
+    <!-- ==================== Selected Publications End ==================== -->
 
 
     <!-- ==================== Education Start ==================== -->
@@ -269,138 +345,62 @@
          The line and dots are drawn in style.css, see ".timeline". -->
     <section class="section" id="education" aria-labelledby="educationTitle">
       <div class="container">
-        <div class="row g-4">
 
-          <div class="col-lg-4">
-            <div class="section-head">
-              <p class="eyebrow">Background</p>
-              <h2 id="educationTitle">Education</h2>
-            </div>
-          </div>
-
-          <div class="col-lg-8">
-            <ol class="timeline">
-              <li class="timeline-item">
-                <p class="timeline-period">[2025] &ndash; [2027]</p>
-                <h3>McGill University</h3>
-                <p>[Degree and programme], Montr&eacute;al, Canada</p>
-                <p class="text-soft">[Supervisor, focus area or thesis topic.]</p>
-              </li>
-              <li class="timeline-item">
-                <p class="timeline-period">[Year] &ndash; [Year]</p>
-                <h3>[Previous university]</h3>
-                <p>[Degree and major], [City, Country]</p>
-                <p class="text-soft">[GPA, honours or a relevant highlight.]</p>
-              </li>
-            </ol>
-          </div>
-
+        <div class="section-head">
+          <h2 id="educationTitle">Education</h2>
         </div>
+
+        <ol class="timeline">
+          <li class="timeline-item">
+            <!-- school and years share one line, the years sit on the right -->
+            <div class="timeline-top">
+              <h3>McGill University</h3>
+              <p class="timeline-period">[2025] &ndash; [2027]</p>
+            </div>
+            <p>[Degree and programme], Montr&eacute;al, Canada</p>
+            <p class="text-soft">[Supervisor, focus area or thesis topic.]</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-top">
+              <h3>[Previous university]</h3>
+              <p class="timeline-period">[Year] &ndash; [Year]</p>
+            </div>
+            <p>[Degree and major], [City, Country]</p>
+            <p class="text-soft">[GPA, honours or a relevant highlight.]</p>
+          </li>
+        </ol>
+
       </div>
     </section>
     <!-- ==================== Education End ==================== -->
-
-
-    <!-- ==================== Explore Start ==================== -->
-    <!-- Second way to reach the inner pages besides the navbar (week 11:
-         give people more than one way to get to a page). The whole card is
-         one link, so the click target is big. 4 cards: 1 / 2 / 4 per row. -->
-    <section class="section" id="explore" aria-labelledby="exploreTitle">
-      <div class="container">
-
-        <div class="section-head">
-          <p class="eyebrow">Keep reading</p>
-          <h2 id="exploreTitle">Explore the site</h2>
-        </div>
-
-        <div class="row g-4">
-          <div class="col-sm-6 col-lg-3">
-            <a class="explore-card card-hover" href="pages/research.html">
-              <h3>Research</h3>
-              <p>Papers and preprints, grouped by year.</p>
-              <span class="explore-more">Go to Research
-                <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-            </a>
-          </div>
-          <div class="col-sm-6 col-lg-3">
-            <a class="explore-card card-hover" href="pages/projects.html">
-              <h3>Projects</h3>
-              <p>Internship and personal projects with code.</p>
-              <span class="explore-more">Go to Projects
-                <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-            </a>
-          </div>
-          <div class="col-sm-6 col-lg-3">
-            <a class="explore-card card-hover" href="pages/blog.html">
-              <h3>Blog</h3>
-              <p>Notes on research, tools and work.</p>
-              <span class="explore-more">Go to Blog
-                <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-            </a>
-          </div>
-          <div class="col-sm-6 col-lg-3">
-            <a class="explore-card card-hover" href="pages/others.html">
-              <h3>Others</h3>
-              <p>Life in Montr&eacute;al and how to reach me.</p>
-              <span class="explore-more">Go to Others
-                <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-    <!-- ==================== Explore End ==================== -->
 
   </main>
 
 
   <!-- ==================== Footer Start ==================== -->
-  <!-- Same footer on every page: who I am, a second copy of the site links,
-       and where to find me. Three columns on desktop, stacked on phones. -->
+  <!-- Same small footer on every page: copyright on the left, the places
+       where people can find me on the right. They stack on phones. -->
   <footer class="site-footer">
     <div class="container">
-      <div class="row g-4">
-
-        <div class="col-md-5">
-          <p class="footer-name">Bin Zhang</p>
-          <p>[Degree programme], McGill University<br>Montr&eacute;al, Canada</p>
-        </div>
-
-        <div class="col-6 col-md-3">
-          <h2>Pages</h2>
-          <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="pages/cv.html">CV</a></li>
-            <li><a href="pages/research.html">Research</a></li>
-            <li><a href="pages/projects.html">Projects</a></li>
-            <li><a href="pages/blog.html">Blog</a></li>
-            <li><a href="pages/others.html">Others</a></li>
-          </ul>
-        </div>
-
-        <div class="col-6 col-md-4">
-          <h2>Elsewhere</h2>
-          <ul class="footer-links">
-            <li><a href="mailto:your.email@example.com">E-mail</a></li>
-            <li><a href="https://github.com/brady0127">GitHub</a></li>
-            <li><a href="https://scholar.google.com/">Google Scholar</a></li>
-            <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="footer-bottom">
+      <div class="footer-row">
         <!-- the year is filled in by assets/js/main.js -->
-        <p>&copy; <span id="year">2026</span> Bin Zhang. Built with HTML, CSS and Bootstrap, hosted on GitHub Pages.</p>
+        <p>&copy; <span id="year">2026</span> Bin Zhang &middot; Montr&eacute;al, Canada</p>
+
+        <!-- TODO: same links as on the home page, keep them in sync -->
+        <ul class="footer-links">
+          <li><a href="mailto:your.email@example.com">Email</a></li>
+          <li><a href="https://github.com/brady0127">GitHub</a></li>
+          <li><a href="https://scholar.google.com/">Google Scholar</a></li>
+          <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+        </ul>
       </div>
+      <p class="footer-note">Written by hand in HTML and CSS with Bootstrap, hosted on GitHub Pages.</p>
     </div>
   </footer>
   <!-- ==================== Footer End ==================== -->
 
 
-  <!-- hidden until the page is scrolled, see block 2 in main.js -->
+  <!-- hidden until the page is scrolled, see block 4 in main.js -->
   <button class="back-to-top" id="backToTop" type="button" hidden>
     <i class="bi bi-arrow-up" aria-hidden="true"></i>
     <span class="visually-hidden">Back to top</span>

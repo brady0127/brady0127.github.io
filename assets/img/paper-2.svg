@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" role="img" aria-label="Paper figure placeholder">
   <!-- placeholder graphic, replace this file with the real image (keep the file name or update the src) -->
-  <rect width="600" height="400" fill="#f0ebe1"/>
-  <polyline points="80,280 150,230 220,250 290,170 360,190 430,110 510,90" fill="none" stroke="#7b1e2b" stroke-width="4"/>
-  <circle cx="80" cy="280" r="7" fill="#1d1f24"/>
-  <circle cx="150" cy="230" r="7" fill="#1d1f24"/>
-  <circle cx="220" cy="250" r="7" fill="#1d1f24"/>
-  <circle cx="290" cy="170" r="7" fill="#1d1f24"/>
-  <circle cx="360" cy="190" r="7" fill="#1d1f24"/>
-  <circle cx="430" cy="110" r="7" fill="#1d1f24"/>
-  <circle cx="510" cy="90" r="7" fill="#1d1f24"/>
-  <line x1="70" y1="300" x2="530" y2="300" stroke="#1d1f24" stroke-width="2"/>
-  <line x1="70" y1="60" x2="70" y2="300" stroke="#1d1f24" stroke-width="2"/>
-  <text x="300.0" y="372" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#646a73">Paper figure placeholder</text>
+  <rect width="600" height="400" fill="#eef0f3"/>
+  <polyline points="80,280 150,230 220,250 290,170 360,190 430,110 510,90" fill="none" stroke="#8b95a1" stroke-width="4"/>
+  <circle cx="80" cy="280" r="7" fill="#2b3138"/>
+  <circle cx="150" cy="230" r="7" fill="#2b3138"/>
+  <circle cx="220" cy="250" r="7" fill="#2b3138"/>
+  <circle cx="290" cy="170" r="7" fill="#2b3138"/>
+  <circle cx="360" cy="190" r="7" fill="#2b3138"/>
+  <circle cx="430" cy="110" r="7" fill="#2b3138"/>
+  <circle cx="510" cy="90" r="7" fill="#2b3138"/>
+  <line x1="70" y1="300" x2="530" y2="300" stroke="#2b3138" stroke-width="2"/>
+  <line x1="70" y1="60" x2="70" y2="300" stroke="#2b3138" stroke-width="2"/>
+  <text x="300.0" y="372" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#5f6873">Paper figure placeholder</text>
 </svg>

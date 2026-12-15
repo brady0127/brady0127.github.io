@@ -9,7 +9,7 @@ Live site: https://brady0127.github.io/
 
 | Page     | File                           | What is on it                                   |
 |----------|--------------------------------|-------------------------------------------------|
-| Home     | `index.html`                   | Short bio, research interests, news, education  |
+| Home     | `index.html`                   | Bio, interests, news, selected papers, education |
 | CV       | `pages/cv.html`                | Two PDF CVs behind tabs, skills, awards         |
 | Research | `pages/research.html`          | Publications grouped by year, with a filter     |
 | Projects | `pages/projects.html`          | Internship and personal projects as cards       |
@@ -24,7 +24,8 @@ index.html            home page (must stay in the root for GitHub Pages)
 pages/                the other five pages
 pages/posts/          one HTML file per blog post
 assets/css/style.css  my stylesheet (loaded after Bootstrap)
-assets/js/main.js     small plain-JavaScript helpers
+assets/js/theme.js    picks light or dark before the page is drawn
+assets/js/main.js     small plain-JavaScript helpers (theme button, filter ...)
 assets/img/           images
 assets/docs/          the PDF versions of my CV
 ```
@@ -33,7 +34,8 @@ assets/docs/          the PDF versions of my CV
 
 - HTML5 and CSS3, written by hand
 - Bootstrap 5.3 and Bootstrap Icons (from the CDN) for the grid and components
-- Google Fonts: Newsreader (headings) and Inter (body)
+- Google Fonts: Source Sans 3
+- Light and dark theme, switched with the button in the header
 - A few lines of plain JavaScript, no framework and no build step
 
 To look at the site locally, open `index.html` in a browser.

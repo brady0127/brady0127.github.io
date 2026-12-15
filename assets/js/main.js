@@ -4,11 +4,13 @@
    The site works without this file (all content is in the HTML). The script
    only adds a few conveniences:
 
-     1. Footer year           (every page)
-     2. Back-to-top button    (every page)
-     3. Publication filter    (research.html)
-     4. Copy BibTeX button    (research.html)
-     5. Contact form          (others.html)
+     1. Light / dark button   (every page)
+     2. Typing effect on logo (every page)
+     3. Footer year           (every page)
+     4. Back-to-top button    (every page)
+     5. Publication filter    (research.html)
+     6. Copy BibTeX button    (research.html)
+     7. Contact form          (others.html)
 
    The <script> tag sits at the end of <body>, so the HTML already exists
    when this runs. Each block first checks if its element is on the current
@@ -16,7 +18,78 @@
    ========================================================================== */
 
 
-/* ==== 1. Footer year ====================================================
+/* ==== 1. Light / dark button ============================================
+   theme.js (loaded in <head>) has already set data-bs-theme on <html>.
+   Here the button flips it, remembers the choice, and keeps its own icon
+   and label in step. The icon shows what you get when you click: a moon
+   while the page is light, a sun while it is dark. */
+var themeButton = document.getElementById("themeToggle");
+
+function showTheme(theme) {
+  var icon = themeButton.querySelector("i");
+  var other = theme === "dark" ? "light" : "dark";
+
+  document.documentElement.setAttribute("data-bs-theme", theme);
+
+  icon.className = theme === "dark" ? "bi bi-sun" : "bi bi-moon";
+  themeButton.setAttribute("aria-label", "Switch to " + other + " mode");
+}
+
+if (themeButton) {
+  showTheme(document.documentElement.getAttribute("data-bs-theme"));
+
+  themeButton.addEventListener("click", function () {
+    var now = document.documentElement.getAttribute("data-bs-theme");
+    var next = now === "dark" ? "light" : "dark";
+
+    showTheme(next);
+
+    // same reason as in theme.js: storage may be blocked, that is fine,
+    // the choice then just lasts until the page is left
+    try {
+      localStorage.setItem("theme", next);
+    } catch (error) {
+      return;
+    }
+  });
+}
+
+
+/* ==== 2. Typing effect on the logo ======================================
+   The full name is written in the HTML. I read it, empty the element and
+   put it back one character at a time. The blinking bar is drawn by CSS
+   (.is-typing / .is-done in style.css) and stops after a few blinks, so
+   nothing keeps moving while someone reads the page. */
+var brandText = document.getElementById("brandText");
+
+if (brandText) {
+  var fullName = brandText.textContent;
+  var calmMode = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (calmMode) {
+    // no animation wanted: just show the name
+    brandText.classList.add("is-ready");
+  } else {
+    var typedCount = 0;
+
+    brandText.textContent = "";
+    brandText.classList.add("is-ready", "is-typing");
+
+    var typeTimer = setInterval(function () {
+      typedCount = typedCount + 1;
+      brandText.textContent = fullName.slice(0, typedCount);
+
+      if (typedCount === fullName.length) {
+        clearInterval(typeTimer);
+        brandText.classList.remove("is-typing");
+        brandText.classList.add("is-done");
+      }
+    }, 90);
+  }
+}
+
+
+/* ==== 3. Footer year ====================================================
    Writes the current year into <span id="year"> so I never have to update
    the copyright line by hand. */
 var yearSpan = document.getElementById("year");
@@ -26,7 +99,7 @@ if (yearSpan) {
 }
 
 
-/* ==== 2. Back-to-top button =============================================
+/* ==== 4. Back-to-top button =============================================
    The button is hidden in the HTML. Show it once the visitor has scrolled
    down about one screen, hide it again near the top. */
 var topButton = document.getElementById("backToTop");
@@ -45,7 +118,7 @@ if (topButton) {
 }
 
 
-/* ==== 3. Publication filter =============================================
+/* ==== 5. Publication filter =============================================
    Each button has data-filter="conference" (or journal, preprint, all) and
    each paper has data-type="...". Clicking a button hides the papers whose
    type does not match. A year block with no visible paper is hidden too,
@@ -100,7 +173,7 @@ if (filterButtons.length > 0) {
 }
 
 
-/* ==== 4. Copy BibTeX ====================================================
+/* ==== 6. Copy BibTeX ====================================================
    A copy button has data-copy="bib-1"; that is the id of the <pre> holding
    the BibTeX entry. The button text changes for 2 seconds as feedback. */
 var copyButtons = document.querySelectorAll("[data-copy]");
@@ -126,7 +199,7 @@ copyButtons.forEach(function (button) {
 });
 
 
-/* ==== 5. Contact form ===================================================
+/* ==== 7. Contact form ===================================================
    GitHub Pages only serves static files, there is no server-side code that
    could receive a form (week 10: web server vs. what a static host does).
    So instead of posting the data, I build a "mailto:" link from the fields
