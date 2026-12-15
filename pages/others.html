@@ -13,7 +13,7 @@
   <meta charset="UTF-8">
   <!-- without this line phones render the desktop layout zoomed out -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Life outside research: Montreal, hobbies, and a contact form.">
+  <meta name="description" content="Life outside study and work: photos, hobbies, cities I have been to, and a contact form.">
   <meta name="author" content="Bin Zhang">
   <title>Others | Bin Zhang</title>
 
@@ -101,66 +101,84 @@
     <div class="page-header">
       <div class="container">
         <h1>Others</h1>
-        <p class="lead-text">
-          The parts of my life that do not fit on a CV: where I live, the
-          cities I have been to, and how to get in touch.
-        </p>
+        <p class="lead-text">Outside of study and work.</p>
       </div>
     </div>
     <!-- ==================== Page Title End ==================== -->
 
 
     <!-- ==================== Photo Carousel Start ==================== -->
-    <!-- Bootstrap carousel with three slides. Decisions I made here:
+    <!-- Bootstrap carousel with three slides, each slide a row of three or
+         four photos. Decisions I made here:
          - no data-bs-ride, so it does NOT move by itself. Auto-moving
            content is hard to read and a problem for accessibility.
-         - every slide has alt text and a visible caption
-         - the arrows and dots are real <button>s with a text label
-         TODO: replace the three placeholder pictures with my own photos. -->
+         - every photo has alt text and every slide a visible caption
+         - the arrows and dots are real <button>s with a text label -->
     <section class="section" aria-labelledby="lifeTitle">
       <div class="container">
 
         <div class="section-head">
-          <h2 id="lifeTitle">Life in Montr&eacute;al</h2>
-          <p>Home since September 2025, when I moved here for my master's at McGill.</p>
+          <h2 id="lifeTitle">Snapshots</h2>
+          <p>Places I have been and things I stopped to look at.</p>
         </div>
 
-        <div class="carousel slide life-carousel" id="lifeCarousel" aria-label="Photos of daily life">
+        <div class="carousel slide life-carousel" id="lifeCarousel" aria-label="Photos from my travels">
 
           <!-- the dots: data-bs-slide-to = number of the slide, from 0 -->
           <div class="carousel-indicators">
             <button type="button" data-bs-target="#lifeCarousel" data-bs-slide-to="0"
-                    class="active" aria-current="true" aria-label="Photo 1"></button>
+                    class="active" aria-current="true" aria-label="Photo set 1"></button>
             <button type="button" data-bs-target="#lifeCarousel" data-bs-slide-to="1"
-                    aria-label="Photo 2"></button>
+                    aria-label="Photo set 2"></button>
             <button type="button" data-bs-target="#lifeCarousel" data-bs-slide-to="2"
-                    aria-label="Photo 3"></button>
+                    aria-label="Photo set 3"></button>
           </div>
 
           <div class="carousel-inner">
             <div class="carousel-item active">
-              <!-- d-block w-100 = picture fills the full width of the slide -->
-              <img class="d-block w-100" src="../assets/img/life-1.svg" width="1200" height="675"
-                   alt="[Describe the photo: e.g. downtown skyline at sunset seen from the lookout]">
+              <!-- .photo-row lines the pictures up in one row of equal height;
+                   a wide (landscape) picture gets more room than a tall one -->
+              <div class="photo-row">
+                <img class="photo-wide" src="../assets/img/life-paris-wheel.jpg" width="900" height="675"
+                     alt="Ferris wheel beside a palace building, seen across a gravel park with green chairs">
+                <img class="photo-wide" src="../assets/img/life-wheel-sunset.jpg" width="900" height="675"
+                     alt="Ferris wheel against a pink evening sky above city rooftops">
+                <img class="photo-tall" src="../assets/img/life-london-park.jpg" width="678" height="900"
+                     alt="Lake with gulls and a fountain in front of pale stone buildings under a dark sky">
+              </div>
               <div class="carousel-caption">
-                <h3>[Place or moment one]</h3>
-                <p>[One line about where this is and why I like it.]</p>
+                <h3>City walks</h3>
+                <p>Ferris wheels, old stone and winter light.</p>
               </div>
             </div>
             <div class="carousel-item">
-              <img class="d-block w-100" src="../assets/img/life-2.svg" width="1200" height="675"
-                   alt="[Describe the photo: e.g. trail on the mountain in autumn colours]">
+              <div class="photo-row">
+                <img class="photo-wide" src="../assets/img/life-monument.jpg" width="900" height="692"
+                     alt="Row of tall stone columns of an unfinished monument on a grassy hill">
+                <img class="photo-wide" src="../assets/img/life-bench.jpg" width="900" height="675"
+                     alt="Two people on a bench on a hill, looking over a town at sunset">
+                <img class="photo-tall" src="../assets/img/life-tower-night.jpg" width="675" height="900"
+                     alt="Bin Zhang in a dark hood in front of a tower lit in yellow at night">
+              </div>
               <div class="carousel-caption">
-                <h3>[Place or moment two]</h3>
-                <p>[One line about where this is and why I like it.]</p>
+                <h3>Stopping to look</h3>
+                <p>A hilltop monument, a bench with a view and a tower at night.</p>
               </div>
             </div>
             <div class="carousel-item">
-              <img class="d-block w-100" src="../assets/img/life-3.svg" width="1200" height="675"
-                   alt="[Describe the photo: e.g. bridge over the river on a clear winter day]">
+              <div class="photo-row">
+                <img class="photo-tall" src="../assets/img/life-snow-peak.jpg" width="675" height="900"
+                     alt="Snow-covered mountain peak behind dark pine trees under a blue sky">
+                <img class="photo-tall" src="../assets/img/life-waterfall.jpg" width="675" height="900"
+                     alt="Bin Zhang standing in front of a wide waterfall in mist">
+                <img class="photo-tall" src="../assets/img/life-black-beach.jpg" width="675" height="900"
+                     alt="Bin Zhang in a hooded jacket on a black sand beach with grey waves">
+                <img class="photo-tall" src="../assets/img/life-dusk-terrace.jpg" width="675" height="900"
+                     alt="Bin Zhang seen from behind at a terrace bar, looking at mountains at dusk">
+              </div>
               <div class="carousel-caption">
-                <h3>[Place or moment three]</h3>
-                <p>[One line about where this is and why I like it.]</p>
+                <h3>Further out</h3>
+                <p>Snow peaks, a waterfall, a black sand beach and dinner above the clouds.</p>
               </div>
             </div>
           </div>
@@ -168,12 +186,12 @@
           <button class="carousel-control-prev" type="button"
                   data-bs-target="#lifeCarousel" data-bs-slide="prev">
             <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Previous photo</span>
+            <span class="visually-hidden">Previous photos</span>
           </button>
           <button class="carousel-control-next" type="button"
                   data-bs-target="#lifeCarousel" data-bs-slide="next">
             <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Next photo</span>
+            <span class="visually-hidden">Next photos</span>
           </button>
 
         </div>
@@ -196,37 +214,37 @@
         <div class="row g-4">
           <div class="col-md-6 col-xl-3">
             <div class="hobby">
-              <i class="bi bi-camera hobby-icon" aria-hidden="true"></i>
-              <div>
-                <h3>[Hobby one]</h3>
-                <p>[One line about it.]</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-xl-3">
-            <div class="hobby">
-              <i class="bi bi-bicycle hobby-icon" aria-hidden="true"></i>
-              <div>
-                <h3>[Hobby two]</h3>
-                <p>[One line about it.]</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-xl-3">
-            <div class="hobby">
               <i class="bi bi-book hobby-icon" aria-hidden="true"></i>
               <div>
-                <h3>[Hobby three]</h3>
-                <p>[One line about it.]</p>
+                <h3>Reading</h3>
+                <p>Books that have nothing to do with my research.</p>
               </div>
             </div>
           </div>
           <div class="col-md-6 col-xl-3">
             <div class="hobby">
-              <i class="bi bi-cup-hot hobby-icon" aria-hidden="true"></i>
+              <i class="bi bi-backpack hobby-icon" aria-hidden="true"></i>
               <div>
-                <h3>[Hobby four]</h3>
-                <p>[One line about it.]</p>
+                <h3>Hiking</h3>
+                <p>Any hill with a view at the top.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="hobby">
+              <i class="bi bi-camera hobby-icon" aria-hidden="true"></i>
+              <div>
+                <h3>Landscape photography</h3>
+                <p>Skies, coastlines and city skylines.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="hobby">
+              <i class="bi bi-controller hobby-icon" aria-hidden="true"></i>
+              <div>
+                <h3>Gaming</h3>
+                <p>PS5 and Switch, mostly in the evenings.</p>
               </div>
             </div>
           </div>
@@ -265,7 +283,6 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <!-- TODO: add the other cities I have travelled to -->
                   <tr>
                     <th scope="row">Montr&eacute;al</th>
                     <td>Canada</td>
@@ -273,12 +290,12 @@
                   </tr>
                   <tr>
                     <th scope="row">Glasgow</th>
-                    <td>United Kingdom</td>
+                    <td>UK</td>
                     <td>Exchange year, 2023 &ndash; 2024</td>
                   </tr>
                   <tr>
                     <th scope="row">Edinburgh</th>
-                    <td>United Kingdom</td>
+                    <td>UK</td>
                     <td>A trip during my year in Scotland</td>
                   </tr>
                   <tr>
@@ -290,6 +307,11 @@
                     <th scope="row">Beijing</th>
                     <td>China</td>
                     <td>Internship and a summer school</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Yantai</th>
+                    <td>China</td>
+                    <td>Born and raised, 2003 &ndash; 2021</td>
                   </tr>
                 </tbody>
               </table>
@@ -326,18 +348,26 @@
       <div class="container">
         <div class="row g-4 g-lg-5">
 
-          <div class="col-lg-5">
+          <!-- .contact-text is a flex column: the heading starts level with
+               the first field of the form and the e-mail address is pushed
+               down to end level with the buttons -->
+          <div class="col-lg-5 contact-text">
             <div class="section-head">
               <h2 id="contactTitle">Get in touch</h2>
-              <p>
-                Questions about my research, a possible collaboration, or
-                just a hello: all welcome. The form opens your own e-mail
-                program with the message filled in.
-              </p>
             </div>
+
+            <p>I am glad to hear about:</p>
+            <ul class="plain-list">
+              <li>Questions about my research</li>
+              <li>A possible collaboration</li>
+              <li>An internship or a job opening</li>
+              <li>Or just a hello</li>
+            </ul>
+
             <!-- the same address is in data-mailto on the form -->
-            <p>
-              Or write to me directly:<br>
+            <p class="contact-direct">
+              The form opens your own e-mail program.<br>
+              You can also write to me directly:<br>
               <a href="mailto:brady.binzhang@gmail.com">brady.binzhang@gmail.com</a>
             </p>
           </div>

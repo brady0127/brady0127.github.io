@@ -1,25 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <!--
-  sample-post.html  -  ONE BLOG POST  (secondary page under Blog)
+  ambition-is-the-bottleneck.html  -  ONE BLOG POST  (secondary page under Blog)
 
-  This file is my template for a post. To publish a new one: copy this
-  file, rename it (for example 2026-12-my-topic.html), change the text,
-  then add a row for it in ../blog.html.
+  Every post is its own file in pages/posts/ and has a row in ../blog.html.
+  To write a new one I copy a post, change the text and add the row.
 
   This page sits two folders deep (pages/posts/), so every path back to
   the shared files starts with ../../
-
-  Blocks: Header -> Breadcrumb + post title -> Post text -> Back link
-          -> Footer
 -->
 <head>
   <meta charset="UTF-8">
   <!-- without this line phones render the desktop layout zoomed out -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="[One sentence summary of this blog post.]">
+  <meta name="description" content="Notes on Addy Osmani's essay about ambition and AI agents: why a faster engine in the old factory changes nothing, and why checking the work is now the hard part.">
   <meta name="author" content="Bin Zhang">
-  <title>[Post title] | Bin Zhang</title>
+  <title>My agent is not the slow one. I am. | Bin Zhang</title>
 
   <!-- this file is not in the root folder, so shared files start with ../../ -->
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
@@ -117,17 +113,17 @@
               <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="../../index.html">Home</a></li>
                 <li class="breadcrumb-item"><a href="../blog.html">Blog</a></li>
-                <li class="breadcrumb-item active" aria-current="page">[Post title]</li>
+                <li class="breadcrumb-item active" aria-current="page">This post</li>
               </ol>
             </nav>
 
-            <h1>[Post title]</h1>
+            <h1>My agent is not the slow one. I am.</h1>
             <p class="meta mb-3">
-              <time datetime="2026-12-10">10 December 2026</time> &middot; 5 min read &middot; by Bin Zhang
+              <time datetime="2026-12-14">14 December 2026</time> &middot; 4 min read &middot; by Bin Zhang
             </p>
             <ul class="tag-list" aria-label="Topics">
-              <li class="tag">[Topic]</li>
-              <li class="tag">[Topic]</li>
+              <li class="tag">AI agents</li>
+              <li class="tag">Productivity</li>
             </ul>
 
           </div>
@@ -137,58 +133,107 @@
 
 
       <!-- ==================== Post Text Start ==================== -->
-      <!-- .post-body limits the width to about 70 characters per line,
-           long lines are tiring to read. The elements below are the ones
-           I expect to need in a post: headings, paragraphs, a figure with
-           a caption, a quote, a list and a code block. -->
+      <!-- .post-body limits the width to about 75 characters per line,
+           long lines are tiring to read. -->
       <div class="section">
         <div class="container">
           <div class="post-body">
 
             <p class="lead-text">
-              [Opening paragraph: what happened or what question I had, in
-              two or three sentences, so the reader knows if the post is for them.]
+              I asked an agent to rename a variable last week and felt very
+              modern about it. Then I read Addy Osmani's essay on ambition
+              and realised I had hired a racing driver to park my bicycle.
             </p>
 
-            <h2>[First subheading]</h2>
+            <h2>The factory that kept its belts</h2>
             <p>
-              [Body text. Explain the idea step by step. Use
-              <strong>bold</strong> for the one term that matters and
-              <em>italics</em> for emphasis, not for decoration.]
+              The essay opens with a piece of economic history. Around 1900,
+              factories in the US began to replace steam engines with
+              electric motors, but many kept the old building: one big power
+              source, shafts and belts running through every floor.
+              Productivity hardly moved. The gains only came in the 1920s,
+              when factories were designed around the motor, with one motor
+              per machine and a layout that followed the work. The economist
+              Paul David used this story in 1990 to explain why computers
+              were slow to show up in productivity statistics.
+            </p>
+            <p>
+              The parallel is not subtle, and it stung a little. If I give an
+              agent the same small task I would give an intern, I have put a
+              new motor in the old building. I will get the old result,
+              slightly faster, and conclude that the agent is
+              &ldquo;good for small stuff&rdquo;.
             </p>
 
-            <!-- figure + figcaption keep the picture and its caption together -->
-            <figure>
-              <img src="../../assets/img/blog-cover.svg" width="1200" height="675"
-                   alt="[Describe what the picture shows and why it is in the post]">
-              <figcaption>Figure 1. [Caption that explains the picture.]</figcaption>
-            </figure>
+            <h2>Two estimates to get past</h2>
+            <p>
+              Osmani's point is that the task I hand over is also the ceiling
+              of what I can learn about the tool. Ask only for small things
+              and the ability to do large things looks like it does not
+              exist. There is a second, sneakier limit: the model learned
+              what work is from people, so its own guess about how long
+              something takes, or how much it can take on, is inherited from
+              cautious humans. So there are two low estimates in the room,
+              mine and the model's.
+            </p>
+            <p>
+              His suggestion is to give the bigger goal, the guardrails and
+              a clear definition of done, and to stop scripting every step.
+            </p>
 
-            <h2>[Second subheading]</h2>
-            <p>[Body text for the second part.]</p>
-
-            <!-- a quote from somebody else goes in <blockquote> -->
-            <blockquote>
-              <p>[A sentence worth quoting, from a paper or a person.]</p>
-            </blockquote>
-
-            <p>[What I take from that quote.] The main points so far:</p>
+            <h2>Slop also scales</h2>
+            <p>
+              This is the part that keeps the essay honest. Anything that
+              makes good work cheaper makes bad work cheaper too. Printing
+              made books cheap and made confident nonsense cheap at the same
+              time; editors and peer review came much later. The bottleneck
+              moved from producing to validating, and he argues the same is
+              happening now. His test is uncomfortable in a useful way: of
+              fifty reasonable-looking features an agent wrote for you, how
+              many would you ship on Friday and put your name on? That
+              number, not fifty, is your speed.
+            </p>
+            <p>
+              He splits validation into three jobs:
+            </p>
             <ul>
-              <li>[First point]</li>
-              <li>[Second point]</li>
-              <li>[Third point]</li>
+              <li>verifying that the work is right,</li>
+              <li>deciding whether it is worth shipping,</li>
+              <li>killing it when it is not.</li>
             </ul>
 
-            <h2>[Third subheading]</h2>
-            <p>[If the post needs code, it goes in a block like this:]</p>
+            <h2>The trick I am stealing</h2>
+            <p>
+              Take any estimate and divide it by 30. Three months becomes
+              three days. You do not promise that date; you ask what would
+              have to be true to hit it, and write the answers down. In his
+              example, adding single sign-on to a product, the coding turns
+              out to be about a day. The real time sits in the security
+              review and in waiting for other people, and those can start
+              today.
+            </p>
+            <p>
+              I tried this on my own research plan. The experiment code was
+              not the slow part. The slow part was that I had no automatic
+              way to tell whether a result was correct, so every run ended
+              with me squinting at a table. That is a verification problem,
+              and it is mine, not the agent's.
+            </p>
+            <p>
+              A fair caveat from the essay itself: dividing by 30 is an
+              experiment, not a commitment, and you can skip steps but never
+              the checks. I would add one of my own. In research, a result
+              that is wrong but looks fine is worse than no result, so
+              &ldquo;be more ambitious&rdquo; only helps me once the checking
+              is in place.
+            </p>
 
-            <!-- <pre> keeps spaces and line breaks, <code> says it is code -->
-            <pre><code>def greet(name):
-    return "Hello, " + name
-
-print(greet("world"))</code></pre>
-
-            <p>[Closing paragraph: what I learned and what I will try next.]</p>
+            <!-- ---------- Source ----------
+                 The post is my own summary; the ideas come from this essay. -->
+            <p class="meta">
+              Source: <a href="https://x.com/addyosmani/status/2128026328871952420">Addy Osmani, &ldquo;Your Ambition is your Agent's Bottleneck&rdquo;</a>.
+              The summary and any mistakes in it are mine.
+            </p>
 
             <!-- ---------- End of post: way back to the list ---------- -->
             <div class="post-end">

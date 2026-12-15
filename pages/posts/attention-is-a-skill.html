@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  attention-is-a-skill.html  -  ONE BLOG POST  (secondary page under Blog)
+
+  Every post is its own file in pages/posts/ and has a row in ../blog.html.
+  To write a new one I copy a post, change the text and add the row.
+
+  This page sits two folders deep (pages/posts/), so every path back to
+  the shared files starts with ../../
+-->
+<head>
+  <meta charset="UTF-8">
+  <!-- without this line phones render the desktop layout zoomed out -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A researcher reads Dan Koe on personal brands. I disagree with some of it and still came away with a to-do list.">
+  <meta name="author" content="Bin Zhang">
+  <title>Attention is a skill too, apparently | Bin Zhang</title>
+
+  <!-- this file is not in the root folder, so shared files start with ../../ -->
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Google Fonts: Source Sans 3 for text. Tinos is only a stand-in for
+       Times New Roman (headings) on devices that do not have Times. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Tinos&amp;display=swap">
+
+  <!-- Bootstrap 5.3 (grid + components) and Bootstrap Icons, both from the CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- my own stylesheet goes LAST so it can override Bootstrap -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+
+  <!-- Tiny script that picks light or dark BEFORE the page is drawn, so a
+       dark-mode visitor never sees a white flash. It has to be in <head>. -->
+  <script src="../../assets/js/theme.js"></script>
+</head>
+
+<body>
+
+  <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+
+
+  <!-- ==================== Header Start ==================== -->
+  <!-- Same header on every page. Only two things change per page:
+       the relative paths and which link carries "active". -->
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="container">
+
+        <!-- My name in Chinese and English is the logo. main.js types it out
+             letter by letter; the aria-label gives screen readers the plain
+             name so they do not read half-typed text. -->
+        <a class="navbar-brand site-brand" href="../../index.html" aria-label="Bin Zhang, home page">
+          <span class="brand-text" id="brandText">张斌 | Bin Zhang</span>
+        </a>
+
+        <!-- These two buttons stay visible on phones (they are outside the
+             collapsing menu). order-lg-last moves them to the far right
+             on desktop, after the links. -->
+        <div class="header-tools order-lg-last">
+          <!-- light / dark switch, see block 1 in main.js -->
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
+            <i class="bi bi-moon" aria-hidden="true"></i>
+          </button>
+
+          <!-- hamburger button, Bootstrap only shows it below the lg breakpoint -->
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#mainMenu" aria-controls="mainMenu"
+                  aria-expanded="false" aria-label="Open or close the menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <!-- ms-auto pushes the links to the right, as drawn in my proposal -->
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="../../index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="../../pages/cv.html">CV</a></li>
+            <li class="nav-item"><a class="nav-link" href="../../pages/research.html">Research</a></li>
+            <li class="nav-item"><a class="nav-link" href="../../pages/projects.html">Projects</a></li>
+            <li class="nav-item">
+              <!-- aria-current tells screen readers which page is open -->
+              <a class="nav-link active" aria-current="page" href="../../pages/blog.html">Blog</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="../../pages/others.html">Others</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+  <!-- ==================== Header End ==================== -->
+
+
+  <main id="main">
+
+    <!-- The whole post is one <article>: it could be read on its own,
+         outside of this website. -->
+    <article>
+
+      <!-- ==================== Post Title Start ==================== -->
+      <div class="page-header">
+        <div class="container">
+          <div class="post-body">
+
+            <!-- Breadcrumb: shows where this page sits in the site and gives
+                 a second way back, next to the navbar. Bootstrap styles an
+                 <ol> with .breadcrumb; the last item is the current page. -->
+            <nav aria-label="Breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="../../index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="../blog.html">Blog</a></li>
+                <li class="breadcrumb-item active" aria-current="page">This post</li>
+              </ol>
+            </nav>
+
+            <h1>Attention is a skill too, apparently</h1>
+            <p class="meta mb-3">
+              <time datetime="2026-12-14">14 December 2026</time> &middot; 3 min read &middot; by Bin Zhang
+            </p>
+            <ul class="tag-list" aria-label="Topics">
+              <li class="tag">Writing</li>
+              <li class="tag">Career</li>
+            </ul>
+
+          </div>
+        </div>
+      </div>
+      <!-- ==================== Post Title End ==================== -->
+
+
+      <!-- ==================== Post Text Start ==================== -->
+      <!-- .post-body limits the width to about 75 characters per line,
+           long lines are tiring to read. -->
+      <div class="section">
+        <div class="container">
+          <div class="post-body">
+
+            <p class="lead-text">
+              I study database indexes. My natural audience is about eleven
+              people, and three of them are reviewers. So I read Dan Koe's
+              essay on capturing attention the way you read a menu in a
+              language you do not speak.
+            </p>
+
+            <h2>The argument</h2>
+            <p>
+              His starting point is hard to argue with: it does not matter
+              how good your work is if nobody knows it exists. Attention is
+              finite, people cannot get back what they have spent, and so
+              the ability to earn it decides a lot. He backs this with
+              figures on the creator economy, for example a Goldman Sachs
+              forecast that it grows from about 250 billion dollars in 2023
+              to about 480 billion by 2027.
+            </p>
+            <p>
+              From there he describes a &ldquo;one-person creative
+              team&rdquo;: someone who uses AI to do, alone, what used to
+              take three roles.
+            </p>
+            <ul>
+              <li><strong>Brand strategist</strong> &ndash; decides how you are positioned and seen.</li>
+              <li><strong>Content strategist</strong> &ndash; studies what performs and proposes what to post.</li>
+              <li><strong>Writer</strong> &ndash; drafts the posts and keeps them in line with the other two.</li>
+            </ul>
+
+            <h2>The part that applies to me</h2>
+            <p>
+              I am not going to become a creator. But one distinction in the
+              essay travels well outside marketing. A single post with a
+              million views means the post was good. It does not mean anyone
+              would notice if you stopped. He calls the second thing brand,
+              and says it is built slowly, over six to twelve months of
+              saying consistent things, and not by one hit.
+            </p>
+            <p>
+              Replace &ldquo;post&rdquo; with &ldquo;paper&rdquo; and that is
+              a fair description of a research profile. One accepted paper
+              is a good paper. A line of work people associate with your
+              name takes years.
+            </p>
+            <p>
+              His other useful observation is about AI. The agencies he
+              talks to say it drafts posts that are almost there, and that
+              the human job has become direction and rewriting. Posts made
+              without direction or data do not build any connection with
+              readers. That matches my experience with writing in general.
+            </p>
+
+            <h2>Reading it with a raised eyebrow</h2>
+            <p>
+              Some honesty is needed. The essay is also an advertisement: the
+              author runs a tool for creators and mentions it several times,
+              and the monthly incomes he floats are his estimates, with his
+              own warning that this is not a way to get rich quickly. The
+              market figures are forecasts. I would not plan a career on any
+              single number in it.
+            </p>
+
+            <h2>My small, unglamorous takeaway</h2>
+            <p>
+              He suggests answering a set of questions before posting
+              anything, such as who you want to help, what you have actually
+              built or failed at, and which two or three topics matter most
+              to you. I answered them for this site. The result is the page
+              you are reading: fewer topics, written for one kind of reader,
+              updated regularly. If I vanish for six months and one person
+              asks where the posts went, I will count it as a success.
+            </p>
+
+            <!-- ---------- Source ----------
+                 The post is my own summary; the ideas come from this essay. -->
+            <p class="meta">
+              Source: <a href="https://x.com/thedankoe/status/2117664712532123680">Dan Koe, &ldquo;The most lucrative AI business to start in 2027&rdquo;</a>.
+              The summary and any mistakes in it are mine.
+            </p>
+
+            <!-- ---------- End of post: way back to the list ---------- -->
+            <div class="post-end">
+              <a class="btn btn-line" href="../blog.html">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to all posts
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <!-- ==================== Post Text End ==================== -->
+
+    </article>
+
+  </main>
+
+
+  <!-- ==================== Footer Start ==================== -->
+  <!-- Same small footer on every page: copyright on the left, the places
+       where people can find me on the right. They stack on phones. -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <!-- the year is filled in by assets/js/main.js -->
+        <p>&copy; <span id="year">2026</span> Bin Zhang &middot; Montr&eacute;al, Canada</p>
+
+        <!-- same links as on the home page, keep them in sync -->
+        <ul class="footer-links">
+          <li><a href="mailto:brady.binzhang@gmail.com">Email</a></li>
+          <li><a href="https://github.com/brady0127">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/bin-zhang-304171293">LinkedIn</a></li>
+        </ul>
+      </div>
+      <p class="footer-note">Be the glitch in their system.</p>
+    </div>
+  </footer>
+  <!-- ==================== Footer End ==================== -->
+
+
+  <button class="back-to-top" id="backToTop" type="button" hidden>
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+    <span class="visually-hidden">Back to top</span>
+  </button>
+
+  <!-- Bootstrap bundle first (menu, tabs, carousel), then my own script -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>

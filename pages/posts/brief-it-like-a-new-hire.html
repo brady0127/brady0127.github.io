@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  brief-it-like-a-new-hire.html  -  ONE BLOG POST  (secondary page under Blog)
+
+  Every post is its own file in pages/posts/ and has a row in ../blog.html.
+  To write a new one I copy a post, change the text and add the row.
+
+  This page sits two folders deep (pages/posts/), so every path back to
+  the shared files starts with ../../
+-->
+<head>
+  <meta charset="UTF-8">
+  <!-- without this line phones render the desktop layout zoomed out -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="What I took from Greg Isenberg's guide to AI agents: a five-line brief, a folder that works as memory, and one-page skills. None of it is magic, which is the good news.">
+  <meta name="author" content="Bin Zhang">
+  <title>Brief the agent like a new hire | Bin Zhang</title>
+
+  <!-- this file is not in the root folder, so shared files start with ../../ -->
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Google Fonts: Source Sans 3 for text. Tinos is only a stand-in for
+       Times New Roman (headings) on devices that do not have Times. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Tinos&amp;display=swap">
+
+  <!-- Bootstrap 5.3 (grid + components) and Bootstrap Icons, both from the CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- my own stylesheet goes LAST so it can override Bootstrap -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+
+  <!-- Tiny script that picks light or dark BEFORE the page is drawn, so a
+       dark-mode visitor never sees a white flash. It has to be in <head>. -->
+  <script src="../../assets/js/theme.js"></script>
+</head>
+
+<body>
+
+  <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+
+
+  <!-- ==================== Header Start ==================== -->
+  <!-- Same header on every page. Only two things change per page:
+       the relative paths and which link carries "active". -->
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="container">
+
+        <!-- My name in Chinese and English is the logo. main.js types it out
+             letter by letter; the aria-label gives screen readers the plain
+             name so they do not read half-typed text. -->
+        <a class="navbar-brand site-brand" href="../../index.html" aria-label="Bin Zhang, home page">
+          <span class="brand-text" id="brandText">张斌 | Bin Zhang</span>
+        </a>
+
+        <!-- These two buttons stay visible on phones (they are outside the
+             collapsing menu). order-lg-last moves them to the far right
+             on desktop, after the links. -->
+        <div class="header-tools order-lg-last">
+          <!-- light / dark switch, see block 1 in main.js -->
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
+            <i class="bi bi-moon" aria-hidden="true"></i>
+          </button>
+
+          <!-- hamburger button, Bootstrap only shows it below the lg breakpoint -->
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#mainMenu" aria-controls="mainMenu"
+                  aria-expanded="false" aria-label="Open or close the menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <!-- ms-auto pushes the links to the right, as drawn in my proposal -->
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="../../index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="../../pages/cv.html">CV</a></li>
+            <li class="nav-item"><a class="nav-link" href="../../pages/research.html">Research</a></li>
+            <li class="nav-item"><a class="nav-link" href="../../pages/projects.html">Projects</a></li>
+            <li class="nav-item">
+              <!-- aria-current tells screen readers which page is open -->
+              <a class="nav-link active" aria-current="page" href="../../pages/blog.html">Blog</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="../../pages/others.html">Others</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+  <!-- ==================== Header End ==================== -->
+
+
+  <main id="main">
+
+    <!-- The whole post is one <article>: it could be read on its own,
+         outside of this website. -->
+    <article>
+
+      <!-- ==================== Post Title Start ==================== -->
+      <div class="page-header">
+        <div class="container">
+          <div class="post-body">
+
+            <!-- Breadcrumb: shows where this page sits in the site and gives
+                 a second way back, next to the navbar. Bootstrap styles an
+                 <ol> with .breadcrumb; the last item is the current page. -->
+            <nav aria-label="Breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="../../index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="../blog.html">Blog</a></li>
+                <li class="breadcrumb-item active" aria-current="page">This post</li>
+              </ol>
+            </nav>
+
+            <h1>Brief the agent like a new hire</h1>
+            <p class="meta mb-3">
+              <time datetime="2026-12-14">14 December 2026</time> &middot; 4 min read &middot; by Bin Zhang
+            </p>
+            <ul class="tag-list" aria-label="Topics">
+              <li class="tag">AI agents</li>
+              <li class="tag">Workflow</li>
+            </ul>
+
+          </div>
+        </div>
+      </div>
+      <!-- ==================== Post Title End ==================== -->
+
+
+      <!-- ==================== Post Text Start ==================== -->
+      <!-- .post-body limits the width to about 75 characters per line,
+           long lines are tiring to read. -->
+      <div class="section">
+        <div class="container">
+          <div class="post-body">
+
+            <p class="lead-text">
+              For a long time my prompts were one line long, and I blamed the
+              model for the answers. Greg Isenberg's guide made the obvious
+              point I had been avoiding: the model only had one line to work
+              with.
+            </p>
+
+            <h2>The setup matters more than the model</h2>
+            <p>
+              His claim is that people who get a real edge use the same
+              models as everyone else. What they add is a setup around the
+              model: a way of briefing it, a memory it can read, written
+              instructions for repeated jobs, and a way to test whether any
+              of it works. I am going to stick to the first three, because
+              those are the ones I have tried.
+            </p>
+
+            <h2>A brief has five lines</h2>
+            <p>
+              Think of handing a project to a smart person on their first
+              day. You would not say &ldquo;fix the thing&rdquo; and walk
+              off. The template in the guide is short enough to remember:
+            </p>
+            <ul>
+              <li><strong>Goal</strong> &ndash; what I want and why it matters.</li>
+              <li><strong>Context</strong> &ndash; who it is for and which files to read first.</li>
+              <li><strong>Done looks like</strong> &ndash; the exact output, format and length.</li>
+              <li><strong>Avoid</strong> &ndash; mistakes I have seen and ideas I already rejected.</li>
+              <li><strong>Check your work</strong> &ndash; how to test it before showing me.</li>
+            </ul>
+            <p>
+              Then one more sentence, which he says does more than the rest:
+              ask the agent to put up to five questions to you before it
+              starts. This finds the holes in my thinking while they are
+              still cheap. It is also mildly humbling to be asked
+              &ldquo;which dataset?&rdquo; by something I was about to blame.
+            </p>
+            <p>
+              Two details I liked. When a result misses, fix the brief and
+              run it again instead of patching the output by hand, because
+              the better brief is still there next time. And agents agree
+              with you by default, so ask on purpose what they would do
+              differently.
+            </p>
+
+            <h2>Memory is a folder</h2>
+            <p>
+              &ldquo;Build a memory system&rdquo; sounds like a weekend
+              project. In the guide it is a folder of plain text files the
+              agent reads before it does anything: who I am, how I write,
+              facts that are true, decisions and why I made them, one page
+              per project. A rules file at the top says what to read first
+              and tells the agent to ask instead of guessing.
+            </p>
+            <p>
+              The sign that it works is simple: you stop repeating yourself.
+              He also recommends keeping each file to about a page, and
+              starting a fresh session more often than feels natural, with a
+              one-page handoff note, because long sessions fill up with dead
+              ends and the answers get worse.
+            </p>
+
+            <h2>A skill is one page</h2>
+            <p>
+              A skill here means written instructions for one job, in plain
+              English. The advice is not to start from a blank page. Do the
+              job once with the agent, correct it until it is right, then ask
+              it to write down the steps, the checks and every mistake you
+              corrected.
+            </p>
+            <pre><code>Turn what we just did into a skill:
+- when to use it
+- the steps, in order
+- the checks to run before it is finished
+- every mistake I corrected today</code></pre>
+
+            <h2>What I actually changed</h2>
+            <p>
+              I now keep a small folder for my research project with the
+              goal, the baselines I am comparing against, and a list of
+              things that did not work. The last file is the most useful
+              one. It saves me from being offered, with great enthusiasm,
+              the idea I threw away a week ago.
+            </p>
+            <p>
+              One caution, mine and not the guide's: a memory folder is only
+              as good as what is in it. If I write down a wrong
+              &ldquo;fact&rdquo;, the agent will repeat it faithfully forever,
+              so the weekly clean-up he suggests is not optional.
+            </p>
+
+            <!-- ---------- Source ----------
+                 The post is my own summary; the ideas come from this essay. -->
+            <p class="meta">
+              Source: <a href="https://x.com/gregisenberg/status/2128546860163879229">Greg Isenberg, &ldquo;How to get dangerously good with AI agents&rdquo;</a>.
+              The summary and any mistakes in it are mine.
+            </p>
+
+            <!-- ---------- End of post: way back to the list ---------- -->
+            <div class="post-end">
+              <a class="btn btn-line" href="../blog.html">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to all posts
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <!-- ==================== Post Text End ==================== -->
+
+    </article>
+
+  </main>
+
+
+  <!-- ==================== Footer Start ==================== -->
+  <!-- Same small footer on every page: copyright on the left, the places
+       where people can find me on the right. They stack on phones. -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <!-- the year is filled in by assets/js/main.js -->
+        <p>&copy; <span id="year">2026</span> Bin Zhang &middot; Montr&eacute;al, Canada</p>
+
+        <!-- same links as on the home page, keep them in sync -->
+        <ul class="footer-links">
+          <li><a href="mailto:brady.binzhang@gmail.com">Email</a></li>
+          <li><a href="https://github.com/brady0127">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/bin-zhang-304171293">LinkedIn</a></li>
+        </ul>
+      </div>
+      <p class="footer-note">Be the glitch in their system.</p>
+    </div>
+  </footer>
+  <!-- ==================== Footer End ==================== -->
+
+
+  <button class="back-to-top" id="backToTop" type="button" hidden>
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+    <span class="visually-hidden">Back to top</span>
+  </button>
+
+  <!-- Bootstrap bundle first (menu, tabs, carousel), then my own script -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>

@@ -102,10 +102,7 @@
     <div class="page-header">
       <div class="container">
         <h1>Blog</h1>
-        <p class="lead-text">
-          Short posts about things I run into while doing research and work:
-          ideas, tools, and mistakes worth remembering. Newest first.
-        </p>
+        <p class="lead-text">Notes on what I read and run into while doing research. Newest first.</p>
       </div>
     </div>
     <!-- ==================== Page Title End ==================== -->
@@ -113,9 +110,7 @@
 
     <!-- ==================== Blog Index Start ==================== -->
     <!-- Two columns on desktop: the posts (8 of 12) and a sidebar (4 of 12).
-         Below the lg breakpoint the sidebar drops under the posts.
-         TODO: every title links to the sample post for now. When I write a
-         real post, I point its link to the new file in pages/posts/. -->
+         Below the lg breakpoint the sidebar drops under the posts. -->
     <section class="section" aria-labelledby="latestTitle">
       <div class="container">
         <div class="row g-4 g-lg-5">
@@ -127,77 +122,53 @@
               <h2 id="latestTitle">Latest post</h2>
             </div>
 
-            <!-- Latest post, shown bigger than the others. Picture and text
-                 sit side by side from the md breakpoint up (5 + 7). -->
+            <!-- Latest post, in a box so it stands out from the list below -->
             <article class="post-featured mb-5">
-              <div class="row g-0">
-                <div class="col-md-5">
-                  <img class="post-featured-img" src="../assets/img/blog-cover.svg" width="1200" height="675"
-                       alt="[Describe the cover picture: e.g. an open notebook on a desk]">
-                </div>
-                <div class="col-md-7">
-                  <div class="post-featured-body">
-                    <p class="meta">
-                      <time datetime="2026-12-10">10 December 2026</time> &middot; 5 min read
-                    </p>
-                    <h3 class="post-title">
-                      <a href="posts/sample-post.html">[Title of my latest post]</a>
-                    </h3>
-                    <p>[Two sentences that say what the post is about and why someone should read it.]</p>
-                    <ul class="tag-list" aria-label="Topics">
-                      <li class="tag">[Topic]</li>
-                      <li class="tag">[Topic]</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
+              <p class="meta">
+                <time datetime="2026-12-14">14 December 2026</time> &middot; 4 min read
+              </p>
+              <h3 class="post-title">
+                <a href="posts/ambition-is-the-bottleneck.html">My agent is not the slow one. I am.</a>
+              </h3>
+              <p>Notes on Addy Osmani's essay about ambition and AI agents: why a faster engine in the old factory changes nothing, and why checking the work is now the hard part.</p>
+              <ul class="tag-list" aria-label="Topics">
+                <li class="tag">AI agents</li>
+                <li class="tag">Productivity</li>
+              </ul>
             </article>
 
             <h2 class="mb-4">Earlier posts</h2>
 
-            <!-- Older posts as a simple list: date, title, one-line summary.
+            <!-- Older posts as a simple list: date, title, short summary.
                  Each row is its own <article> inside the <li>. -->
             <ul class="post-list">
               <li class="post-row">
                 <article>
                   <p class="meta">
-                    <time datetime="2026-11-02">2 November 2026</time> &middot; 4 min read
+                    <time datetime="2026-12-14">14 December 2026</time> &middot; 4 min read
                   </p>
                   <h3 class="post-title">
-                    <a href="posts/sample-post.html">[Title of an earlier post]</a>
+                    <a href="posts/brief-it-like-a-new-hire.html">Brief the agent like a new hire</a>
                   </h3>
-                  <p>[One or two sentences summarising the post.]</p>
+                  <p>What I took from Greg Isenberg's guide to AI agents: a five-line brief, a folder that works as memory, and one-page skills. None of it is magic, which is the good news.</p>
                   <ul class="tag-list" aria-label="Topics">
-                    <li class="tag">[Topic]</li>
+                    <li class="tag">AI agents</li>
+                    <li class="tag">Workflow</li>
                   </ul>
                 </article>
               </li>
               <li class="post-row">
                 <article>
                   <p class="meta">
-                    <time datetime="2026-09-18">18 September 2026</time> &middot; 6 min read
+                    <time datetime="2026-12-14">14 December 2026</time> &middot; 3 min read
                   </p>
                   <h3 class="post-title">
-                    <a href="posts/sample-post.html">[Title of an earlier post]</a>
+                    <a href="posts/attention-is-a-skill.html">Attention is a skill too, apparently</a>
                   </h3>
-                  <p>[One or two sentences summarising the post.]</p>
+                  <p>A researcher reads Dan Koe on personal brands. I disagree with some of it and still came away with a to-do list.</p>
                   <ul class="tag-list" aria-label="Topics">
-                    <li class="tag">[Topic]</li>
-                    <li class="tag">[Topic]</li>
-                  </ul>
-                </article>
-              </li>
-              <li class="post-row">
-                <article>
-                  <p class="meta">
-                    <time datetime="2026-06-05">5 June 2026</time> &middot; 3 min read
-                  </p>
-                  <h3 class="post-title">
-                    <a href="posts/sample-post.html">[Title of an earlier post]</a>
-                  </h3>
-                  <p>[One or two sentences summarising the post.]</p>
-                  <ul class="tag-list" aria-label="Topics">
-                    <li class="tag">[Topic]</li>
+                    <li class="tag">Writing</li>
+                    <li class="tag">Career</li>
                   </ul>
                 </article>
               </li>
@@ -211,17 +182,21 @@
 
             <div class="side-box">
               <h2>About this blog</h2>
-              <p>[Two sentences on why I write here and who the posts are for.]</p>
+              <p>
+                Mostly notes to my future self. I write down what I read and
+                what I got wrong, so that I only have to learn it once.
+              </p>
             </div>
 
             <div class="side-box">
               <h2>Topics</h2>
               <!-- same .tag style as on the Projects page -->
               <ul class="tag-list">
-                <li class="tag">[Topic]</li>
-                <li class="tag">[Topic]</li>
-                <li class="tag">[Topic]</li>
-                <li class="tag">[Topic]</li>
+                <li class="tag">AI agents</li>
+                <li class="tag">Workflow</li>
+                <li class="tag">Productivity</li>
+                <li class="tag">Writing</li>
+                <li class="tag">Career</li>
               </ul>
             </div>
 

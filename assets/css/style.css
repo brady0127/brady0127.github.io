@@ -612,7 +612,11 @@ main { padding-bottom: 4rem; }
   margin-top: -0.25rem;
   margin-bottom: 0.3rem;
   font-size: 2.25rem;
-  font-weight: 700;   /* my name is the one heading that is set in bold */
+  font-weight: 400;
+  /* Times only comes in regular and bold, and bold was too heavy for my
+     name. A thin outline in the text colour thickens the regular letters
+     a little, which gives a weight in between the two. */
+  -webkit-text-stroke: 0.45px currentColor;
 }
 
 /* "(Brady)" inside my name, in italics: it is the name people actually
@@ -881,19 +885,12 @@ main { padding-bottom: 4rem; }
 
 /* Big first post on the blog page */
 .post-featured {
-  overflow: hidden;
+  padding: 1.25rem;
   border: 1px solid var(--site-border);
   border-radius: var(--site-radius);
 }
 
-.post-featured-img {
-  width: 100%;
-  height: 100%;
-  min-height: 12rem;
-  object-fit: cover;   /* fill the column without stretching the picture */
-}
-
-.post-featured-body { padding: 1.25rem 1.25rem 1.25rem 0.5rem; }
+.post-featured p { margin-bottom: 0.6rem; }
 
 .post-title {
   margin-bottom: 0.3rem;
@@ -981,6 +978,10 @@ main { padding-bottom: 4rem; }
 
 .post-body blockquote p { margin-bottom: 0; }
 
+.post-body ul { margin-bottom: 0.85rem; }
+
+.post-body li { margin-bottom: 0.3rem; }
+
 .post-body pre {
   margin: 1.25rem 0;
   padding: 0.85rem 1rem;
@@ -1006,23 +1007,44 @@ main { padding-bottom: 4rem; }
    12. OTHERS PAGE
    ========================================================================== */
 
-/* Photo carousel (Bootstrap component, only the caption is restyled) */
+/* Photo carousel (Bootstrap component) */
 .life-carousel {
   overflow: hidden;
   border: 1px solid var(--site-border);
   border-radius: var(--site-radius);
 }
 
-/* Dark strip behind the caption so white text stays readable on any photo.
-   These colours are fixed on purpose: they sit on a photo, not on the
-   page, so they must not flip with the theme. */
+/* One slide = one row of photos. All photos in the row have the same
+   height and touch each other with a thin gap, so the edges line up like
+   a collage. object-fit trims a picture a little instead of stretching
+   it when its shape does not match its slot exactly. */
+.photo-row {
+  display: flex;
+  gap: 3px;
+  height: 18.5rem;
+}
+
+.photo-row img {
+  min-width: 0;      /* lets flex shrink a picture below its real width */
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The numbers are the shapes of the photos: 4:3 for landscape and 3:4 for
+   portrait, written with the same height (16:12 and 9:12). A landscape
+   photo therefore gets 16 parts of the width and a portrait one 9. */
+.photo-wide { flex: 16 1 0; }
+.photo-tall { flex: 9 1 0; }
+
+/* The caption sits under the photos, not on top of them, so it never
+   covers a face. The colours are fixed on purpose: a dark strip with
+   white text, the same in the light and the dark theme. The extra space
+   at the bottom is where Bootstrap puts the dots. */
 .life-carousel .carousel-caption {
-  right: 0;
-  bottom: 0;
-  left: 0;
-  padding: 0.75rem 1.25rem 2.5rem;
+  position: static;
+  padding: 0.75rem 1.25rem 2.25rem;
   text-align: left;
-  background-color: rgba(22, 25, 29, 0.8);
+  background-color: #16191d;
 }
 
 .life-carousel .carousel-caption h3 {
@@ -1034,6 +1056,10 @@ main { padding-bottom: 4rem; }
   margin-bottom: 0;
   color: #e8eaed;
 }
+
+/* the arrows belong to the photos, so they stop above the caption */
+.life-carousel .carousel-control-prev,
+.life-carousel .carousel-control-next { bottom: auto; height: 18.5rem; }
 
 /* Hobby blocks: icon on the left, text on the right */
 .hobby {
@@ -1092,6 +1118,21 @@ main { padding-bottom: 4rem; }
   width: 100%;
   height: calc(100% + 3.5rem);
   border: 0;
+}
+
+/* Left column of the contact block, next to the form. A flex column, so
+   the last paragraph (my address) can be pushed to the bottom and end at
+   the same height as the form's buttons. */
+.contact-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-direct {
+  margin-top: auto;
+  /* the form has an (empty) status line under its buttons; this margin
+     lifts my address by the same amount so it ends level with the buttons */
+  margin-bottom: 0.85rem;
 }
 
 /* Contact form */
@@ -1176,7 +1217,6 @@ body,
   .intro h1 { margin-top: 0; }
   .contact-links { margin-bottom: 0; }
 
-  .post-featured-body { padding: 1.1rem 1.25rem 1.25rem; }
 }
 
 /* Phones */
@@ -1201,12 +1241,11 @@ body,
   .cv-frame { height: 30rem; }
   .map-crop { height: 17rem; }
 
-  /* captions under the photo instead of on top of it, there is no room */
-  .life-carousel .carousel-caption {
-    position: static;
-    padding-bottom: 0.85rem;
-    background-color: #16191d;
-  }
+  /* three or four photos next to each other are small on a phone, so the
+     row is lower; that keeps every photo close to its real shape */
+  .photo-row,
+  .life-carousel .carousel-control-prev,
+  .life-carousel .carousel-control-next { height: 9.5rem; }
 
   .back-to-top { right: 0.75rem; bottom: 0.75rem; }
 }
