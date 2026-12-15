@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#1f2328"/>
-  <text x="32" y="43" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="28" fill="#ffffff">BZ</text>
+  <!-- site icon: one thin serif B that nearly fills a dark square -->
+  <rect width="64" height="64" fill="#1f3a4d"/>
+  <text x="32" y="56" text-anchor="middle" font-family="'Times New Roman', Times, serif" font-size="72" fill="#ffffff">B</text>
 </svg>

@@ -5,8 +5,8 @@
    I write here overrides Bootstrap's defaults. Bootstrap does the grid and
    the interactive components; this file does the "look".
 
-   The look I am going for is the plain academic homepage: white page, one
-   typeface, blue links, a narrow column, nothing that moves or glows.
+   The look I am going for is the plain academic homepage: white page, thin
+   serif headings, blue links, a narrow column, nothing that moves or glows.
 
    Contents
      1.  Design tokens   (colours, fonts, spacing - light and dark theme)
@@ -39,7 +39,8 @@
      links only, so a blue word always means "you can click this". */
   --site-bg: #ffffff;            /* page background */
   --site-surface: #f6f7f9;       /* quiet panels: code, sidebar boxes */
-  --site-ink: #16191d;           /* headings, names, strong text */
+  --site-ink: #16191d;           /* names, small headings, strong text */
+  --site-heading: #44566a;       /* big serif headings: slate, not black */
   --site-text: #2f353c;          /* paragraphs */
   --site-muted: #5f6873;         /* dates, venues, captions (passes AA) */
   --site-link: #1d5fad;          /* links */
@@ -50,11 +51,14 @@
   --site-solid: #1f2328;         /* filled buttons, active tab */
   --site-on-solid: #ffffff;      /* text on top of --site-solid */
 
-  /* One typeface for the whole site. The names after it are fallbacks; the
-     PingFang / YaHei entries are there for the Chinese characters of my
-     name, which Source Sans does not contain. */
+  /* Sans-serif for everything that is read as text. The names after the
+     first one are fallbacks; the PingFang / YaHei entries are there for the
+     Chinese characters of my name, which Source Sans does not contain. */
   --site-font: "Source Sans 3", "Helvetica Neue", Arial, "PingFang SC",
                "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  /* Page titles and section titles are set in Times at normal weight.
+     Big, thin and slate-coloured: they stand out by size, not by boldness. */
+  --site-font-heading: "Times New Roman", Times, Tinos, serif;
   --site-font-mono: Menlo, Consolas, "Courier New", monospace;
 
   /* Type scale. Body is a bit above 16px because the pages are text heavy. */
@@ -90,6 +94,7 @@
   --site-bg: #1b1d21;
   --site-surface: #24272c;
   --site-ink: #f0f2f4;
+  --site-heading: #c5d0dc;
   --site-text: #cdd2d8;
   --site-muted: #9ca4ae;
   --site-link: #8cbaf2;
@@ -126,8 +131,18 @@ h1, h2, h3, h4 {
   color: var(--site-ink);
 }
 
-h1 { font-size: 2.25rem; }
-h2 { font-size: 1.5rem; }
+/* h1 + h2 = the serif titles (see --site-font-heading above).
+   h3 + h4 stay sans-serif and bold: paper titles, card titles and other
+   small headings sit right next to body text and need the weight. */
+h1, h2 {
+  font-family: var(--site-font-heading);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--site-heading);
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 1.875rem; }
 h3 { font-size: 1.1875rem; }
 h4 { font-size: 1.0625rem; }
 
@@ -200,7 +215,7 @@ main { padding-bottom: 4rem; }
    sometimes a short sentence. */
 .section-head {
   margin-bottom: 1.25rem;
-  padding-bottom: 0.5rem;
+  padding-bottom: 0.6rem;
   border-bottom: 1px solid var(--site-border);
 }
 
@@ -289,7 +304,8 @@ main { padding-bottom: 4rem; }
 .site-header .nav-link {
   margin-left: 0.25rem;
   padding: 0.35rem 0.7rem;
-  color: var(--site-text);
+  font-weight: 500;   /* one step above body text so the menu stands out */
+  color: var(--site-ink);
 }
 
 .site-header .nav-link:hover,
@@ -301,7 +317,7 @@ main { padding-bottom: 4rem; }
 /* Current page: bolder AND underlined, so it does not rely on colour
    alone (week 11 accessibility checklist). */
 .site-header .nav-link.active {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--site-ink);
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -560,14 +576,16 @@ main { padding-bottom: 4rem; }
   color: var(--site-muted);
 }
 
-.intro h1 { margin-bottom: 0.15rem; }
+.intro h1 {
+  margin-bottom: 0.3rem;
+  font-size: 3.5rem;
+}
 
-/* my Chinese name next to the English one, lighter so it reads as a note */
-.intro-alias {
-  margin-left: 0.4rem;
-  font-size: 1.375rem;
-  font-weight: 400;
-  color: var(--site-muted);
+/* "(Brady)" inside my name: the link blue and italic, so the name people
+   actually call me is the first thing that catches the eye */
+.intro-nick {
+  font-style: italic;
+  color: var(--site-link);
 }
 
 .intro-role {
@@ -907,7 +925,7 @@ main { padding-bottom: 4rem; }
 
 .side-box h2 {
   margin-bottom: 0.5rem;
-  font-size: 1.1875rem;
+  font-size: 1.5rem;
 }
 
 .side-box p:last-child { margin-bottom: 0; }
@@ -1147,12 +1165,12 @@ body,
 @media (max-width: 575.98px) {
   :root { --site-section-space: 2.25rem; }
 
-  h1 { font-size: 1.875rem; }
-  h2 { font-size: 1.375rem; }
+  h1 { font-size: 2.375rem; }
+  h2 { font-size: 1.625rem; }
+  .intro h1 { font-size: 2.625rem; }
 
   /* 张斌 | Bin Zhang + two buttons have to fit on a 320px screen */
   .site-brand { font-size: 1.375rem; }
-  .intro-alias { font-size: 1.125rem; }
 
   .page-header { padding-top: 2rem; }
 

@@ -34,7 +34,7 @@ assets/docs/          the PDF versions of my CV
 
 - HTML5 and CSS3, written by hand
 - Bootstrap 5.3 and Bootstrap Icons (from the CDN) for the grid and components
-- Google Fonts: Source Sans 3
+- Google Fonts: Source Sans 3 (text); headings in Times New Roman
 - Light and dark theme, switched with the button in the header
 - A few lines of plain JavaScript, no framework and no build step
 
