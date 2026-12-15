@@ -526,10 +526,28 @@ main { padding-bottom: 4rem; }
 .pub { margin-bottom: 1.75rem; }
 .pub:last-child { margin-bottom: 0; }
 
-.pub-title {
+/* title on the left, start and end date pushed to the right edge;
+   on a narrow screen the date wraps onto its own line under the title */
+.pub-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 1rem;
   margin-bottom: 0.2rem;
+}
+
+.pub-title {
+  margin-bottom: 0;
   font-size: 1.125rem;
   line-height: 1.35;
+}
+
+.pub-period {
+  margin-bottom: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--site-muted);
+  white-space: nowrap;
 }
 
 .pub-meta {
@@ -558,7 +576,33 @@ main { padding-bottom: 4rem; }
   border-radius: var(--site-radius);
 }
 
-.intro h1 { margin-bottom: 0.3rem; }
+/* From tablets up the photo sits next to the text. If the text column is
+   the taller one (narrow tablet), the photo grows to the same height and
+   object-fit trims its sides a little instead of squashing the picture. */
+@media (min-width: 768px) {
+  .intro-photo {
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* Right column. Bootstrap's row already makes both columns equally tall
+   (the photo decides the height). Turning the text column into a flex
+   column lets me push the link row down with margin-top: auto, so the
+   name starts level with the top of the photo and the links end level
+   with its bottom. */
+.intro-text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The small negative margin removes the empty space that the line box
+   leaves above the capital letters; without it the name sits a few
+   pixels lower than the top edge of the photo. */
+.intro h1 {
+  margin-top: -0.3rem;
+  margin-bottom: 0.3rem;
+}
 
 /* "(Brady)" inside my name, in italics: it is the name people actually
    call me, so it should be noticed without shouting */
@@ -574,8 +618,8 @@ main { padding-bottom: 4rem; }
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 1.25rem;
-  margin: 1.25rem 0 0;
-  padding: 0;
+  margin: auto 0 -0.35rem;   /* auto = stick to the bottom of .intro-text */
+  padding: 0.75rem 0 0;
   list-style: none;
 }
 
@@ -1118,6 +1162,8 @@ body,
 @media (max-width: 767.98px) {
   .intro { padding-top: 2rem; }
   .intro-photo { max-width: 11rem; }
+  .intro h1 { margin-top: 0; }
+  .contact-links { margin-bottom: 0; }
 
   .post-featured-body { padding: 1.1rem 1.25rem 1.25rem; }
 }

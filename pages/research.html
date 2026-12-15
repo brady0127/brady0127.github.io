@@ -103,10 +103,12 @@
       <div class="container">
         <h1>Research</h1>
         <p class="lead-text">
-          I am interested in cybersecurity, data mining and machine learning.
-          This page lists the research projects I have worked on, newest
-          first. I do not have published papers yet; manuscripts in progress
-          are marked in the entries.
+          I study graph-based indexes for approximate nearest neighbour
+          search with metadata filters: how to keep them accurate as records
+          are inserted, deleted or relabelled, how to delete a record
+          completely for privacy compliance, and how to use filtered
+          retrieval on cybersecurity data. Below are the research projects I
+          have worked on, newest first. I have no published papers yet.
         </p>
       </div>
     </div>
@@ -152,16 +154,18 @@
                 <!-- one project = one <li>, data-type is used by the filter -->
                 <li class="pub" data-type="graduate">
                   <article>
-                    <h4 class="pub-title">An Efficient Indexing Method for Arbitrary-Filtering ANNS</h4>
+                    <div class="pub-top">
+                      <h4 class="pub-title">An Efficient Indexing Method for Arbitrary-Filtering ANNS</h4>
+                      <p class="pub-period">Dec 2025 &ndash; present</p>
+                    </div>
                     <p class="pub-meta">
                       <span class="tag tag-type">Graduate</span>
                       <span class="pub-venue">Master's research project, L1NNA Lab, McGill University</span>
-                      <span class="meta">Dec 2025 &ndash; present</span>
                     </p>
                     <p>
-                      Supervised by Prof. Steven Ding. The topic is
-                      approximate nearest neighbour search (ANNS) in which
-                      each query can come with an arbitrary filter.
+                      Supervised by Prof. Steven H. H. Ding. The topic is
+                      approximate nearest neighbour search (ANNS) for queries
+                      that combine a label condition with a numerical range.
                     </p>
 
                     <!-- <details> opens and closes by itself, no script
@@ -169,10 +173,17 @@
                     <details class="pub-details">
                       <summary>What I did</summary>
                       <ul>
-                        <li>Built two benchmark variants of SIFT1M in Python and designed the index (JNG).</li>
+                        <li>Reviewed how existing filtered search methods, including ACORN and WoW,
+                            apply metadata filters.</li>
+                        <li>Designed the Joint Navigating Graph: a two-level index that groups vectors
+                            by label set, searches numerical ranges with window graphs at several
+                            scales, and links the groups with bridges.</li>
+                        <li>Built two benchmark variants of SIFT1M in Python with synthetic labels and
+                            numerical attributes.</li>
                         <li>Implementing the index in C++ and reproducing baseline methods to compare
                             recall, throughput, tail latency and memory use across filter selectivities.</li>
-                        <li>A paper is planned for a database venue in the first half of 2027.</li>
+                        <li>Presented the design at the November 2026 meeting of the ZenithVector project.
+                            A paper is planned for a database venue in the first half of 2027.</li>
                       </ul>
                     </details>
 
@@ -202,11 +213,13 @@
 
                 <li class="pub" data-type="undergraduate">
                   <article>
-                    <h4 class="pub-title">Wearable Sensor-based Human Activity Recognition with Deep Learning</h4>
+                    <div class="pub-top">
+                      <h4 class="pub-title">Wearable Sensor-based Human Activity Recognition with Deep Learning</h4>
+                      <p class="pub-period">Sep 2024 &ndash; May 2025</p>
+                    </div>
                     <p class="pub-meta">
                       <span class="tag tag-type">Undergraduate</span>
                       <span class="pub-venue">Final-year project, University of Nottingham Ningbo China</span>
-                      <span class="meta">Sep 2024 &ndash; May 2025</span>
                     </p>
                     <p>
                       Supervised by Prof. Kian-Ming Lim. I proposed and
@@ -248,11 +261,13 @@
 
                 <li class="pub" data-type="undergraduate">
                   <article>
-                    <h4 class="pub-title">Strategies for the Iterated Prisoner's Dilemma</h4>
+                    <div class="pub-top">
+                      <h4 class="pub-title">Strategies for the Iterated Prisoner's Dilemma</h4>
+                      <p class="pub-period">May 2023 &ndash; Sep 2023</p>
+                    </div>
                     <p class="pub-meta">
                       <span class="tag tag-type">Undergraduate</span>
-                      <span class="pub-venue">Research assistant, Ningbo, China</span>
-                      <span class="meta">May 2023 &ndash; Sep 2023</span>
+                      <span class="pub-venue">Research assistant in a five-person team, Ningbo, China</span>
                     </p>
                     <p>
                       A team study that used game theory and evolutionary
@@ -279,11 +294,13 @@
 
                 <li class="pub" data-type="undergraduate">
                   <article>
-                    <h4 class="pub-title">Applying Sperner's Lemma to Fair Division in Resource Allocation</h4>
+                    <div class="pub-top">
+                      <h4 class="pub-title">Applying Sperner's Lemma to Fair Division in Resource Allocation</h4>
+                      <p class="pub-period">Mar 2023 &ndash; Jun 2023</p>
+                    </div>
                     <p class="pub-meta">
                       <span class="tag tag-type">Undergraduate</span>
                       <span class="pub-venue">Student research team leader, Ningbo, China</span>
-                      <span class="meta">Mar 2023 &ndash; Jun 2023</span>
                     </p>
                     <p>
                       Led a student team that applied Sperner's Lemma and
@@ -333,6 +350,7 @@
         <ul class="footer-links">
           <li><a href="mailto:brady.binzhang@gmail.com">Email</a></li>
           <li><a href="https://github.com/brady0127">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/bin-zhang-304171293">LinkedIn</a></li>
         </ul>
       </div>
       <p class="footer-note">Be the glitch in their system.</p>

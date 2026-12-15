@@ -115,7 +115,9 @@
                  alt="Bin Zhang outdoors under a blue sky, wearing glasses and a dark jacket">
           </div>
 
-          <div class="col-md-8">
+          <!-- .intro-text is a flex column: the links are pushed to its
+               bottom edge, so they line up with the bottom of the photo -->
+          <div class="col-md-8 intro-text">
             <!-- Brady is the name I go by in English, so it gets its own
                  style inside the heading -->
             <h1 id="introTitle">Bin <span class="intro-nick">(Brady)</span> Zhang</h1>
@@ -125,23 +127,15 @@
             <p>
               I am a research-track master's student in Information Studies
               (Data Science) at
-              <a href="https://www.mcgill.ca/">McGill University</a> in
-              Montr&eacute;al, where I work in the L1NNA Lab under the
-              supervision of Prof. Steven Ding. Before McGill I completed a
-              BSc (Hons) in Computer Science at the University of Nottingham
-              Ningbo China, including an exchange year at the University of
-              Glasgow.
+              <a href="https://www.mcgill.ca/">McGill University</a>, working
+              in the L1NNA Lab with Prof. Steven H. H. Ding. Before McGill I studied
+              Computer Science at the University of Nottingham Ningbo China,
+              with an exchange year at the University of Glasgow.
             </p>
             <p>
-              My interests are in cybersecurity, data mining and machine
-              learning. At the moment I am working on an efficient indexing
-              method for approximate nearest neighbour search with arbitrary
-              filters.
-            </p>
-            <p>
-              Outside the lab I have worked as a data engineering and data
-              analysis intern at Inspur, Beijing Computing Center, Likai and
-              Meituan. The best way to reach me is e-mail.
+              I study graph-based indexes for approximate nearest neighbour
+              search (ANNS) with metadata filters, and I am interested in
+              using filtered retrieval on cybersecurity data.
             </p>
 
             <!-- The links most visitors come for. Each one has a word next
@@ -160,6 +154,11 @@
               <li>
                 <a href="https://github.com/brady0127">
                   <i class="bi bi-github" aria-hidden="true"></i> GitHub
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/bin-zhang-304171293">
+                  <i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn
                 </a>
               </li>
             </ul>
@@ -182,9 +181,10 @@
         </div>
 
         <ul class="interest-list">
-          <li><strong>Cybersecurity</strong> &ndash; using data and learning methods on security problems.</li>
-          <li><strong>Data mining and analytics</strong> &ndash; getting useful structure out of large datasets, including fast similarity search over vectors.</li>
-          <li><strong>Machine learning</strong> &ndash; deep models for sequence and sensor data, such as human activity recognition.</li>
+          <li><strong>Filtered vector search</strong> &ndash; graph-based indexes for nearest neighbour search with metadata filters.</li>
+          <li><strong>Indexes that change</strong> &ndash; keeping an index accurate as records are inserted, deleted or relabelled.</li>
+          <li><strong>Deletion for privacy</strong> &ndash; removing a record from an index completely, as privacy rules require.</li>
+          <li><strong>Cybersecurity data</strong> &ndash; filtered retrieval over security datasets.</li>
         </ul>
 
       </div>
@@ -219,9 +219,13 @@
                  <a href="pages/projects.html">More on the Projects page</a>.</p>
             </li>
             <li class="news-item">
+              <time class="news-date" datetime="2026-11">Nov 2026</time>
+              <p>Presented my index design at the monthly online meeting of the ZenithVector project.</p>
+            </li>
+            <li class="news-item">
               <time class="news-date" datetime="2025-12">Dec 2025</time>
               <p>Started my master's research project on filtered nearest neighbour search
-                 in the L1NNA Lab with Prof. Steven Ding.</p>
+                 in the L1NNA Lab with Prof. Steven H. H. Ding.</p>
             </li>
             <li class="news-item">
               <time class="news-date" datetime="2025-09">Sep 2025</time>
@@ -263,25 +267,31 @@
 
           <li class="pub">
             <article>
-              <h3 class="pub-title">An Efficient Indexing Method for Arbitrary-Filtering ANNS</h3>
+              <!-- title and dates share one line, the dates sit on the right -->
+              <div class="pub-top">
+                <h3 class="pub-title">An Efficient Indexing Method for Arbitrary-Filtering ANNS</h3>
+                <p class="pub-period">Dec 2025 &ndash; present</p>
+              </div>
               <p class="pub-meta">
                 <span class="pub-venue">Master's research project, L1NNA Lab, McGill University</span>
-                <span class="meta">Dec 2025 &ndash; present</span>
               </p>
               <p>
-                Approximate nearest neighbour search where every query can
-                carry its own filter. I am designing and implementing a new
-                index in C++ and comparing it with existing methods.
+                Nearest neighbour search for queries that combine a label
+                condition with a numerical range. I designed the Joint
+                Navigating Graph, a two-level index, and am implementing it
+                in C++.
               </p>
             </article>
           </li>
 
           <li class="pub">
             <article>
-              <h3 class="pub-title">Wearable Sensor-based Human Activity Recognition with Deep Learning</h3>
+              <div class="pub-top">
+                <h3 class="pub-title">Wearable Sensor-based Human Activity Recognition with Deep Learning</h3>
+                <p class="pub-period">Sep 2024 &ndash; May 2025</p>
+              </div>
               <p class="pub-meta">
                 <span class="pub-venue">Final-year project, University of Nottingham Ningbo China</span>
-                <span class="meta">Sep 2024 &ndash; May 2025</span>
               </p>
               <p>
                 MIRA-Trans, a multi-head Transformer architecture for
@@ -318,7 +328,7 @@
               <p class="timeline-period">Sep 2025 &ndash; Jun 2027 (expected)</p>
             </div>
             <p>Master of Information Studies, Data Science track (research), Montr&eacute;al, Canada</p>
-            <p class="text-soft">Average mark 3.9 / 4.0. Supervisor: Prof. Steven Ding, L1NNA Lab.</p>
+            <p class="text-soft">GPA 3.9 / 4.0. Supervisor: Prof. Steven H. H. Ding, L1NNA Lab.</p>
           </li>
           <li class="timeline-item">
             <div class="timeline-top">
@@ -326,7 +336,7 @@
               <p class="timeline-period">Sep 2021 &ndash; Jun 2025</p>
             </div>
             <p>BSc (Hons) in Computer Science, Ningbo, China</p>
-            <p class="text-soft">2025 Creative Consulting Scholarship, Nottingham Advantage Award, 2024 Golden Interns Award.</p>
+            <p class="text-soft">GPA 3.56 / 4.00. Creative Consulting Scholarship (2025), Golden Interns Award (2024).</p>
           </li>
           <li class="timeline-item">
             <div class="timeline-top">
@@ -358,6 +368,7 @@
         <ul class="footer-links">
           <li><a href="mailto:brady.binzhang@gmail.com">Email</a></li>
           <li><a href="https://github.com/brady0127">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/bin-zhang-304171293">LinkedIn</a></li>
         </ul>
       </div>
       <p class="footer-note">Be the glitch in their system.</p>
