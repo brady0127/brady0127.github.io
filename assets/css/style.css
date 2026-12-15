@@ -163,6 +163,15 @@ a:hover {
 
 strong { color: var(--site-ink); }
 
+/* Abbreviations such as UNNC. Bootstrap gives them a dotted underline and
+   a question-mark cursor, which looks like something is wrong. I turn both
+   off; the full name still appears as a tooltip when the mouse rests on
+   the word, and screen readers can still read it from the title. */
+abbr[title] {
+  text-decoration: none;
+  cursor: inherit;
+}
+
 /* Visible outline when someone moves through the page with the Tab key.
    Never remove this, keyboard users depend on it. */
 a:focus-visible,
@@ -600,8 +609,10 @@ main { padding-bottom: 4rem; }
    leaves above the capital letters; without it the name sits a few
    pixels lower than the top edge of the photo. */
 .intro h1 {
-  margin-top: -0.3rem;
+  margin-top: -0.25rem;
   margin-bottom: 0.3rem;
+  font-size: 2.25rem;
+  font-weight: 700;   /* my name is the one heading that is set in bold */
 }
 
 /* "(Brady)" inside my name, in italics: it is the name people actually
