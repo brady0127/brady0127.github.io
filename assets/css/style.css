@@ -623,6 +623,11 @@ main { padding-bottom: 4rem; }
   -webkit-text-stroke: 0.6px currentColor;
 }
 
+/* The bio paragraphs are justified: both edges straight, so the text
+   block lines up with the photo on the left and the column edge on the
+   right. Only here; ragged-right is easier to read in long text. */
+.intro-text > p:not(.intro-role) { text-align: justify; }
+
 .intro-role {
   margin-bottom: 1.1rem;
   color: var(--site-muted);
@@ -885,11 +890,12 @@ main { padding-bottom: 4rem; }
    11. BLOG PAGE + SINGLE POST
    ========================================================================== */
 
-/* Big first post on the blog page */
+/* Latest post on the blog page. No box around it: its text starts at the
+   same left edge as the headings and the list below, and only the bigger
+   title and the line under it set it apart. */
 .post-featured {
-  padding: 1.25rem;
-  border: 1px solid var(--site-border);
-  border-radius: var(--site-radius);
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--site-border);
 }
 
 .post-featured p { margin-bottom: 0.6rem; }
