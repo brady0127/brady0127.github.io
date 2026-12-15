@@ -7,14 +7,14 @@
   site can read or download my official CV here. There are two versions,
   a research one and an industry one, so they sit behind two tabs.
 
-  Blocks: Header -> Page title -> PDF viewer with tabs -> Skills / languages
-          / awards -> Footer
+  Blocks: Header -> Page title -> PDF viewer with tabs -> Skills, tools,
+          languages and awards -> Footer
 -->
 <head>
   <meta charset="UTF-8">
   <!-- without this line phones render the desktop layout zoomed out -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Curriculum vitae of Bin Zhang: research CV and industry resume as PDF, plus skills at a glance.">
+  <meta name="description" content="CV of Bin Zhang: research CV and industry resume as PDF, plus skills, tools, languages and awards.">
   <meta name="author" content="Bin Zhang">
   <title>CV | Bin Zhang</title>
 
@@ -104,10 +104,7 @@
     <div class="page-header">
       <div class="container">
         <h1>CV</h1>
-        <p class="lead-text">
-          Two versions of my CV, one written for research positions and one
-          for industry roles. Read them here or download the PDF.
-        </p>
+        <p class="lead-text">My research CV and my resume.</p>
       </div>
     </div>
     <!-- ==================== Page Title End ==================== -->
@@ -144,14 +141,14 @@
           <!-- ---------- Pane 1: research CV ---------- -->
           <div class="tab-pane fade show active" id="researchPane"
                role="tabpanel" aria-labelledby="researchTab" tabindex="0">
-            <div class="cv-doc">
+            <div>
 
               <!-- title on the left, buttons on the right; they wrap onto
                    two lines by themselves when the screen is narrow -->
               <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
                 <div>
                   <h3 class="mb-1">Research CV</h3>
-                  <!-- TODO: update this date whenever I upload a new PDF -->
+                  <!-- this date has to be changed by hand when I upload a new PDF -->
                   <p class="meta mb-0">Last updated: <time datetime="2026-12">December 2026</time></p>
                 </div>
                 <ul class="link-row">
@@ -185,7 +182,7 @@
           <!-- ---------- Pane 2: industry resume ---------- -->
           <div class="tab-pane fade" id="industryPane"
                role="tabpanel" aria-labelledby="industryTab" tabindex="0">
-            <div class="cv-doc">
+            <div>
 
               <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
                 <div>

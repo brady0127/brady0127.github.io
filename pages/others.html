@@ -3,11 +3,11 @@
 <!--
   others.html  -  OTHERS PAGE  (page 6 of 6 in my approved sitemap)
 
-  Purpose (from my proposal): the personal side. Photos of daily life, the
-  city I live in, and a way to write to me.
+  Purpose (from my proposal): the personal side. Photos, hobbies, the
+  cities I have been to, and a way to write to me.
 
   Blocks: Header -> Page title -> Photo carousel -> Hobbies
-          -> Places table + map -> Contact form -> Footer
+          -> Cities table + world map -> Contact form -> Footer
 -->
 <head>
   <meta charset="UTF-8">
@@ -234,8 +234,8 @@
             <div class="hobby">
               <i class="bi bi-camera hobby-icon" aria-hidden="true"></i>
               <div>
-                <h3>Landscape photography</h3>
-                <p>Skies, coastlines and city skylines.</p>
+                <h3>Photography</h3>
+                <p>Mostly landscapes: skies, coasts and skylines.</p>
               </div>
             </div>
           </div>
@@ -273,7 +273,9 @@
                  phone instead of breaking the page width -->
             <div class="table-responsive">
               <table class="table site-table">
-                <caption>Places I have lived in, studied in or visited, by country</caption>
+                <!-- The caption names the table for screen readers. It is hidden
+                     on screen because the heading above already says it. -->
+                <caption class="visually-hidden">Cities I have lived in, studied in or visited</caption>
                 <thead>
                   <tr>
                     <!-- scope tells screen readers what each header labels -->
@@ -297,6 +299,11 @@
                     <th scope="row">Edinburgh</th>
                     <td>UK</td>
                     <td>A trip during my year in Scotland</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">London</th>
+                    <td>UK</td>
+                    <td>Four trips so far</td>
                   </tr>
                   <tr>
                     <th scope="row">Ningbo</th>

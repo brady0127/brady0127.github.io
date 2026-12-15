@@ -148,8 +148,7 @@ h4 { font-size: 1.0625rem; }
 
 p { margin-bottom: 0.85rem; }
 
-/* Links are underlined only on hover. Inside a paragraph the blue colour is
-   the only sign, so I checked it against the grey text around it. */
+/* Links in menus, lists and headings are underlined only on hover. */
 a {
   color: var(--site-link);
   text-decoration: none;
@@ -158,6 +157,15 @@ a {
 a:hover {
   color: var(--site-link-hover);
   text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* A link in the middle of a sentence is always underlined. There the blue
+   colour alone is not enough: some people cannot tell it from the grey
+   text around it (week 11: do not rely on colour only). */
+main p a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
@@ -493,7 +501,7 @@ main { padding-bottom: 4rem; }
   border-radius: var(--site-radius);
 }
 
-/* outlined version, used for the publication type */
+/* outlined version, used for the stage of a research project */
 .tag-type {
   color: var(--site-ink);
   background-color: transparent;
@@ -580,19 +588,15 @@ main { padding-bottom: 4rem; }
 /* --- Intro: photo on the left, who I am on the right ----------------------- */
 .intro { padding-top: 3.25rem; }
 
+/* The photo has a fixed shape (width : height = 280 : 388), chosen so that
+   on a laptop it is exactly as tall as the text next to it. It does not
+   change with the text; object-fit trims the sides of the picture a little
+   instead of squashing it. */
 .intro-photo {
   width: 100%;
+  aspect-ratio: 280 / 388;
+  object-fit: cover;
   border-radius: var(--site-radius);
-}
-
-/* From tablets up the photo sits next to the text. If the text column is
-   the taller one (narrow tablet), the photo grows to the same height and
-   object-fit trims its sides a little instead of squashing the picture. */
-@media (min-width: 768px) {
-  .intro-photo {
-    height: 100%;
-    object-fit: cover;
-  }
 }
 
 /* Right column. Bootstrap's row already makes both columns equally tall
@@ -605,35 +609,32 @@ main { padding-bottom: 4rem; }
   flex-direction: column;
 }
 
-/* The small negative margin removes the empty space that the line box
-   leaves above the capital letters; without it the name sits a few
-   pixels lower than the top edge of the photo. */
+/* My name is the one heading set in the body typeface, semi-bold: the
+   classic look of a personal page. The negative margin removes the empty
+   space that the line box leaves above the capital letters, so the top
+   of the letters is level with the top edge of the photo. */
 .intro h1 {
-  margin-top: -0.25rem;
+  margin-top: -0.5rem;
   margin-bottom: 0.3rem;
-  font-size: 2.25rem;
-  font-weight: 400;
-  /* Times only comes in regular and bold, and bold was too heavy for my
-     name. A thin outline in the text colour thickens the regular letters
-     a little, which gives a weight in between the two. */
-  -webkit-text-stroke: 0.45px currentColor;
+  font-family: var(--site-font);
+  font-size: 2.125rem;
+  font-weight: 600;
+  color: var(--site-ink);
 }
-
-/* "(Brady)" inside my name, in italics: it is the name people actually
-   call me, so it should be noticed without shouting */
-.intro-nick { font-style: italic; }
 
 .intro-role {
   margin-bottom: 1.1rem;
   color: var(--site-muted);
 }
 
-/* Email / CV / Scholar ... as one line of links with small icons */
+/* Email / CV / GitHub / LinkedIn as one line of links with small icons */
 .contact-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 1.25rem;
-  margin: auto 0 -0.35rem;   /* auto = stick to the bottom of .intro-text */
+  /* auto = stick to the bottom of .intro-text; the negative value lets the
+     line box hang below the photo so the letters stand on its bottom edge */
+  margin: auto 0 -0.5625rem;
   padding: 0.75rem 0 0;
   list-style: none;
 }
@@ -678,7 +679,7 @@ main { padding-bottom: 4rem; }
 
 .news-item p { margin-bottom: 0; }
 
-/* "All publications" style link under a block */
+/* "All research projects" style link under a block */
 .more-link {
   margin-top: 1.25rem;
   margin-bottom: 0;
