@@ -1,0 +1,1198 @@
+/* ==========================================================================
+   style.css  --  Bin Zhang, personal CV website (INFS 634 final project)
+
+   This file is loaded AFTER bootstrap.min.css on every page, so whatever
+   I write here overrides Bootstrap's defaults. Bootstrap does the grid and
+   the interactive components; this file does the "look".
+
+   Contents
+     1.  Design tokens   (colours, fonts, spacing - change the theme here)
+     2.  Base elements   (body, headings, links, focus outline)
+     3.  Layout helpers  (sections, page header, section heading)
+     4.  Header + navbar (same on every page)
+     5.  Footer          (same on every page)
+     6.  Reusable parts  (buttons, tags, link rows, cards)
+     7.  Home page
+     8.  CV page
+     9.  Research page
+     10. Projects page
+     11. Blog page + single post
+     12. Others page
+     13. Motion
+     14. Breakpoints     (@media queries, small screens)
+     15. Print
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. DESIGN TOKENS
+   Every colour / font / spacing value used on the site is defined once here
+   and then reused with var(). That is how I keep the pages consistent: if I
+   want a different accent colour I only change one line.
+   ========================================================================== */
+:root {
+  /* Colours: warm "paper" background + dark ink + one accent (oxblood red).
+     I picked a single accent on purpose, an academic page should stay calm. */
+  --site-bg: #f8f5ef;            /* page background */
+  --site-surface: #ffffff;       /* cards, panels */
+  --site-surface-alt: #f0ebe1;   /* slightly darker band, used sparingly */
+  --site-ink: #1d1f24;           /* headings + main text */
+  --site-ink-soft: #454a52;      /* body paragraphs */
+  --site-muted: #646a73;         /* dates, captions (still passes AA contrast) */
+  --site-accent: #7b1e2b;        /* links, buttons, small highlights */
+  --site-accent-dark: #5c1420;   /* hover / pressed state of the accent */
+  --site-accent-soft: #f3e4e2;   /* pale tint behind accent tags */
+  --site-accent-rgb: 123, 30, 43;
+  --site-border: #ddd5c7;        /* hairlines and card borders */
+
+  /* Fonts: serif for headings (reads "academic"), sans-serif for long text.
+     The names after the first one are fallbacks if Google Fonts fails. */
+  --site-font-heading: "Newsreader", Georgia, "Times New Roman", serif;
+  --site-font-body: "Inter", Arial, Helvetica, sans-serif;
+  --site-font-mono: "Courier New", Courier, monospace;
+
+  /* Type scale. Body is a bit above 16px because the pages are text heavy. */
+  --site-text-base: 1.0625rem;
+  --site-text-small: 0.875rem;
+  --site-line-height: 1.7;
+
+  /* Spacing + shape */
+  --site-section-space: 4.5rem;  /* top/bottom padding of every section */
+  --site-radius: 0.5rem;
+  --site-shadow: 0 0.5rem 1.5rem rgba(29, 31, 36, 0.08);
+
+  /* Hand my values to Bootstrap so its components follow the same theme.
+     (same idea as the mystyle_bootstrap.css template from week 9) */
+  --bs-body-bg: var(--site-bg);
+  --bs-body-color: var(--site-ink-soft);
+  --bs-body-font-family: var(--site-font-body);
+  --bs-body-font-size: var(--site-text-base);
+  --bs-body-line-height: var(--site-line-height);
+  --bs-border-color: var(--site-border);
+  --bs-border-radius: var(--site-radius);
+  --bs-link-color: var(--site-accent);
+  --bs-link-color-rgb: var(--site-accent-rgb);
+  --bs-link-hover-color: var(--site-accent-dark);
+  --bs-link-hover-color-rgb: 92, 20, 32;
+  --bs-emphasis-color: var(--site-ink);
+  --bs-secondary-color: var(--site-muted);
+}
+
+
+/* ==========================================================================
+   2. BASE ELEMENTS
+   ========================================================================== */
+html {
+  /* the header is sticky, so anchor jumps (#news etc.) need to stop a bit
+     earlier, otherwise the heading hides underneath the navbar */
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  font-family: var(--site-font-body);
+  font-size: var(--site-text-base);
+  line-height: var(--site-line-height);
+  color: var(--site-ink-soft);
+  background-color: var(--site-bg);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--site-font-heading);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--site-ink);
+}
+
+h1 { font-size: 3.25rem; letter-spacing: -0.01em; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.375rem; }
+h4 { font-size: 1.125rem; }
+
+p { margin-bottom: 1rem; }
+
+a {
+  color: var(--site-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover { color: var(--site-accent-dark); }
+
+/* Visible outline when someone moves through the page with the Tab key.
+   Never remove this, keyboard users depend on it. */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--site-accent);
+  outline-offset: 3px;
+}
+
+img { max-width: 100%; height: auto; }
+
+/* "Skip to main content" link: hidden until it gets keyboard focus */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2000;
+  padding: 0.5rem 1rem;
+  color: #ffffff;
+  background-color: var(--site-ink);
+  border-radius: var(--site-radius);
+}
+
+.skip-link:hover,
+.skip-link:focus { color: #ffffff; }
+
+
+/* ==========================================================================
+   3. LAYOUT HELPERS
+   ========================================================================== */
+
+/* Every content block on every page is a .section, so the vertical rhythm
+   is identical everywhere. */
+.section {
+  padding-top: var(--site-section-space);
+  padding-bottom: var(--site-section-space);
+}
+
+/* thin rule between two sections instead of big background changes */
+.section + .section { border-top: 1px solid var(--site-border); }
+
+.section-alt { background-color: var(--site-surface-alt); }
+
+/* Title block at the top of a section: small label + h2 + optional intro */
+.section-head { margin-bottom: 2.5rem; }
+.section-head h2 { margin-bottom: 0.5rem; }
+.section-head p:last-child { margin-bottom: 0; }
+
+/* Small uppercase label that sits above a heading */
+.eyebrow {
+  margin-bottom: 0.75rem;
+  font-size: var(--site-text-small);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--site-accent);
+}
+
+/* Top block of the inner pages (CV, Research, ...) with the page <h1> */
+.page-header {
+  padding-top: 4rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--site-border);
+}
+
+.page-header h1 { margin-bottom: 1rem; }
+
+.lead-text {
+  max-width: 42rem;   /* keeps the line length readable */
+  font-size: 1.1875rem;
+  color: var(--site-ink-soft);
+}
+
+.text-soft { color: var(--site-muted); }
+
+
+/* ==========================================================================
+   4. HEADER + NAVBAR
+   ========================================================================== */
+.site-header {
+  background-color: var(--site-bg);
+  border-bottom: 1px solid var(--site-border);
+}
+
+.site-header .navbar {
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+/* My name on the left works as the logo / home link */
+.site-brand {
+  font-family: var(--site-font-heading);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--site-ink);
+}
+
+.site-brand:hover,
+.site-brand:focus { color: var(--site-accent); }
+
+.site-header .nav-link {
+  margin-left: 0.25rem;
+  padding: 0.4rem 0.85rem;
+  font-weight: 500;
+  color: var(--site-ink-soft);
+  border-bottom: 2px solid transparent;
+}
+
+.site-header .nav-link:hover,
+.site-header .nav-link:focus { color: var(--site-accent); }
+
+/* Current page: marked with colour AND an underline, so it does not rely
+   on colour alone (week 11 accessibility checklist). */
+.site-header .nav-link.active {
+  color: var(--site-accent);
+  border-bottom-color: var(--site-accent);
+}
+
+.site-header .navbar-toggler {
+  padding: 0.35rem 0.6rem;
+  border-color: var(--site-border);
+}
+
+
+/* ==========================================================================
+   5. FOOTER
+   ========================================================================== */
+.site-footer {
+  padding-top: 3.5rem;
+  padding-bottom: 2rem;
+  color: #d9d3c7;
+  background-color: var(--site-ink);
+}
+
+.site-footer h2 {
+  margin-bottom: 1rem;
+  font-family: var(--site-font-body);
+  font-size: var(--site-text-small);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.footer-name {
+  margin-bottom: 0.5rem;
+  font-family: var(--site-font-heading);
+  font-size: 1.5rem;
+  color: #ffffff;
+}
+
+.site-footer a { color: #ffffff; }
+.site-footer a:hover { color: #f1c9c4; }
+.site-footer a:focus-visible { outline-color: #ffffff; }
+
+.footer-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links li { margin-bottom: 0.4rem; }
+
+.footer-bottom {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  font-size: var(--site-text-small);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-bottom p { margin-bottom: 0.25rem; }
+
+/* Round "back to top" button, main.js shows it after some scrolling */
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1000;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: #ffffff;
+  background-color: var(--site-accent);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: var(--site-shadow);
+}
+
+.back-to-top:hover { background-color: var(--site-accent-dark); }
+
+/* the [hidden] attribute must win over display rules above */
+.back-to-top[hidden] { display: none; }
+
+
+/* ==========================================================================
+   6. REUSABLE PARTS
+   ========================================================================== */
+
+/* --- Buttons ---------------------------------------------------------------
+   Bootstrap buttons read their colours from --bs-btn-* variables, so I only
+   set those instead of rewriting the whole .btn rule. */
+.btn {
+  --bs-btn-padding-x: 1.25rem;
+  --bs-btn-padding-y: 0.55rem;
+  --bs-btn-font-weight: 500;
+  --bs-btn-border-radius: var(--site-radius);
+}
+
+.btn-sm {
+  --bs-btn-padding-x: 0.8rem;
+  --bs-btn-padding-y: 0.3rem;
+  --bs-btn-font-size: 0.875rem;
+}
+
+/* filled button = the main action in a block */
+.btn-accent {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--site-accent);
+  --bs-btn-border-color: var(--site-accent);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--site-accent-dark);
+  --bs-btn-hover-border-color: var(--site-accent-dark);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: var(--site-accent-dark);
+  --bs-btn-active-border-color: var(--site-accent-dark);
+}
+
+/* outlined button = secondary actions (PDF, Code, ...) */
+.btn-outline-accent {
+  --bs-btn-color: var(--site-accent);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--site-accent);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--site-accent);
+  --bs-btn-hover-border-color: var(--site-accent);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: var(--site-accent-dark);
+  --bs-btn-active-border-color: var(--site-accent-dark);
+}
+
+/* --- Tags (keywords, tech stack, post topics) ----------------------------- */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.1rem 0.65rem;
+  font-size: var(--site-text-small);
+  color: var(--site-ink-soft);
+  background-color: var(--site-surface);
+  border: 1px solid var(--site-border);
+  border-radius: 999px;
+}
+
+/* stronger version, used for the publication type */
+.tag-accent {
+  font-weight: 600;
+  color: var(--site-accent-dark);
+  background-color: var(--site-accent-soft);
+  border-color: var(--site-accent-soft);
+}
+
+/* --- Row of small buttons / links (PDF, Code, GitHub ...) ----------------- */
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* --- Cards ------------------------------------------------------------------
+   Base look for every Bootstrap .card on the site. Page specific tweaks are
+   further down in that page's block. */
+.card {
+  --bs-card-bg: var(--site-surface);
+  --bs-card-border-color: var(--site-border);
+  --bs-card-border-radius: var(--site-radius);
+  --bs-card-spacer-x: 1.5rem;
+  --bs-card-spacer-y: 1.5rem;
+  --bs-card-cap-bg: transparent;
+}
+
+.card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--site-shadow);
+}
+
+/* dates and other small meta lines */
+.meta {
+  font-size: var(--site-text-small);
+  color: var(--site-muted);
+}
+
+
+/* ==========================================================================
+   7. HOME PAGE
+   ========================================================================== */
+
+/* --- Hero: name, short bio, portrait --------------------------------------- */
+.hero {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+
+.hero h1 {
+  margin-bottom: 0.75rem;
+  font-size: 4rem;
+}
+
+.hero-tagline {
+  margin-bottom: 1.5rem;
+  font-family: var(--site-font-heading);
+  font-size: 1.5rem;
+  line-height: 1.35;
+  color: var(--site-ink);
+}
+
+.hero-portrait {
+  margin: 0;
+  text-align: center;
+}
+
+.hero-portrait img {
+  width: 100%;
+  max-width: 20rem;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+}
+
+.hero-portrait figcaption {
+  margin-top: 0.75rem;
+  font-size: var(--site-text-small);
+  color: var(--site-muted);
+}
+
+/* Round icon links (email, GitHub, Scholar, LinkedIn) */
+.social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;      /* 44px = comfortable touch target on phones */
+  height: 2.75rem;
+  font-size: 1.2rem;
+  color: var(--site-ink);
+  text-decoration: none;
+  background-color: var(--site-surface);
+  border: 1px solid var(--site-border);
+  border-radius: 50%;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.social-link:hover {
+  color: var(--site-accent);
+  border-color: var(--site-accent);
+}
+
+/* --- Research interests: three plain blocks with an icon ------------------- */
+.interest {
+  height: 100%;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--site-ink);
+}
+
+.interest-icon {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--site-accent);
+}
+
+.interest h3 { margin-bottom: 0.5rem; }
+.interest p { margin-bottom: 0; }
+
+/* --- News: date on the left, text on the right ------------------------------
+   The box scrolls by itself so a long news history does not push the rest
+   of the home page down. */
+.news-box {
+  max-height: 23rem;
+  padding-right: 0.75rem;
+  overflow-y: auto;
+  border-top: 2px solid var(--site-ink);
+}
+
+.news-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-item {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--site-border);
+}
+
+.news-date {
+  font-size: var(--site-text-small);
+  font-weight: 600;
+  line-height: 1.9;
+  color: var(--site-accent);
+}
+
+.news-item p { margin-bottom: 0; }
+
+/* --- Education timeline: vertical line with a dot per entry ---------------- */
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 2px solid var(--site-border);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 2rem 1.75rem;
+}
+
+.timeline-item:last-child { padding-bottom: 0; }
+
+/* the dot, drawn with CSS so no extra image is needed */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  background-color: var(--site-accent);
+  border-radius: 50%;
+}
+
+.timeline-item h3 { margin-bottom: 0.15rem; }
+.timeline-item p { margin-bottom: 0.25rem; }
+
+.timeline-period {
+  font-size: var(--site-text-small);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--site-muted);
+}
+
+/* --- "Explore" cards that link to the other pages -------------------------- */
+.explore-card {
+  display: block;
+  height: 100%;
+  padding: 1.5rem;
+  color: var(--site-ink-soft);
+  text-decoration: none;
+  background-color: var(--site-surface);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+}
+
+.explore-card:hover { color: var(--site-ink-soft); border-color: var(--site-accent); }
+.explore-card h3 { margin-bottom: 0.4rem; }
+.explore-card p { margin-bottom: 0.75rem; }
+
+.explore-more {
+  font-size: var(--site-text-small);
+  font-weight: 600;
+  color: var(--site-accent);
+}
+
+
+/* ==========================================================================
+   8. CV PAGE
+   ========================================================================== */
+
+/* Tabs that switch between the two PDFs (Bootstrap nav-pills, recoloured) */
+.cv-tabs {
+  --bs-nav-pills-link-active-bg: var(--site-accent);
+  --bs-nav-pills-link-active-color: #ffffff;
+  --bs-nav-link-color: var(--site-ink);
+  --bs-nav-link-hover-color: var(--site-accent);
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.cv-tabs .nav-link {
+  font-weight: 500;
+  border: 1px solid var(--site-border);
+}
+
+.cv-tabs .nav-link.active { border-color: var(--site-accent); }
+
+/* White panel that holds the toolbar and the PDF viewer */
+.cv-panel {
+  padding: 1.5rem;
+  background-color: var(--site-surface);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+}
+
+.cv-frame {
+  display: block;
+  width: 100%;
+  height: 52rem;   /* roughly one letter-size page on a laptop */
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+}
+
+/* Skill bars. The level is also written as text next to the name, so the
+   information does not depend on seeing the bar. */
+.skill { margin-bottom: 1.25rem; }
+
+.skill-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+  font-weight: 500;
+  color: var(--site-ink);
+}
+
+.skill-level {
+  font-size: var(--site-text-small);
+  font-weight: 400;
+  color: var(--site-muted);
+}
+
+.skill .progress {
+  --bs-progress-height: 0.5rem;
+  --bs-progress-bg: var(--site-border);
+  --bs-progress-bar-bg: var(--site-accent);
+  --bs-progress-border-radius: 999px;
+}
+
+/* Plain list with hairlines, used for awards and languages */
+.plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plain-list li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--site-border);
+}
+
+.plain-list li:first-child { border-top: 2px solid var(--site-ink); }
+
+
+/* ==========================================================================
+   9. RESEARCH PAGE
+   ========================================================================== */
+
+/* Filter buttons above the list (All / Conference / Journal / Preprint) */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.filter-btn {
+  padding: 0.35rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--site-ink);
+  background-color: transparent;
+  border: 1px solid var(--site-border);
+  border-radius: 999px;
+}
+
+.filter-btn:hover { border-color: var(--site-accent); color: var(--site-accent); }
+
+/* main.js adds .is-active to the button that was clicked */
+.filter-btn.is-active {
+  color: #ffffff;
+  background-color: var(--site-accent);
+  border-color: var(--site-accent);
+}
+
+/* One block per year: big year on the left, papers on the right */
+.year-group {
+  padding-top: 2.5rem;
+  padding-bottom: 1rem;
+  border-top: 2px solid var(--site-ink);
+}
+
+.year-title {
+  font-size: 2.5rem;
+  color: var(--site-accent);
+}
+
+.pub-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub {
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--site-border);
+}
+
+.pub:last-child { border-bottom: 0; }
+
+.pub-thumb {
+  width: 100%;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+}
+
+.pub-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.pub-venue {
+  font-size: var(--site-text-small);
+  font-style: italic;
+  color: var(--site-muted);
+}
+
+.pub-title {
+  margin-bottom: 0.4rem;
+  font-size: 1.375rem;   /* it is an h4 in the outline but should read like a title */
+}
+.pub-authors { margin-bottom: 0.9rem; }
+
+/* my own name inside the author list */
+.pub-authors strong { color: var(--site-ink); }
+
+/* <details> blocks that open the abstract / BibTeX without leaving the page */
+.pub-details {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--site-border);
+}
+
+.pub-details summary {
+  padding: 0.5rem 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--site-ink);
+  cursor: pointer;
+}
+
+.pub-details summary:hover { color: var(--site-accent); }
+.pub-details p { margin-bottom: 0.75rem; }
+
+.bibtex {
+  margin-bottom: 0.75rem;
+  padding: 1rem;
+  font-family: var(--site-font-mono);
+  font-size: var(--site-text-small);
+  line-height: 1.5;
+  color: var(--site-ink);
+  white-space: pre-wrap;   /* wrap long lines instead of a sideways scroll */
+  background-color: var(--site-surface-alt);
+  border-radius: var(--site-radius);
+}
+
+
+/* ==========================================================================
+   10. PROJECTS PAGE
+   ========================================================================== */
+.project-card { height: 100%; }
+
+.project-card .card-img-top {
+  border-bottom: 1px solid var(--site-border);
+}
+
+.project-card .card-title { margin-bottom: 0.25rem; }
+.project-card .card-text { margin-bottom: 1rem; }
+
+.project-card .card-footer {
+  padding-top: 1rem;
+  padding-bottom: 1.25rem;
+  border-top: 1px solid var(--site-border);
+}
+
+.project-kind {
+  margin-bottom: 0.4rem;
+  font-size: var(--site-text-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--site-accent);
+}
+
+
+/* ==========================================================================
+   11. BLOG PAGE + SINGLE POST
+   ========================================================================== */
+
+/* Big first post on the blog page */
+.post-featured {
+  overflow: hidden;
+  background-color: var(--site-surface);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+}
+
+.post-featured-img {
+  width: 100%;
+  height: 100%;
+  min-height: 15rem;
+  object-fit: cover;   /* fill the column without stretching the picture */
+}
+
+.post-featured-body { padding: 2rem; }
+
+.post-title { margin-bottom: 0.5rem; }
+
+/* titles are links, but underlining a whole heading looks heavy */
+.post-title a {
+  color: var(--site-ink);
+  text-decoration: none;
+}
+
+.post-title a:hover {
+  color: var(--site-accent);
+  text-decoration: underline;
+}
+
+/* Rows in the list of older posts */
+.post-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--site-ink);
+}
+
+.post-row {
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--site-border);
+}
+
+.post-row p { margin-bottom: 0.75rem; }
+
+/* Sidebar boxes (about the blog, topics) */
+.side-box {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  background-color: var(--site-surface);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+}
+
+.side-box h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.375rem;
+}
+
+.side-box p:last-child { margin-bottom: 0; }
+
+/* Breadcrumb on the post page (second way to get back, besides the navbar) */
+.breadcrumb {
+  --bs-breadcrumb-divider-color: var(--site-muted);
+  --bs-breadcrumb-item-active-color: var(--site-muted);
+  margin-bottom: 1.5rem;
+  font-size: var(--site-text-small);
+}
+
+/* Reading column of a single post: narrow on purpose (about 70 characters) */
+.post-body {
+  max-width: 44rem;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.post-body h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.75rem;
+}
+
+.post-body figure { margin: 2rem 0; }
+
+.post-body figure img {
+  width: 100%;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+}
+
+.post-body figcaption {
+  margin-top: 0.5rem;
+  font-size: var(--site-text-small);
+  color: var(--site-muted);
+  text-align: center;
+}
+
+.post-body blockquote {
+  margin: 2rem 0;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  font-family: var(--site-font-heading);
+  font-size: 1.375rem;
+  line-height: 1.45;
+  color: var(--site-ink);
+  border-left: 3px solid var(--site-accent);
+}
+
+.post-body blockquote p { margin-bottom: 0; }
+
+.post-body pre {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  font-family: var(--site-font-mono);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: #f3efe7;
+  background-color: var(--site-ink);
+  border-radius: var(--site-radius);
+}
+
+.post-body pre code { color: inherit; }
+
+.post-end {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--site-border);
+}
+
+
+/* ==========================================================================
+   12. OTHERS PAGE
+   ========================================================================== */
+
+/* Photo carousel (Bootstrap component, only the caption is restyled) */
+.life-carousel {
+  overflow: hidden;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+}
+
+/* dark strip behind the caption so white text stays readable on any photo */
+.life-carousel .carousel-caption {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 1rem 1.5rem 2.75rem;
+  text-align: left;
+  background-color: rgba(29, 31, 36, 0.78);
+}
+
+.life-carousel .carousel-caption h3 {
+  margin-bottom: 0.25rem;
+  color: #ffffff;
+}
+
+.life-carousel .carousel-caption p {
+  margin-bottom: 0;
+  color: #f3efe7;
+}
+
+/* Hobby blocks: icon on the left, text on the right */
+.hobby {
+  display: flex;
+  gap: 1rem;
+  height: 100%;
+  padding: 1.5rem;
+  background-color: var(--site-surface);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+}
+
+.hobby-icon {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--site-accent);
+}
+
+.hobby h3 { margin-bottom: 0.25rem; }
+.hobby p { margin-bottom: 0; }
+
+/* Table of places in the city */
+.site-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--site-ink-soft);
+  --bs-table-border-color: var(--site-border);
+  margin-bottom: 0;
+}
+
+.site-table caption {
+  caption-side: top;
+  padding-top: 0;
+  font-size: var(--site-text-small);
+  color: var(--site-muted);
+}
+
+.site-table thead th {
+  font-size: var(--site-text-small);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--site-ink);
+  border-bottom: 2px solid var(--site-ink);
+}
+
+.site-table tbody th {
+  font-weight: 600;
+  color: var(--site-ink);
+}
+
+.map-frame {
+  display: block;
+  width: 100%;
+  height: 24rem;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+}
+
+/* Contact form */
+.contact-form {
+  padding: 2rem;
+  background-color: var(--site-surface);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+}
+
+.contact-form .form-label {
+  font-weight: 500;
+  color: var(--site-ink);
+}
+
+.contact-form .form-control,
+.contact-form .form-select {
+  background-color: var(--site-surface);
+  border-color: #8a8478;   /* darker than my hairlines: field edges need 3:1 */
+}
+
+.contact-form .form-control:focus,
+.contact-form .form-select:focus {
+  border-color: var(--site-accent);
+  box-shadow: 0 0 0 0.25rem rgba(var(--site-accent-rgb), 0.2);
+}
+
+.form-status {
+  margin-top: 1rem;
+  margin-bottom: 0;
+  font-weight: 500;
+  color: var(--site-ink);
+}
+
+
+/* ==========================================================================
+   13. MOTION
+   One small entrance animation for the top block of each page. Nothing loops
+   and nothing moves while reading.
+   ========================================================================== */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero .col-lg-7,
+.hero .col-lg-5,
+.page-header .container {
+  animation: rise-in 0.6s ease both;
+}
+
+.hero .col-lg-5 { animation-delay: 0.15s; }
+
+/* Some people get dizzy from movement and switch animations off in their
+   system settings - respect that and turn mine off as well. */
+@media (prefers-reduced-motion: reduce) {
+  .hero .col-lg-7,
+  .hero .col-lg-5,
+  .page-header .container { animation: none; }
+
+  .card-hover,
+  .social-link { transition: none; }
+
+  .card-hover:hover { transform: none; }
+
+  html { scroll-behavior: auto; }
+}
+
+
+/* ==========================================================================
+   14. BREAKPOINTS
+   Bootstrap's grid classes already re-stack the columns. These queries only
+   fix the things the grid cannot do: font sizes, spacing and a few details.
+   I use the same widths as Bootstrap (lg = 992px, md = 768px, sm = 576px).
+   ========================================================================== */
+
+/* Tablets and below: collapsed menu, smaller headings */
+@media (max-width: 991.98px) {
+  :root { --site-section-space: 3.5rem; }
+
+  h1 { font-size: 2.75rem; }
+  .hero h1 { font-size: 3.25rem; }
+
+  .hero { padding-top: 3rem; padding-bottom: 3rem; }
+
+  /* inside the opened hamburger menu the links stack vertically */
+  .site-header .navbar-collapse { padding-top: 0.75rem; }
+
+  .site-header .nav-link {
+    margin-left: 0;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--site-border);
+  }
+
+  .site-header .nav-link.active { border-bottom-color: var(--site-accent); }
+
+  .cv-frame { height: 40rem; }
+  .year-title { margin-bottom: 1rem; }
+}
+
+/* Phones */
+@media (max-width: 575.98px) {
+  :root { --site-section-space: 3rem; }
+
+  h1 { font-size: 2.25rem; }
+  h2 { font-size: 1.75rem; }
+  .hero h1 { font-size: 2.75rem; }
+  .hero-tagline { font-size: 1.3rem; }
+
+  .page-header { padding-top: 2.5rem; padding-bottom: 2rem; }
+
+  /* news: put the date above the text, a 7rem column is too wide here */
+  .news-item {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  .cv-panel,
+  .contact-form,
+  .post-featured-body { padding: 1.25rem; }
+
+  .cv-frame { height: 30rem; }
+  .map-frame { height: 18rem; }
+
+  /* captions under the photo instead of on top of it, there is no room */
+  .life-carousel .carousel-caption {
+    position: static;
+    padding-bottom: 1rem;
+    background-color: var(--site-ink);
+  }
+
+  .back-to-top { right: 0.75rem; bottom: 0.75rem; }
+}
+
+
+/* ==========================================================================
+   15. PRINT
+   If somebody prints a page: drop the navigation and the dark footer.
+   ========================================================================== */
+@media print {
+  .site-header,
+  .site-footer,
+  .back-to-top,
+  .skip-link { display: none; }
+
+  body { background-color: #ffffff; }
+}

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  sample-post.html  -  ONE BLOG POST  (secondary page under Blog)
+
+  This file is my template for a post. To publish a new one: copy this
+  file, rename it (for example 2026-12-my-topic.html), change the text,
+  then add a row for it in ../blog.html.
+
+  This page sits two folders deep (pages/posts/), so every path back to
+  the shared files starts with ../../
+
+  Blocks: Header -> Breadcrumb + post title -> Post text -> Back link
+          -> Footer
+-->
+<head>
+  <meta charset="UTF-8">
+  <!-- without this line phones render the desktop layout zoomed out -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="[One sentence summary of this blog post.]">
+  <meta name="author" content="Bin Zhang">
+  <title>[Post title] | Bin Zhang</title>
+
+  <!-- this file is not in the root folder, so shared files start with ../../ -->
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Google Fonts: Newsreader for headings, Inter for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+
+  <!-- Bootstrap 5.3 (grid + components) and Bootstrap Icons, both from the CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- my own stylesheet goes LAST so it can override Bootstrap -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+
+<body>
+
+  <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+
+
+  <!-- ==================== Header Start ==================== -->
+  <!-- Same header as on the home page. Only the relative paths and the
+       link that carries "active" are different. -->
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="container">
+
+        <a class="navbar-brand site-brand" href="../../index.html">Bin Zhang</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainMenu" aria-controls="mainMenu"
+                aria-expanded="false" aria-label="Open or close the menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="../../index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="../../pages/cv.html">CV</a></li>
+            <li class="nav-item"><a class="nav-link" href="../../pages/research.html">Research</a></li>
+            <li class="nav-item"><a class="nav-link" href="../../pages/projects.html">Projects</a></li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="../../pages/blog.html">Blog</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="../../pages/others.html">Others</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+  <!-- ==================== Header End ==================== -->
+
+
+  <main id="main">
+
+    <!-- The whole post is one <article>: it could be read on its own,
+         outside of this website. -->
+    <article>
+
+      <!-- ==================== Post Title Start ==================== -->
+      <div class="page-header">
+        <div class="container">
+          <div class="post-body">
+
+            <!-- Breadcrumb: shows where this page sits in the site and gives
+                 a second way back, next to the navbar. Bootstrap styles an
+                 <ol> with .breadcrumb; the last item is the current page. -->
+            <nav aria-label="Breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="../../index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="../blog.html">Blog</a></li>
+                <li class="breadcrumb-item active" aria-current="page">[Post title]</li>
+              </ol>
+            </nav>
+
+            <h1>[Post title]</h1>
+            <p class="meta mb-3">
+              <time datetime="2026-12-10">10 December 2026</time> &middot; 5 min read &middot; by Bin Zhang
+            </p>
+            <ul class="tag-list" aria-label="Topics">
+              <li class="tag">[Topic]</li>
+              <li class="tag">[Topic]</li>
+            </ul>
+
+          </div>
+        </div>
+      </div>
+      <!-- ==================== Post Title End ==================== -->
+
+
+      <!-- ==================== Post Text Start ==================== -->
+      <!-- .post-body limits the width to about 70 characters per line,
+           long lines are tiring to read. The elements below are the ones
+           I expect to need in a post: headings, paragraphs, a figure with
+           a caption, a quote, a list and a code block. -->
+      <div class="section">
+        <div class="container">
+          <div class="post-body">
+
+            <p class="lead-text">
+              [Opening paragraph: what happened or what question I had, in
+              two or three sentences, so the reader knows if the post is for them.]
+            </p>
+
+            <h2>[First subheading]</h2>
+            <p>
+              [Body text. Explain the idea step by step. Use
+              <strong>bold</strong> for the one term that matters and
+              <em>italics</em> for emphasis, not for decoration.]
+            </p>
+
+            <!-- figure + figcaption keep the picture and its caption together -->
+            <figure>
+              <img src="../../assets/img/blog-cover.svg" width="1200" height="675"
+                   alt="[Describe what the picture shows and why it is in the post]">
+              <figcaption>Figure 1. [Caption that explains the picture.]</figcaption>
+            </figure>
+
+            <h2>[Second subheading]</h2>
+            <p>[Body text for the second part.]</p>
+
+            <!-- a quote from somebody else goes in <blockquote> -->
+            <blockquote>
+              <p>[A sentence worth quoting, from a paper or a person.]</p>
+            </blockquote>
+
+            <p>[What I take from that quote.] The main points so far:</p>
+            <ul>
+              <li>[First point]</li>
+              <li>[Second point]</li>
+              <li>[Third point]</li>
+            </ul>
+
+            <h2>[Third subheading]</h2>
+            <p>[If the post needs code, it goes in a block like this:]</p>
+
+            <!-- <pre> keeps spaces and line breaks, <code> says it is code -->
+            <pre><code>def greet(name):
+    return "Hello, " + name
+
+print(greet("world"))</code></pre>
+
+            <p>[Closing paragraph: what I learned and what I will try next.]</p>
+
+            <!-- ---------- End of post: way back to the list ---------- -->
+            <div class="post-end">
+              <a class="btn btn-outline-accent" href="../blog.html">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to all posts
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <!-- ==================== Post Text End ==================== -->
+
+    </article>
+
+  </main>
+
+
+  <!-- ==================== Footer Start ==================== -->
+  <!-- Same footer on every page: who I am, a second copy of the site links,
+       and where to find me. -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-md-5">
+          <p class="footer-name">Bin Zhang</p>
+          <p>[Degree programme], McGill University<br>Montr&eacute;al, Canada</p>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <h2>Pages</h2>
+          <ul class="footer-links">
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../../pages/cv.html">CV</a></li>
+            <li><a href="../../pages/research.html">Research</a></li>
+            <li><a href="../../pages/projects.html">Projects</a></li>
+            <li><a href="../../pages/blog.html">Blog</a></li>
+            <li><a href="../../pages/others.html">Others</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4">
+          <h2>Elsewhere</h2>
+          <ul class="footer-links">
+            <li><a href="mailto:your.email@example.com">E-mail</a></li>
+            <li><a href="https://github.com/brady0127">GitHub</a></li>
+            <li><a href="https://scholar.google.com/">Google Scholar</a></li>
+            <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <!-- the year is filled in by assets/js/main.js -->
+        <p>&copy; <span id="year">2026</span> Bin Zhang. Built with HTML, CSS and Bootstrap, hosted on GitHub Pages.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- ==================== Footer End ==================== -->
+
+
+  <button class="back-to-top" id="backToTop" type="button" hidden>
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+    <span class="visually-hidden">Back to top</span>
+  </button>
+
+  <!-- Bootstrap bundle first (menu, tabs, carousel), then my own script -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>

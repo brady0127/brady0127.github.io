@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Project screenshot placeholder">
+  <!-- placeholder graphic, replace this file with the real image (keep the file name or update the src) -->
+  <rect width="800" height="450" fill="#f0ebe1"/>
+  <rect x="60" y="50" width="680" height="330" rx="10" fill="#ffffff" stroke="#ddd5c7" stroke-width="2"/>
+  <rect x="60" y="50" width="680" height="44" rx="10" fill="#e6dfd1"/>
+  <circle cx="88" cy="72" r="6" fill="#7b1e2b"/>
+  <circle cx="112" cy="72" r="6" fill="#646a73"/>
+  <circle cx="136" cy="72" r="6" fill="#646a73"/>
+  <rect x="100" y="130" width="200" height="210" rx="6" fill="#f0ebe1" stroke="#ddd5c7"/>
+  <rect x="330" y="140" width="360" height="16" fill="#7b1e2b" opacity="0.9"/>
+  <rect x="330" y="180" width="310" height="16" fill="#1d1f24" opacity="0.55"/>
+  <rect x="330" y="220" width="260" height="16" fill="#1d1f24" opacity="0.55"/>
+  <rect x="330" y="260" width="210" height="16" fill="#1d1f24" opacity="0.55"/>
+  <rect x="330" y="300" width="160" height="16" fill="#1d1f24" opacity="0.55"/>
+
+  <text x="400.0" y="422" text-anchor="middle" font-family="Georgia, serif" font-size="25" fill="#646a73">Project screenshot placeholder</text>
+</svg>

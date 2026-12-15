@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  others.html  -  OTHERS PAGE  (page 6 of 6 in my approved sitemap)
+
+  Purpose (from my proposal): the personal side. Photos of daily life, the
+  city I live in, and a way to write to me.
+
+  Blocks: Header -> Page title -> Photo carousel -> Hobbies
+          -> Places table + map -> Contact form -> Footer
+-->
+<head>
+  <meta charset="UTF-8">
+  <!-- without this line phones render the desktop layout zoomed out -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Life outside research: Montreal, hobbies, and a contact form.">
+  <meta name="author" content="Bin Zhang">
+  <title>Others | Bin Zhang</title>
+
+  <!-- this file is not in the root folder, so shared files start with ../ -->
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Google Fonts: Newsreader for headings, Inter for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+
+  <!-- Bootstrap 5.3 (grid + components) and Bootstrap Icons, both from the CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- my own stylesheet goes LAST so it can override Bootstrap -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+  <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+
+
+  <!-- ==================== Header Start ==================== -->
+  <!-- Same header as on the home page. Only the relative paths and the
+       link that carries "active" are different. -->
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="container">
+
+        <a class="navbar-brand site-brand" href="../index.html">Bin Zhang</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainMenu" aria-controls="mainMenu"
+                aria-expanded="false" aria-label="Open or close the menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="../pages/cv.html">CV</a></li>
+            <li class="nav-item"><a class="nav-link" href="../pages/research.html">Research</a></li>
+            <li class="nav-item"><a class="nav-link" href="../pages/projects.html">Projects</a></li>
+            <li class="nav-item"><a class="nav-link" href="../pages/blog.html">Blog</a></li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="../pages/others.html">Others</a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+  <!-- ==================== Header End ==================== -->
+
+
+  <main id="main">
+
+    <!-- ==================== Page Title Start ==================== -->
+    <div class="page-header">
+      <div class="container">
+        <p class="eyebrow">Beyond work</p>
+        <h1>Others</h1>
+        <p class="lead-text">
+          The parts of my life that do not fit on a CV: the city I live in,
+          what I do on weekends, and how to get in touch.
+        </p>
+      </div>
+    </div>
+    <!-- ==================== Page Title End ==================== -->
+
+
+    <!-- ==================== Photo Carousel Start ==================== -->
+    <!-- Bootstrap carousel with three slides. Decisions I made here:
+         - no data-bs-ride, so it does NOT move by itself. Auto-moving
+           content is hard to read and a problem for accessibility.
+         - every slide has alt text and a visible caption
+         - the arrows and dots are real <button>s with a text label
+         TODO: replace the three placeholder pictures with my own photos. -->
+    <section class="section" aria-labelledby="lifeTitle">
+      <div class="container">
+
+        <div class="section-head">
+          <p class="eyebrow">Daily life</p>
+          <h2 id="lifeTitle">Life in Montr&eacute;al</h2>
+          <p>[One or two sentences about living and studying in this city.]</p>
+        </div>
+
+        <div class="carousel slide life-carousel" id="lifeCarousel" aria-label="Photos of daily life">
+
+          <!-- the dots: data-bs-slide-to = number of the slide, from 0 -->
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#lifeCarousel" data-bs-slide-to="0"
+                    class="active" aria-current="true" aria-label="Photo 1"></button>
+            <button type="button" data-bs-target="#lifeCarousel" data-bs-slide-to="1"
+                    aria-label="Photo 2"></button>
+            <button type="button" data-bs-target="#lifeCarousel" data-bs-slide-to="2"
+                    aria-label="Photo 3"></button>
+          </div>
+
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <!-- d-block w-100 = picture fills the full width of the slide -->
+              <img class="d-block w-100" src="../assets/img/life-1.svg" width="1200" height="675"
+                   alt="[Describe the photo: e.g. downtown skyline at sunset seen from the lookout]">
+              <div class="carousel-caption">
+                <h3>[Place or moment one]</h3>
+                <p>[One line about where this is and why I like it.]</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img class="d-block w-100" src="../assets/img/life-2.svg" width="1200" height="675"
+                   alt="[Describe the photo: e.g. trail on the mountain in autumn colours]">
+              <div class="carousel-caption">
+                <h3>[Place or moment two]</h3>
+                <p>[One line about where this is and why I like it.]</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img class="d-block w-100" src="../assets/img/life-3.svg" width="1200" height="675"
+                   alt="[Describe the photo: e.g. bridge over the river on a clear winter day]">
+              <div class="carousel-caption">
+                <h3>[Place or moment three]</h3>
+                <p>[One line about where this is and why I like it.]</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-control-prev" type="button"
+                  data-bs-target="#lifeCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous photo</span>
+          </button>
+          <button class="carousel-control-next" type="button"
+                  data-bs-target="#lifeCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next photo</span>
+          </button>
+
+        </div>
+
+      </div>
+    </section>
+    <!-- ==================== Photo Carousel End ==================== -->
+
+
+    <!-- ==================== Hobbies Start ==================== -->
+    <!-- Four small blocks: 1 per row on phones, 2 on tablets (col-md-6),
+         4 on wide screens (col-xl-3). Icon left, text right (flexbox). -->
+    <section class="section" aria-labelledby="hobbiesTitle">
+      <div class="container">
+
+        <div class="section-head">
+          <p class="eyebrow">Off the clock</p>
+          <h2 id="hobbiesTitle">What I do for fun</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-xl-3">
+            <div class="hobby">
+              <i class="bi bi-camera hobby-icon" aria-hidden="true"></i>
+              <div>
+                <h3>[Hobby one]</h3>
+                <p>[One line about it.]</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="hobby">
+              <i class="bi bi-bicycle hobby-icon" aria-hidden="true"></i>
+              <div>
+                <h3>[Hobby two]</h3>
+                <p>[One line about it.]</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="hobby">
+              <i class="bi bi-book hobby-icon" aria-hidden="true"></i>
+              <div>
+                <h3>[Hobby three]</h3>
+                <p>[One line about it.]</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="hobby">
+              <i class="bi bi-cup-hot hobby-icon" aria-hidden="true"></i>
+              <div>
+                <h3>[Hobby four]</h3>
+                <p>[One line about it.]</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- ==================== Hobbies End ==================== -->
+
+
+    <!-- ==================== City Start ==================== -->
+    <!-- Table on the left (7 columns), map on the right (5 columns).
+         A table fits here because every place has the same three facts. -->
+    <section class="section" aria-labelledby="cityTitle">
+      <div class="container">
+
+        <div class="section-head">
+          <p class="eyebrow">The city</p>
+          <h2 id="cityTitle">Places I keep going back to</h2>
+        </div>
+
+        <div class="row g-5">
+
+          <div class="col-lg-7">
+            <!-- .table-responsive lets the table scroll sideways on a small
+                 phone instead of breaking the page width -->
+            <div class="table-responsive">
+              <table class="table site-table">
+                <caption>My favourite places in Montr&eacute;al and what I do there</caption>
+                <thead>
+                  <tr>
+                    <!-- scope tells screen readers what each header labels -->
+                    <th scope="col">Place</th>
+                    <th scope="col">Area</th>
+                    <th scope="col">Why I go</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- TODO: my real list of places -->
+                  <tr>
+                    <th scope="row">[Place one]</th>
+                    <td>[Neighbourhood]</td>
+                    <td>[Reason in a few words]</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">[Place two]</th>
+                    <td>[Neighbourhood]</td>
+                    <td>[Reason in a few words]</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">[Place three]</th>
+                    <td>[Neighbourhood]</td>
+                    <td>[Reason in a few words]</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">[Place four]</th>
+                    <td>[Neighbourhood]</td>
+                    <td>[Reason in a few words]</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <!-- Embedded OpenStreetMap, centred on downtown Montreal.
+                 The link below is the text alternative to the map. -->
+            <iframe class="map-frame" title="Map of downtown Montreal" loading="lazy"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=-73.62%2C45.48%2C-73.54%2C45.53&amp;layer=mapnik"></iframe>
+            <p class="meta mt-2 mb-0">
+              <a href="https://www.openstreetmap.org/#map=13/45.5050/-73.5800">Open the map of Montr&eacute;al on OpenStreetMap</a>
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ==================== City End ==================== -->
+
+
+    <!-- ==================== Contact Start ==================== -->
+    <!-- id="contact" so other pages can link straight here (#contact).
+         Text on the left (5 columns), form on the right (7 columns). -->
+    <section class="section" id="contact" aria-labelledby="contactTitle">
+      <div class="container">
+        <div class="row g-5">
+
+          <div class="col-lg-5">
+            <div class="section-head">
+              <p class="eyebrow">Contact</p>
+              <h2 id="contactTitle">Get in touch</h2>
+              <p>
+                Questions about my research, a possible collaboration, or
+                just a hello: all welcome. The form opens your own e-mail
+                program with the message filled in.
+              </p>
+            </div>
+            <!-- TODO: put my real address here (and in data-mailto below) -->
+            <p>
+              Or write to me directly:<br>
+              <a href="mailto:your.email@example.com">your.email@example.com</a>
+            </p>
+          </div>
+
+          <div class="col-lg-7">
+            <!-- The form.
+                 - Every field has a <label> whose "for" matches the field id,
+                   so clicking the label focuses the field and screen readers
+                   read the right name.
+                 - "required" and type="email" let the browser validate.
+                 - novalidate turns off the browser's default bubbles; block 5
+                   of main.js runs the same check and shows Bootstrap's
+                   messages (.invalid-feedback) instead.
+                 - GitHub Pages has no server to receive a POST, so main.js
+                   turns the fields into a mailto: link. action is the
+                   fallback if JavaScript is switched off. -->
+            <form class="contact-form" id="contactForm" novalidate
+                  action="mailto:your.email@example.com" method="post" enctype="text/plain"
+                  data-mailto="your.email@example.com">
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="contactName">Your name</label>
+                  <input class="form-control" type="text" id="contactName" name="name"
+                         autocomplete="name" required>
+                  <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label" for="contactEmail">Your e-mail</label>
+                  <input class="form-control" type="email" id="contactEmail" name="email"
+                         autocomplete="email" required>
+                  <div class="invalid-feedback">Please enter a valid e-mail address.</div>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label" for="contactTopic">What is it about?</label>
+                  <select class="form-select" id="contactTopic" name="topic">
+                    <option value="Research">Research</option>
+                    <option value="Job or internship">Job or internship</option>
+                    <option value="Website feedback">Website feedback</option>
+                    <option value="Other" selected>Something else</option>
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label" for="contactMessage">Message</label>
+                  <textarea class="form-control" id="contactMessage" name="message"
+                            rows="5" required></textarea>
+                  <div class="invalid-feedback">Please write a short message.</div>
+                </div>
+
+                <div class="col-12 d-flex flex-wrap gap-2">
+                  <button class="btn btn-accent" type="submit">Send message</button>
+                  <button class="btn btn-outline-accent" type="reset">Clear the form</button>
+                </div>
+              </div>
+
+              <!-- main.js writes feedback here; role="status" announces it -->
+              <p class="form-status" id="formStatus" role="status"></p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ==================== Contact End ==================== -->
+
+  </main>
+
+
+  <!-- ==================== Footer Start ==================== -->
+  <!-- Same footer on every page: who I am, a second copy of the site links,
+       and where to find me. -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-md-5">
+          <p class="footer-name">Bin Zhang</p>
+          <p>[Degree programme], McGill University<br>Montr&eacute;al, Canada</p>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <h2>Pages</h2>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../pages/cv.html">CV</a></li>
+            <li><a href="../pages/research.html">Research</a></li>
+            <li><a href="../pages/projects.html">Projects</a></li>
+            <li><a href="../pages/blog.html">Blog</a></li>
+            <li><a href="../pages/others.html">Others</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4">
+          <h2>Elsewhere</h2>
+          <ul class="footer-links">
+            <li><a href="mailto:your.email@example.com">E-mail</a></li>
+            <li><a href="https://github.com/brady0127">GitHub</a></li>
+            <li><a href="https://scholar.google.com/">Google Scholar</a></li>
+            <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <!-- the year is filled in by assets/js/main.js -->
+        <p>&copy; <span id="year">2026</span> Bin Zhang. Built with HTML, CSS and Bootstrap, hosted on GitHub Pages.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- ==================== Footer End ==================== -->
+
+
+  <button class="back-to-top" id="backToTop" type="button" hidden>
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+    <span class="visually-hidden">Back to top</span>
+  </button>
+
+  <!-- Bootstrap bundle first (menu, tabs, carousel), then my own script -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

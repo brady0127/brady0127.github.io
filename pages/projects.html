@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  projects.html  -  PROJECTS PAGE  (page 4 of 6 in my approved sitemap)
+
+  Purpose (from my proposal): the non-thesis work, i.e. internship projects
+  and personal projects, newest first, each with a link to its GitHub repo.
+
+  Blocks: Header -> Page title -> Internship projects (cards)
+          -> Personal projects (cards) -> Footer
+-->
+<head>
+  <meta charset="UTF-8">
+  <!-- without this line phones render the desktop layout zoomed out -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Internship and personal projects by Bin Zhang, with links to the GitHub repositories.">
+  <meta name="author" content="Bin Zhang">
+  <title>Projects | Bin Zhang</title>
+
+  <!-- this file is not in the root folder, so shared files start with ../ -->
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Google Fonts: Newsreader for headings, Inter for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+
+  <!-- Bootstrap 5.3 (grid + components) and Bootstrap Icons, both from the CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- my own stylesheet goes LAST so it can override Bootstrap -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+  <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+
+
+  <!-- ==================== Header Start ==================== -->
+  <!-- Same header as on the home page. Only the relative paths and the
+       link that carries "active" are different. -->
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="container">
+
+        <a class="navbar-brand site-brand" href="../index.html">Bin Zhang</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainMenu" aria-controls="mainMenu"
+                aria-expanded="false" aria-label="Open or close the menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="../pages/cv.html">CV</a></li>
+            <li class="nav-item"><a class="nav-link" href="../pages/research.html">Research</a></li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="../pages/projects.html">Projects</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="../pages/blog.html">Blog</a></li>
+            <li class="nav-item"><a class="nav-link" href="../pages/others.html">Others</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+  <!-- ==================== Header End ==================== -->
+
+
+  <main id="main">
+
+    <!-- ==================== Page Title Start ==================== -->
+    <div class="page-header">
+      <div class="container">
+        <p class="eyebrow">Things I built</p>
+        <h1>Projects</h1>
+        <p class="lead-text">
+          Work outside my thesis: projects from internships and things I built
+          in my own time. Newest first, each with a link to the code.
+        </p>
+      </div>
+    </div>
+    <!-- ==================== Page Title End ==================== -->
+
+
+    <!-- ==================== Internship Projects Start ==================== -->
+    <!-- Bootstrap cards in a grid. Each column is
+           col-md-6  = 2 cards per row on tablets
+           col-lg-4  = 3 cards per row on laptops
+         and with no class for small screens it is 1 card per row on phones.
+         Every card is an <article> because it makes sense on its own.
+         h-100 (via .project-card) makes the cards in a row the same height.
+         TODO: replace the placeholder projects with my real ones. -->
+    <section class="section" aria-labelledby="internTitle">
+      <div class="container">
+
+        <div class="section-head">
+          <p class="eyebrow">At work</p>
+          <h2 id="internTitle">Internship projects</h2>
+        </div>
+
+        <div class="row g-4">
+
+          <!-- ---------- Card structure (same for all six) ----------
+               image  ->  kind + title + dates + text + tools  ->  links -->
+          <div class="col-md-6 col-lg-4">
+            <article class="card project-card card-hover">
+              <img class="card-img-top" src="../assets/img/project-1.svg" width="800" height="450"
+                   alt="[Describe the screenshot: e.g. dashboard with three summary panels]">
+              <div class="card-body">
+                <p class="project-kind">Internship</p>
+                <h3 class="card-title">[Project one title]</h3>
+                <p class="meta">
+                  <time datetime="2026-06">Jun 2026</time> &ndash;
+                  <time datetime="2026-08">Aug 2026</time> &middot; [Company]
+                </p>
+                <p class="card-text">[What the project was, what my part was, and one result with a number if possible.]</p>
+                <!-- the tools are a list of keywords, so <ul> + .tag -->
+                <ul class="tag-list" aria-label="Tools used">
+                  <li class="tag">[Tool]</li>
+                  <li class="tag">[Tool]</li>
+                  <li class="tag">[Tool]</li>
+                </ul>
+              </div>
+              <div class="card-footer">
+                <ul class="link-row">
+                  <li>
+                    <!-- the hidden text makes each "Code" link unique for
+                         screen readers, otherwise there are six "Code"s -->
+                    <a class="btn btn-sm btn-outline-accent" href="https://github.com/brady0127">
+                      <i class="bi bi-github" aria-hidden="true"></i> Code<span class="visually-hidden"> of [Project one title] on GitHub</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card project-card card-hover">
+              <img class="card-img-top" src="../assets/img/project-2.svg" width="800" height="450"
+                   alt="[Describe the screenshot: e.g. report page with a text summary]">
+              <div class="card-body">
+                <p class="project-kind">Internship</p>
+                <h3 class="card-title">[Project two title]</h3>
+                <p class="meta">
+                  <time datetime="2025-06">Jun 2025</time> &ndash;
+                  <time datetime="2025-08">Aug 2025</time> &middot; [Company]
+                </p>
+                <p class="card-text">[What the project was, what my part was, and one result with a number if possible.]</p>
+                <ul class="tag-list" aria-label="Tools used">
+                  <li class="tag">[Tool]</li>
+                  <li class="tag">[Tool]</li>
+                </ul>
+              </div>
+              <div class="card-footer">
+                <ul class="link-row">
+                  <li>
+                    <a class="btn btn-sm btn-outline-accent" href="https://github.com/brady0127">
+                      <i class="bi bi-github" aria-hidden="true"></i> Code<span class="visually-hidden"> of [Project two title] on GitHub</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card project-card card-hover">
+              <img class="card-img-top" src="../assets/img/project-3.svg" width="800" height="450"
+                   alt="[Describe the screenshot: e.g. chart showing how the data is split]">
+              <div class="card-body">
+                <p class="project-kind">Course project</p>
+                <h3 class="card-title">[Project three title]</h3>
+                <p class="meta">
+                  <time datetime="2025-01">Jan 2025</time> &ndash;
+                  <time datetime="2025-04">Apr 2025</time> &middot; [Course or team]
+                </p>
+                <p class="card-text">[What the project was, what my part was, and one result with a number if possible.]</p>
+                <ul class="tag-list" aria-label="Tools used">
+                  <li class="tag">[Tool]</li>
+                  <li class="tag">[Tool]</li>
+                  <li class="tag">[Tool]</li>
+                </ul>
+              </div>
+              <div class="card-footer">
+                <ul class="link-row">
+                  <li>
+                    <a class="btn btn-sm btn-outline-accent" href="https://github.com/brady0127">
+                      <i class="bi bi-github" aria-hidden="true"></i> Code<span class="visually-hidden"> of [Project three title] on GitHub</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ==================== Internship Projects End ==================== -->
+
+
+    <!-- ==================== Personal Projects Start ==================== -->
+    <!-- Same grid and same card, so both groups look like one family. -->
+    <section class="section" aria-labelledby="personalTitle">
+      <div class="container">
+
+        <div class="section-head">
+          <p class="eyebrow">In my own time</p>
+          <h2 id="personalTitle">Personal projects</h2>
+        </div>
+
+        <div class="row g-4">
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card project-card card-hover">
+              <img class="card-img-top" src="../assets/img/project-2.svg" width="800" height="450"
+                   alt="Layout sketch of this website with a picture on the left and text on the right">
+              <div class="card-body">
+                <p class="project-kind">Web</p>
+                <h3 class="card-title">This website</h3>
+                <p class="meta"><time datetime="2026-12">Dec 2026</time> &middot; INFS 634 final project</p>
+                <p class="card-text">My personal CV website: six pages written by hand in HTML and CSS with Bootstrap, hosted on GitHub Pages.</p>
+                <ul class="tag-list" aria-label="Tools used">
+                  <li class="tag">HTML</li>
+                  <li class="tag">CSS</li>
+                  <li class="tag">Bootstrap</li>
+                </ul>
+              </div>
+              <div class="card-footer">
+                <ul class="link-row">
+                  <li>
+                    <a class="btn btn-sm btn-outline-accent" href="https://github.com/brady0127/brady0127.github.io">
+                      <i class="bi bi-github" aria-hidden="true"></i> Code<span class="visually-hidden"> of this website on GitHub</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card project-card card-hover">
+              <img class="card-img-top" src="../assets/img/project-3.svg" width="800" height="450"
+                   alt="[Describe the screenshot: e.g. ring chart next to a short legend]">
+              <div class="card-body">
+                <p class="project-kind">Personal</p>
+                <h3 class="card-title">[Project five title]</h3>
+                <p class="meta"><time datetime="2026-02">Feb 2026</time> &middot; Solo project</p>
+                <p class="card-text">[Why I built it, what it does, and what I learned from it.]</p>
+                <ul class="tag-list" aria-label="Tools used">
+                  <li class="tag">[Tool]</li>
+                  <li class="tag">[Tool]</li>
+                </ul>
+              </div>
+              <div class="card-footer">
+                <ul class="link-row">
+                  <li>
+                    <a class="btn btn-sm btn-outline-accent" href="https://github.com/brady0127">
+                      <i class="bi bi-github" aria-hidden="true"></i> Code<span class="visually-hidden"> of [Project five title] on GitHub</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card project-card card-hover">
+              <img class="card-img-top" src="../assets/img/project-1.svg" width="800" height="450"
+                   alt="[Describe the screenshot: e.g. home screen with three tiles]">
+              <div class="card-body">
+                <p class="project-kind">Personal</p>
+                <h3 class="card-title">[Project six title]</h3>
+                <p class="meta"><time datetime="2025-10">Oct 2025</time> &middot; Solo project</p>
+                <p class="card-text">[Why I built it, what it does, and what I learned from it.]</p>
+                <ul class="tag-list" aria-label="Tools used">
+                  <li class="tag">[Tool]</li>
+                  <li class="tag">[Tool]</li>
+                  <li class="tag">[Tool]</li>
+                </ul>
+              </div>
+              <div class="card-footer">
+                <ul class="link-row">
+                  <li>
+                    <a class="btn btn-sm btn-outline-accent" href="https://github.com/brady0127">
+                      <i class="bi bi-github" aria-hidden="true"></i> Code<span class="visually-hidden"> of [Project six title] on GitHub</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+        </div>
+
+        <!-- everything else lives on GitHub -->
+        <p class="mt-5 mb-0">
+          More small experiments are on
+          <a href="https://github.com/brady0127">my GitHub profile</a>.
+        </p>
+
+      </div>
+    </section>
+    <!-- ==================== Personal Projects End ==================== -->
+
+  </main>
+
+
+  <!-- ==================== Footer Start ==================== -->
+  <!-- Same footer on every page: who I am, a second copy of the site links,
+       and where to find me. -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-md-5">
+          <p class="footer-name">Bin Zhang</p>
+          <p>[Degree programme], McGill University<br>Montr&eacute;al, Canada</p>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <h2>Pages</h2>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../pages/cv.html">CV</a></li>
+            <li><a href="../pages/research.html">Research</a></li>
+            <li><a href="../pages/projects.html">Projects</a></li>
+            <li><a href="../pages/blog.html">Blog</a></li>
+            <li><a href="../pages/others.html">Others</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4">
+          <h2>Elsewhere</h2>
+          <ul class="footer-links">
+            <li><a href="mailto:your.email@example.com">E-mail</a></li>
+            <li><a href="https://github.com/brady0127">GitHub</a></li>
+            <li><a href="https://scholar.google.com/">Google Scholar</a></li>
+            <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <!-- the year is filled in by assets/js/main.js -->
+        <p>&copy; <span id="year">2026</span> Bin Zhang. Built with HTML, CSS and Bootstrap, hosted on GitHub Pages.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- ==================== Footer End ==================== -->
+
+
+  <button class="back-to-top" id="backToTop" type="button" hidden>
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+    <span class="visually-hidden">Back to top</span>
+  </button>
+
+  <!-- Bootstrap bundle first (menu, tabs, carousel), then my own script -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  cv.html  -  CV PAGE  (page 2 of 6 in my approved sitemap)
+
+  Purpose (from my proposal): visitors who do not want to browse the whole
+  site can read or download my official CV here. There are two versions,
+  a research one and an industry one, so they sit behind two tabs.
+
+  Blocks: Header -> Page title -> PDF viewer with tabs -> Skills / languages
+          / awards -> Footer
+-->
+<head>
+  <meta charset="UTF-8">
+  <!-- without this line phones render the desktop layout zoomed out -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Curriculum vitae of Bin Zhang: research CV and industry resume as PDF, plus skills at a glance.">
+  <meta name="author" content="Bin Zhang">
+  <title>CV | Bin Zhang</title>
+
+  <!-- this file is not in the root folder, so shared files start with ../ -->
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Google Fonts: Newsreader for headings, Inter for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+
+  <!-- Bootstrap 5.3 (grid + components) and Bootstrap Icons, both from the CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- my own stylesheet goes LAST so it can override Bootstrap -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+  <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+
+
+  <!-- ==================== Header Start ==================== -->
+  <!-- Same header as on the home page. Only the relative paths and the
+       link that carries "active" are different. -->
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="container">
+
+        <a class="navbar-brand site-brand" href="../index.html">Bin Zhang</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainMenu" aria-controls="mainMenu"
+                aria-expanded="false" aria-label="Open or close the menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="../pages/cv.html">CV</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="../pages/research.html">Research</a></li>
+            <li class="nav-item"><a class="nav-link" href="../pages/projects.html">Projects</a></li>
+            <li class="nav-item"><a class="nav-link" href="../pages/blog.html">Blog</a></li>
+            <li class="nav-item"><a class="nav-link" href="../pages/others.html">Others</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+  <!-- ==================== Header End ==================== -->
+
+
+  <main id="main">
+
+    <!-- ==================== Page Title Start ==================== -->
+    <!-- Every inner page opens with the same block: small label, the one
+         <h1> of the page, and a short intro sentence. -->
+    <div class="page-header">
+      <div class="container">
+        <p class="eyebrow">Curriculum vitae</p>
+        <h1>CV</h1>
+        <p class="lead-text">
+          Two versions of my CV, one written for research positions and one
+          for industry roles. Read them here or download the PDF.
+        </p>
+      </div>
+    </div>
+    <!-- ==================== Page Title End ==================== -->
+
+
+    <!-- ==================== CV Viewer Start ==================== -->
+    <!-- Bootstrap "pills" used as tabs. Each button names the pane it opens
+         in data-bs-target; Bootstrap's JS switches the panes and keeps
+         aria-selected up to date, so the tabs also work with a keyboard. -->
+    <section class="section" aria-labelledby="viewerTitle">
+      <div class="container">
+
+        <h2 class="visually-hidden" id="viewerTitle">CV documents</h2>
+
+        <ul class="nav nav-pills cv-tabs" id="cvTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="researchTab" type="button"
+                    data-bs-toggle="pill" data-bs-target="#researchPane"
+                    role="tab" aria-controls="researchPane" aria-selected="true">
+              <i class="bi bi-journal-text" aria-hidden="true"></i> Research CV
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="industryTab" type="button"
+                    data-bs-toggle="pill" data-bs-target="#industryPane"
+                    role="tab" aria-controls="industryPane" aria-selected="false">
+              <i class="bi bi-briefcase" aria-hidden="true"></i> Industry resume
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+
+          <!-- ---------- Pane 1: research CV ---------- -->
+          <div class="tab-pane fade show active" id="researchPane"
+               role="tabpanel" aria-labelledby="researchTab" tabindex="0">
+            <div class="cv-panel">
+
+              <!-- title on the left, buttons on the right; they wrap onto
+                   two lines by themselves when the screen is narrow -->
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                <div>
+                  <h3 class="mb-1">Research CV</h3>
+                  <!-- TODO: update this date whenever I upload a new PDF -->
+                  <p class="meta mb-0">Last updated: <time datetime="2026-12">December 2026</time></p>
+                </div>
+                <ul class="link-row">
+                  <li>
+                    <!-- "download" makes the browser save the file. The link
+                         text says it is a PDF (week 11: name the file type). -->
+                    <a class="btn btn-accent" href="../assets/docs/Bin_Zhang_CV_Research.pdf" download>
+                      <i class="bi bi-download" aria-hidden="true"></i> Download research CV (PDF)
+                    </a>
+                  </li>
+                  <li>
+                    <a class="btn btn-outline-accent" href="../assets/docs/Bin_Zhang_CV_Research.pdf"
+                       target="_blank" rel="noopener">
+                      Open in a new tab<span class="visually-hidden"> (research CV, PDF)</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- The PDF itself. "title" is what a screen reader announces
+                   for the frame. The sentence inside is only shown by
+                   browsers that cannot display frames. -->
+              <iframe class="cv-frame" src="../assets/docs/Bin_Zhang_CV_Research.pdf"
+                      title="Research CV of Bin Zhang (PDF document)">
+                Your browser cannot show the PDF here. Please use the download button above.
+              </iframe>
+
+            </div>
+          </div>
+
+          <!-- ---------- Pane 2: industry resume ---------- -->
+          <div class="tab-pane fade" id="industryPane"
+               role="tabpanel" aria-labelledby="industryTab" tabindex="0">
+            <div class="cv-panel">
+
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                <div>
+                  <h3 class="mb-1">Industry resume</h3>
+                  <p class="meta mb-0">Last updated: <time datetime="2026-12">December 2026</time></p>
+                </div>
+                <ul class="link-row">
+                  <li>
+                    <a class="btn btn-accent" href="../assets/docs/Bin_Zhang_CV_Industry.pdf" download>
+                      <i class="bi bi-download" aria-hidden="true"></i> Download industry resume (PDF)
+                    </a>
+                  </li>
+                  <li>
+                    <a class="btn btn-outline-accent" href="../assets/docs/Bin_Zhang_CV_Industry.pdf"
+                       target="_blank" rel="noopener">
+                      Open in a new tab<span class="visually-hidden"> (industry resume, PDF)</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <iframe class="cv-frame" src="../assets/docs/Bin_Zhang_CV_Industry.pdf"
+                      title="Industry resume of Bin Zhang (PDF document)">
+                Your browser cannot show the PDF here. Please use the download button above.
+              </iframe>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- phones often show only the first page of an embedded PDF -->
+        <p class="meta mt-3 mb-0">
+          On a phone the preview may show only the first page. The download
+          buttons always give you the full document.
+        </p>
+
+      </div>
+    </section>
+    <!-- ==================== CV Viewer End ==================== -->
+
+
+    <!-- ==================== At a Glance Start ==================== -->
+    <!-- The short version for people who do not open the PDF. Two columns on
+         desktop (6 + 6), stacked on tablets and phones. -->
+    <section class="section" aria-labelledby="glanceTitle">
+      <div class="container">
+
+        <div class="section-head">
+          <p class="eyebrow">Summary</p>
+          <h2 id="glanceTitle">At a glance</h2>
+        </div>
+
+        <div class="row g-5">
+
+          <!-- ---------- Skills as progress bars ---------- -->
+          <div class="col-lg-6">
+            <h3 class="mb-4">Skills</h3>
+
+            <!-- Each bar is a Bootstrap .progress. The width is set inline
+                 because it is data (one value per skill), not styling. The
+                 aria-* attributes give the same value to screen readers and
+                 the level is also written out as a word.
+                 TODO: put in my real skills and levels -->
+            <div class="skill">
+              <div class="skill-label">
+                <span>[Skill one, e.g. Python]</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+              <div class="progress" role="progressbar" aria-label="[Skill one] level"
+                   aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="width: 90%"></div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <div class="skill-label">
+                <span>[Skill two, e.g. Machine learning]</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+              <div class="progress" role="progressbar" aria-label="[Skill two] level"
+                   aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="width: 85%"></div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <div class="skill-label">
+                <span>[Skill three, e.g. SQL and data analysis]</span>
+                <span class="skill-level">Proficient</span>
+              </div>
+              <div class="progress" role="progressbar" aria-label="[Skill three] level"
+                   aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="width: 75%"></div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <div class="skill-label">
+                <span>[Skill four, e.g. HTML, CSS and Bootstrap]</span>
+                <span class="skill-level">Proficient</span>
+              </div>
+              <div class="progress" role="progressbar" aria-label="[Skill four] level"
+                   aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="width: 70%"></div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <div class="skill-label">
+                <span>[Skill five, e.g. Academic writing]</span>
+                <span class="skill-level">Intermediate</span>
+              </div>
+              <div class="progress" role="progressbar" aria-label="[Skill five] level"
+                   aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="width: 60%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---------- Languages + awards as plain lists ---------- -->
+          <div class="col-lg-6">
+            <h3 class="mb-4">Languages</h3>
+            <ul class="plain-list mb-5">
+              <li><strong>[Language one]</strong> &ndash; native</li>
+              <li><strong>[Language two]</strong> &ndash; fluent, [test and score]</li>
+              <li><strong>[Language three]</strong> &ndash; beginner</li>
+            </ul>
+
+            <h3 class="mb-4">Awards and scholarships</h3>
+            <ul class="plain-list">
+              <li><strong>[Award name]</strong>, [who gave it] <span class="meta">([year])</span></li>
+              <li><strong>[Scholarship name]</strong>, [who gave it] <span class="meta">([year])</span></li>
+              <li><strong>[Award name]</strong>, [who gave it] <span class="meta">([year])</span></li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ==================== At a Glance End ==================== -->
+
+  </main>
+
+
+  <!-- ==================== Footer Start ==================== -->
+  <!-- Same footer on every page: who I am, a second copy of the site links,
+       and where to find me. -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-md-5">
+          <p class="footer-name">Bin Zhang</p>
+          <p>[Degree programme], McGill University<br>Montr&eacute;al, Canada</p>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <h2>Pages</h2>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../pages/cv.html">CV</a></li>
+            <li><a href="../pages/research.html">Research</a></li>
+            <li><a href="../pages/projects.html">Projects</a></li>
+            <li><a href="../pages/blog.html">Blog</a></li>
+            <li><a href="../pages/others.html">Others</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4">
+          <h2>Elsewhere</h2>
+          <ul class="footer-links">
+            <li><a href="mailto:your.email@example.com">E-mail</a></li>
+            <li><a href="https://github.com/brady0127">GitHub</a></li>
+            <li><a href="https://scholar.google.com/">Google Scholar</a></li>
+            <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <!-- the year is filled in by assets/js/main.js -->
+        <p>&copy; <span id="year">2026</span> Bin Zhang. Built with HTML, CSS and Bootstrap, hosted on GitHub Pages.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- ==================== Footer End ==================== -->
+
+
+  <button class="back-to-top" id="backToTop" type="button" hidden>
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+    <span class="visually-hidden">Back to top</span>
+  </button>
+
+  <!-- Bootstrap bundle first (menu, tabs, carousel), then my own script -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
