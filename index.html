@@ -9,7 +9,7 @@
 
   Blocks on this page, top to bottom:
     Header (navbar)  ->  Intro (photo + bio)  ->  Research interests
-    ->  News  ->  Selected publications  ->  Education  ->  Footer
+    ->  News  ->  Research  ->  Education  ->  Footer
 -->
 <head>
   <meta charset="UTF-8">
@@ -109,47 +109,46 @@
         <div class="row g-4 g-lg-5">
 
           <div class="col-md-4">
-            <!-- figure + figcaption: the caption belongs to the photo -->
-            <figure class="intro-photo">
-              <!-- TODO: swap in a real photo and describe it in the alt text -->
-              <img src="assets/img/portrait.svg" width="640" height="760"
-                   alt="Portrait of Bin Zhang (placeholder illustration)">
-              <figcaption>Montr&eacute;al, Canada</figcaption>
-            </figure>
+            <!-- width/height are the real size of the file, so the browser
+                 can keep the space free while the photo is still loading -->
+            <img class="intro-photo" src="assets/img/portrait.jpg" width="750" height="1000"
+                 alt="Bin Zhang outdoors under a blue sky, wearing glasses and a dark jacket">
           </div>
 
           <div class="col-md-8">
             <!-- Brady is the name I go by in English, so it gets its own
-                 colour inside the heading -->
+                 style inside the heading -->
             <h1 id="introTitle">Bin <span class="intro-nick">(Brady)</span> Zhang</h1>
 
-            <!-- TODO: replace the bracket placeholders with my real details -->
-            <p class="intro-role">[Degree programme] student, McGill University</p>
+            <p class="intro-role">Master's student in Information Studies, McGill University</p>
 
             <p>
-              I am a graduate student at
+              I am a research-track master's student in Information Studies
+              (Data Science) at
               <a href="https://www.mcgill.ca/">McGill University</a> in
-              Montr&eacute;al, advised by [supervisor name]. [Two or three
-              sentences about my background: what I study, which group I am
-              in, and what I did before.]
+              Montr&eacute;al, where I work in the L1NNA Lab under the
+              supervision of Prof. Steven Ding. Before McGill I completed a
+              BSc (Hons) in Computer Science at the University of Nottingham
+              Ningbo China, including an exchange year at the University of
+              Glasgow.
             </p>
             <p>
-              My research is about [one sentence that says what I work on
-              and why it matters]. [One sentence on the methods or data I
-              use most.]
+              My interests are in cybersecurity, data mining and machine
+              learning. At the moment I am working on an efficient indexing
+              method for approximate nearest neighbour search with arbitrary
+              filters.
             </p>
             <p>
-              [What I am looking for right now, for example: I am looking for
-              research collaborations and internships for summer 2027. The
-              best way to reach me is e-mail.]
+              Outside the lab I have worked as a data engineering and data
+              analysis intern at Inspur, Beijing Computing Center, Likai and
+              Meituan. The best way to reach me is e-mail.
             </p>
 
             <!-- The links most visitors come for. Each one has a word next
-                 to the icon, so the icon is decoration only (aria-hidden).
-                 TODO: put in my real address and profile links. -->
+                 to the icon, so the icon is decoration only (aria-hidden). -->
             <ul class="contact-links">
               <li>
-                <a href="mailto:your.email@example.com">
+                <a href="mailto:brady.binzhang@gmail.com">
                   <i class="bi bi-envelope" aria-hidden="true"></i> Email
                 </a>
               </li>
@@ -159,18 +158,8 @@
                 </a>
               </li>
               <li>
-                <a href="https://scholar.google.com/">
-                  <i class="bi bi-mortarboard" aria-hidden="true"></i> Google Scholar
-                </a>
-              </li>
-              <li>
                 <a href="https://github.com/brady0127">
                   <i class="bi bi-github" aria-hidden="true"></i> GitHub
-                </a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/">
-                  <i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn
                 </a>
               </li>
             </ul>
@@ -183,7 +172,7 @@
 
 
     <!-- ==================== Research Interests Start ==================== -->
-    <!-- Kept to three lines on purpose: the details are on the Research
+    <!-- Kept to a few lines on purpose: the details are on the Research
          page. A plain list reads faster here than boxes would. -->
     <section class="section" id="interests" aria-labelledby="interestsTitle">
       <div class="container">
@@ -193,9 +182,9 @@
         </div>
 
         <ul class="interest-list">
-          <li><strong>[Interest one]</strong> &ndash; [what the question is, in one plain sentence.]</li>
-          <li><strong>[Interest two]</strong> &ndash; [what the question is, in one plain sentence.]</li>
-          <li><strong>[Interest three]</strong> &ndash; [what the question is, in one plain sentence.]</li>
+          <li><strong>Cybersecurity</strong> &ndash; using data and learning methods on security problems.</li>
+          <li><strong>Data mining and analytics</strong> &ndash; getting useful structure out of large datasets, including fast similarity search over vectors.</li>
+          <li><strong>Machine learning</strong> &ndash; deep models for sequence and sensor data, such as human activity recognition.</li>
         </ul>
 
       </div>
@@ -222,32 +211,34 @@
           <ul class="news-list">
             <li class="news-item">
               <time class="news-date" datetime="2026-12">Dec 2026</time>
-              <p>[News item: e.g. this website went live on GitHub Pages.]</p>
+              <p>This website went live on GitHub Pages.</p>
             </li>
             <li class="news-item">
-              <time class="news-date" datetime="2026-10">Oct 2026</time>
-              <p>[News item: e.g. our paper was accepted at a conference.]</p>
-            </li>
-            <li class="news-item">
-              <time class="news-date" datetime="2026-09">Sep 2026</time>
-              <p>[News item: e.g. started the second year of my programme.]</p>
-            </li>
-            <li class="news-item">
-              <time class="news-date" datetime="2026-06">Jun 2026</time>
-              <p>[News item: e.g. started a summer internship at a company.]
+              <time class="news-date" datetime="2026-12">Dec 2026</time>
+              <p>Finished my credit card default prediction project for the Data Mining course.
                  <a href="pages/projects.html">More on the Projects page</a>.</p>
             </li>
             <li class="news-item">
-              <time class="news-date" datetime="2026-03">Mar 2026</time>
-              <p>[News item: e.g. gave a talk or presented a poster.]</p>
-            </li>
-            <li class="news-item">
               <time class="news-date" datetime="2025-12">Dec 2025</time>
-              <p>[News item: e.g. received a scholarship or an award.]</p>
+              <p>Started my master's research project on filtered nearest neighbour search
+                 in the L1NNA Lab with Prof. Steven Ding.</p>
             </li>
             <li class="news-item">
               <time class="news-date" datetime="2025-09">Sep 2025</time>
-              <p>[News item: e.g. joined McGill University.]</p>
+              <p>Joined McGill University as a master's student in Information Studies.</p>
+            </li>
+            <li class="news-item">
+              <time class="news-date" datetime="2025-06">Jun 2025</time>
+              <p>Started a summer internship as a data engineer at Inspur.</p>
+            </li>
+            <li class="news-item">
+              <time class="news-date" datetime="2025-06">Jun 2025</time>
+              <p>Graduated from the University of Nottingham Ningbo China with a BSc (Hons)
+                 in Computer Science.</p>
+            </li>
+            <li class="news-item">
+              <time class="news-date" datetime="2024-07">Jul 2024</time>
+              <p>Started a summer internship as a big data engineer at Beijing Computing Center.</p>
             </li>
           </ul>
         </div>
@@ -257,88 +248,56 @@
     <!-- ==================== News End ==================== -->
 
 
-    <!-- ==================== Selected Publications Start ==================== -->
-    <!-- Two or three papers I want people to see first. The complete list,
-         with abstracts and BibTeX, is on the Research page. The entry uses
-         the same classes as on that page (.pub ...), so a paper looks the
-         same in both places: figure in 3 columns, text in 9.
-         TODO: replace the placeholder papers with my real ones. -->
-    <section class="section" id="papers" aria-labelledby="papersTitle">
+    <!-- ==================== Current Research Start ==================== -->
+    <!-- The two projects I want people to see first. The full list is on
+         the Research page. The entries use the same classes as on that
+         page (.pub ...), so a project looks the same in both places. -->
+    <section class="section" id="research" aria-labelledby="researchTitle">
       <div class="container">
 
         <div class="section-head">
-          <h2 id="papersTitle">Selected publications</h2>
+          <h2 id="researchTitle">Research</h2>
         </div>
 
         <ul class="pub-list">
 
           <li class="pub">
-            <article class="row g-3 g-md-4">
-              <div class="col-sm-4 col-md-3">
-                <!-- alt says what the figure shows, not "image of..." -->
-                <img class="pub-thumb" src="assets/img/paper-1.svg" width="600" height="400"
-                     alt="[Describe the key figure: e.g. diagram of the proposed model]">
-              </div>
-              <div class="col-sm-8 col-md-9">
-                <h3 class="pub-title">[Title of the first paper]</h3>
-                <!-- <strong> = this author is me -->
-                <p class="pub-authors"><strong>Bin Zhang</strong>, [Co-author], [Co-author]</p>
-                <p class="pub-meta">
-                  <span class="pub-venue">[Conference name and year]</span>
-                </p>
-                <ul class="link-row">
-                  <li>
-                    <!-- the hidden text makes each "Paper" link unique for
-                         screen readers -->
-                    <a class="btn btn-sm btn-line" href="https://arxiv.org/">
-                      Paper<span class="visually-hidden"> for [Title of the first paper]</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a class="btn btn-sm btn-line" href="https://github.com/brady0127">
-                      Code<span class="visually-hidden"> for [Title of the first paper]</span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
+            <article>
+              <h3 class="pub-title">An Efficient Indexing Method for Arbitrary-Filtering ANNS</h3>
+              <p class="pub-meta">
+                <span class="pub-venue">Master's research project, L1NNA Lab, McGill University</span>
+                <span class="meta">Dec 2025 &ndash; present</span>
+              </p>
+              <p>
+                Approximate nearest neighbour search where every query can
+                carry its own filter. I am designing and implementing a new
+                index in C++ and comparing it with existing methods.
+              </p>
             </article>
           </li>
 
           <li class="pub">
-            <article class="row g-3 g-md-4">
-              <div class="col-sm-4 col-md-3">
-                <img class="pub-thumb" src="assets/img/paper-3.svg" width="600" height="400"
-                     alt="[Describe the key figure: e.g. bar chart comparing six methods]">
-              </div>
-              <div class="col-sm-8 col-md-9">
-                <h3 class="pub-title">[Title of the third paper]</h3>
-                <p class="pub-authors"><strong>Bin Zhang</strong>, [Co-author]</p>
-                <p class="pub-meta">
-                  <span class="pub-venue">[Journal name, volume and year]</span>
-                </p>
-                <ul class="link-row">
-                  <li>
-                    <a class="btn btn-sm btn-line" href="https://scholar.google.com/">
-                      Paper<span class="visually-hidden"> for [Title of the third paper]</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a class="btn btn-sm btn-line" href="https://github.com/brady0127">
-                      Code<span class="visually-hidden"> for [Title of the third paper]</span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
+            <article>
+              <h3 class="pub-title">Wearable Sensor-based Human Activity Recognition with Deep Learning</h3>
+              <p class="pub-meta">
+                <span class="pub-venue">Final-year project, University of Nottingham Ningbo China</span>
+                <span class="meta">Sep 2024 &ndash; May 2025</span>
+              </p>
+              <p>
+                MIRA-Trans, a multi-head Transformer architecture for
+                recognising human activities from inertial sensor data.
+                A manuscript with my supervisor is in preparation.
+              </p>
             </article>
           </li>
 
         </ul>
 
-        <p class="more-link"><a href="pages/research.html">All publications, grouped by year</a></p>
+        <p class="more-link"><a href="pages/research.html">All research projects, grouped by year</a></p>
 
       </div>
     </section>
-    <!-- ==================== Selected Publications End ==================== -->
+    <!-- ==================== Current Research End ==================== -->
 
 
     <!-- ==================== Education Start ==================== -->
@@ -356,18 +315,26 @@
             <!-- school and years share one line, the years sit on the right -->
             <div class="timeline-top">
               <h3>McGill University</h3>
-              <p class="timeline-period">[2025] &ndash; [2027]</p>
+              <p class="timeline-period">Sep 2025 &ndash; Jun 2027 (expected)</p>
             </div>
-            <p>[Degree and programme], Montr&eacute;al, Canada</p>
-            <p class="text-soft">[Supervisor, focus area or thesis topic.]</p>
+            <p>Master of Information Studies, Data Science track (research), Montr&eacute;al, Canada</p>
+            <p class="text-soft">Average mark 3.9 / 4.0. Supervisor: Prof. Steven Ding, L1NNA Lab.</p>
           </li>
           <li class="timeline-item">
             <div class="timeline-top">
-              <h3>[Previous university]</h3>
-              <p class="timeline-period">[Year] &ndash; [Year]</p>
+              <h3>University of Nottingham Ningbo China</h3>
+              <p class="timeline-period">Sep 2021 &ndash; Jun 2025</p>
             </div>
-            <p>[Degree and major], [City, Country]</p>
-            <p class="text-soft">[GPA, honours or a relevant highlight.]</p>
+            <p>BSc (Hons) in Computer Science, Ningbo, China</p>
+            <p class="text-soft">2025 Creative Consulting Scholarship, Nottingham Advantage Award, 2024 Golden Interns Award.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-top">
+              <h3>University of Glasgow</h3>
+              <p class="timeline-period">Sep 2023 &ndash; Jun 2024</p>
+            </div>
+            <p>One-year exchange in BSc (Hons) Computer Science, Glasgow, UK</p>
+            <p class="text-soft">Computer vision, artificial intelligence and big data courses.</p>
           </li>
         </ol>
 
@@ -387,12 +354,10 @@
         <!-- the year is filled in by assets/js/main.js -->
         <p>&copy; <span id="year">2026</span> Bin Zhang &middot; Montr&eacute;al, Canada</p>
 
-        <!-- TODO: same links as on the home page, keep them in sync -->
+        <!-- same links as on the home page, keep them in sync -->
         <ul class="footer-links">
-          <li><a href="mailto:your.email@example.com">Email</a></li>
+          <li><a href="mailto:brady.binzhang@gmail.com">Email</a></li>
           <li><a href="https://github.com/brady0127">GitHub</a></li>
-          <li><a href="https://scholar.google.com/">Google Scholar</a></li>
-          <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
         </ul>
       </div>
       <p class="footer-note">Be the glitch in their system.</p>

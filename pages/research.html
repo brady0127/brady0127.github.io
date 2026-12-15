@@ -3,12 +3,12 @@
 <!--
   research.html  -  RESEARCH PAGE  (page 3 of 6 in my approved sitemap)
 
-  Purpose (from my proposal): all my research output in reverse
-  chronological order, grouped by year, with links out to Google Scholar,
-  arXiv and the code.
+  Purpose (from my proposal): all my research work in reverse
+  chronological order, grouped by year. I have no published papers yet,
+  so the entries are research projects; links to papers get added here.
 
-  Blocks: Header -> Page title + profile links -> Filter buttons
-          -> one block per year with the papers -> Footer
+  Blocks: Header -> Page title -> Filter buttons
+          -> one block per year with the projects -> Footer
 -->
 <head>
   <meta charset="UTF-8">
@@ -103,175 +103,44 @@
       <div class="container">
         <h1>Research</h1>
         <p class="lead-text">
-          [Two sentences about the questions my research tries to answer and
-          the methods I use.] Papers are listed newest first.
+          I am interested in cybersecurity, data mining and machine learning.
+          This page lists the research projects I have worked on, newest
+          first. I do not have published papers yet; manuscripts in progress
+          are marked in the entries.
         </p>
-
-        <!-- My profiles on the outside sites named in the proposal.
-             TODO: replace each href with the link to my own profile. -->
-        <ul class="link-row mt-4">
-          <li>
-            <a class="btn btn-line" href="https://scholar.google.com/">
-              <i class="bi bi-mortarboard" aria-hidden="true"></i> Google Scholar
-            </a>
-          </li>
-          <li>
-            <a class="btn btn-line" href="https://arxiv.org/">
-              <i class="bi bi-file-earmark-text" aria-hidden="true"></i> arXiv
-            </a>
-          </li>
-          <li>
-            <a class="btn btn-line" href="https://orcid.org/">
-              <i class="bi bi-person-badge" aria-hidden="true"></i> ORCID
-            </a>
-          </li>
-        </ul>
       </div>
     </div>
     <!-- ==================== Page Title End ==================== -->
 
 
-    <!-- ==================== Publications Start ==================== -->
+    <!-- ==================== Projects List Start ==================== -->
     <section class="section" aria-labelledby="pubsTitle">
       <div class="container">
 
         <div class="section-head">
-          <h2 id="pubsTitle">Publications</h2>
+          <h2 id="pubsTitle">Research projects</h2>
         </div>
 
         <!-- ---------- Filter buttons ----------
              Real <button>s because they change what is shown on this page
              (a link would mean "go somewhere else"). data-filter is read by
-             block 5 of main.js and matched against data-type on each paper.
+             block 5 of main.js and matched against data-type on each entry.
              aria-pressed marks the selected button for screen readers. -->
-        <div class="filter-bar" role="group" aria-label="Filter publications by type">
+        <div class="filter-bar" role="group" aria-label="Filter research projects by stage">
           <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
-          <button class="filter-btn" type="button" data-filter="conference" aria-pressed="false">Conference</button>
-          <button class="filter-btn" type="button" data-filter="journal" aria-pressed="false">Journal</button>
-          <button class="filter-btn" type="button" data-filter="preprint" aria-pressed="false">Preprint</button>
+          <button class="filter-btn" type="button" data-filter="graduate" aria-pressed="false">Graduate</button>
+          <button class="filter-btn" type="button" data-filter="undergraduate" aria-pressed="false">Undergraduate</button>
         </div>
 
-        <!-- main.js writes "Showing x of y publications." in here.
+        <!-- main.js writes "Showing x of y projects." in here.
              aria-live makes screen readers read the new text out loud. -->
-        <p class="meta mb-5" id="filterStatus" aria-live="polite"></p>
+        <p class="meta mb-4" id="filterStatus" aria-live="polite"></p>
 
 
-        <!-- ---------- Year block: 2026 ----------
-             Pattern for every year: the year on the left (2 columns), the
-             papers on the right (10 columns). Heading levels go
-             h2 Publications > h3 year > h4 paper title, no level skipped.
-             TODO: replace the placeholder papers with my real ones. -->
-        <div class="year-group">
-          <div class="row">
-            <div class="col-lg-2">
-              <h3 class="year-title">2026</h3>
-            </div>
-            <div class="col-lg-10">
-              <ul class="pub-list">
-
-                <!-- one paper = one <li>, data-type is used by the filter -->
-                <li class="pub" data-type="conference">
-                  <article class="row g-3 g-md-4">
-                    <div class="col-sm-4 col-md-3">
-                      <!-- alt says what the figure shows, not "image of..." -->
-                      <img class="pub-thumb" src="../assets/img/paper-1.svg" width="600" height="400"
-                           alt="[Describe the key figure: e.g. diagram of the proposed model]">
-                    </div>
-                    <div class="col-sm-8 col-md-9">
-                      <h4 class="pub-title">[Title of the first paper]</h4>
-                      <!-- <strong> = this author is me -->
-                      <p class="pub-authors"><strong>Bin Zhang</strong>, [Co-author], [Co-author]</p>
-                      <p class="pub-meta">
-                        <span class="tag tag-type">Conference</span>
-                        <span class="pub-venue">[Conference name and year]</span>
-                      </p>
-
-                      <ul class="link-row">
-                        <li>
-                          <a class="btn btn-sm btn-line" href="https://arxiv.org/">
-                            Paper<span class="visually-hidden"> for [Title of the first paper]</span>
-                          </a>
-                        </li>
-                        <li>
-                          <a class="btn btn-sm btn-line" href="https://github.com/brady0127">
-                            Code<span class="visually-hidden"> for [Title of the first paper]</span>
-                          </a>
-                        </li>
-                      </ul>
-
-                      <div class="pub-extra">
-                        <!-- <details> opens and closes by itself, no script
-                             needed, and it works with the keyboard -->
-                        <details class="pub-details">
-                          <summary>Abstract</summary>
-                          <p>[Abstract of the paper: the problem, what we did, and the main result, in four or five sentences.]</p>
-                        </details>
-                        <details class="pub-details">
-                          <summary>BibTeX</summary>
-                          <!-- <pre> keeps the line breaks of the entry.
-                               data-copy on the button = id of this <pre> -->
-                          <pre class="bibtex" id="bib-1">@inproceedings{zhang2026first,
-  title     = {[Title of the first paper]},
-  author    = {Zhang, Bin and [Co-author]},
-  booktitle = {[Conference name]},
-  year      = {2026}
-}</pre>
-                          <button class="btn btn-sm btn-line mb-3" type="button" data-copy="bib-1">Copy BibTeX</button>
-                        </details>
-                      </div>
-                    </div>
-                  </article>
-                </li>
-
-                <li class="pub" data-type="preprint">
-                  <article class="row g-3 g-md-4">
-                    <div class="col-sm-4 col-md-3">
-                      <img class="pub-thumb" src="../assets/img/paper-2.svg" width="600" height="400"
-                           alt="[Describe the key figure: e.g. line chart of accuracy over training steps]">
-                    </div>
-                    <div class="col-sm-8 col-md-9">
-                      <h4 class="pub-title">[Title of the second paper]</h4>
-                      <p class="pub-authors">[Co-author], <strong>Bin Zhang</strong>, [Co-author]</p>
-                      <p class="pub-meta">
-                        <span class="tag tag-type">Preprint</span>
-                        <span class="pub-venue">arXiv, [month and year]</span>
-                      </p>
-
-                      <ul class="link-row">
-                        <li>
-                          <a class="btn btn-sm btn-line" href="https://arxiv.org/">
-                            Paper<span class="visually-hidden"> for [Title of the second paper]</span>
-                          </a>
-                        </li>
-                      </ul>
-
-                      <div class="pub-extra">
-                        <details class="pub-details">
-                          <summary>Abstract</summary>
-                          <p>[Abstract of the paper: the problem, what we did, and the main result, in four or five sentences.]</p>
-                        </details>
-                        <details class="pub-details">
-                          <summary>BibTeX</summary>
-                          <pre class="bibtex" id="bib-2">@article{zhang2026second,
-  title   = {[Title of the second paper]},
-  author  = {[Co-author] and Zhang, Bin},
-  journal = {arXiv preprint arXiv:[number]},
-  year    = {2026}
-}</pre>
-                          <button class="btn btn-sm btn-line mb-3" type="button" data-copy="bib-2">Copy BibTeX</button>
-                        </details>
-                      </div>
-                    </div>
-                  </article>
-                </li>
-
-              </ul>
-            </div>
-          </div>
-        </div>
-
-
-        <!-- ---------- Year block: 2025 ---------- -->
+        <!-- ---------- Year block: 2025 ----------
+             Pattern for every year: the year a project started on the left
+             (2 columns), the projects on the right (10 columns). Heading
+             levels go h2 > h3 year > h4 project title, no level skipped. -->
         <div class="year-group">
           <div class="row">
             <div class="col-lg-2">
@@ -280,92 +149,39 @@
             <div class="col-lg-10">
               <ul class="pub-list">
 
-                <li class="pub" data-type="journal">
-                  <article class="row g-3 g-md-4">
-                    <div class="col-sm-4 col-md-3">
-                      <img class="pub-thumb" src="../assets/img/paper-3.svg" width="600" height="400"
-                           alt="[Describe the key figure: e.g. bar chart comparing six methods]">
-                    </div>
-                    <div class="col-sm-8 col-md-9">
-                      <h4 class="pub-title">[Title of the third paper]</h4>
-                      <p class="pub-authors"><strong>Bin Zhang</strong>, [Co-author]</p>
-                      <p class="pub-meta">
-                        <span class="tag tag-type">Journal</span>
-                        <span class="pub-venue">[Journal name, volume and year]</span>
-                      </p>
+                <!-- one project = one <li>, data-type is used by the filter -->
+                <li class="pub" data-type="graduate">
+                  <article>
+                    <h4 class="pub-title">An Efficient Indexing Method for Arbitrary-Filtering ANNS</h4>
+                    <p class="pub-meta">
+                      <span class="tag tag-type">Graduate</span>
+                      <span class="pub-venue">Master's research project, L1NNA Lab, McGill University</span>
+                      <span class="meta">Dec 2025 &ndash; present</span>
+                    </p>
+                    <p>
+                      Supervised by Prof. Steven Ding. The topic is
+                      approximate nearest neighbour search (ANNS) in which
+                      each query can come with an arbitrary filter.
+                    </p>
 
-                      <ul class="link-row">
-                        <li>
-                          <a class="btn btn-sm btn-line" href="https://scholar.google.com/">
-                            Paper<span class="visually-hidden"> for [Title of the third paper]</span>
-                          </a>
-                        </li>
-                        <li>
-                          <a class="btn btn-sm btn-line" href="https://github.com/brady0127">
-                            Code<span class="visually-hidden"> for [Title of the third paper]</span>
-                          </a>
-                        </li>
+                    <!-- <details> opens and closes by itself, no script
+                         needed, and it works with the keyboard -->
+                    <details class="pub-details">
+                      <summary>What I did</summary>
+                      <ul>
+                        <li>Built two benchmark variants of SIFT1M in Python and designed the index (JNG).</li>
+                        <li>Implementing the index in C++ and reproducing baseline methods to compare
+                            recall, throughput, tail latency and memory use across filter selectivities.</li>
+                        <li>A paper is planned for a database venue in the first half of 2027.</li>
                       </ul>
+                    </details>
 
-                      <div class="pub-extra">
-                        <details class="pub-details">
-                          <summary>Abstract</summary>
-                          <p>[Abstract of the paper: the problem, what we did, and the main result, in four or five sentences.]</p>
-                        </details>
-                        <details class="pub-details">
-                          <summary>BibTeX</summary>
-                          <pre class="bibtex" id="bib-3">@article{zhang2025third,
-  title   = {[Title of the third paper]},
-  author  = {Zhang, Bin and [Co-author]},
-  journal = {[Journal name]},
-  year    = {2025}
-}</pre>
-                          <button class="btn btn-sm btn-line mb-3" type="button" data-copy="bib-3">Copy BibTeX</button>
-                        </details>
-                      </div>
-                    </div>
-                  </article>
-                </li>
-
-                <li class="pub" data-type="conference">
-                  <article class="row g-3 g-md-4">
-                    <div class="col-sm-4 col-md-3">
-                      <img class="pub-thumb" src="../assets/img/paper-1.svg" width="600" height="400"
-                           alt="[Describe the key figure: e.g. overview of the data pipeline]">
-                    </div>
-                    <div class="col-sm-8 col-md-9">
-                      <h4 class="pub-title">[Title of the fourth paper]</h4>
-                      <p class="pub-authors">[Co-author], [Co-author], <strong>Bin Zhang</strong></p>
-                      <p class="pub-meta">
-                        <span class="tag tag-type">Conference</span>
-                        <span class="pub-venue">[Conference name and year]</span>
-                      </p>
-
-                      <ul class="link-row">
-                        <li>
-                          <a class="btn btn-sm btn-line" href="https://arxiv.org/">
-                            Paper<span class="visually-hidden"> for [Title of the fourth paper]</span>
-                          </a>
-                        </li>
-                      </ul>
-
-                      <div class="pub-extra">
-                        <details class="pub-details">
-                          <summary>Abstract</summary>
-                          <p>[Abstract of the paper: the problem, what we did, and the main result, in four or five sentences.]</p>
-                        </details>
-                        <details class="pub-details">
-                          <summary>BibTeX</summary>
-                          <pre class="bibtex" id="bib-4">@inproceedings{zhang2025fourth,
-  title     = {[Title of the fourth paper]},
-  author    = {[Co-author] and Zhang, Bin},
-  booktitle = {[Conference name]},
-  year      = {2025}
-}</pre>
-                          <button class="btn btn-sm btn-line mb-3" type="button" data-copy="bib-4">Copy BibTeX</button>
-                        </details>
-                      </div>
-                    </div>
+                    <ul class="tag-list" aria-label="Methods and tools">
+                      <li class="tag">Vector search</li>
+                      <li class="tag">Indexing</li>
+                      <li class="tag">C++</li>
+                      <li class="tag">Python</li>
+                    </ul>
                   </article>
                 </li>
 
@@ -384,45 +200,111 @@
             <div class="col-lg-10">
               <ul class="pub-list">
 
-                <li class="pub" data-type="preprint">
-                  <article class="row g-3 g-md-4">
-                    <div class="col-sm-4 col-md-3">
-                      <img class="pub-thumb" src="../assets/img/paper-2.svg" width="600" height="400"
-                           alt="[Describe the key figure: e.g. results over time for two settings]">
-                    </div>
-                    <div class="col-sm-8 col-md-9">
-                      <h4 class="pub-title">[Title of the fifth paper]</h4>
-                      <p class="pub-authors"><strong>Bin Zhang</strong>, [Co-author]</p>
-                      <p class="pub-meta">
-                        <span class="tag tag-type">Preprint</span>
-                        <span class="pub-venue">arXiv, [month and year]</span>
-                      </p>
+                <li class="pub" data-type="undergraduate">
+                  <article>
+                    <h4 class="pub-title">Wearable Sensor-based Human Activity Recognition with Deep Learning</h4>
+                    <p class="pub-meta">
+                      <span class="tag tag-type">Undergraduate</span>
+                      <span class="pub-venue">Final-year project, University of Nottingham Ningbo China</span>
+                      <span class="meta">Sep 2024 &ndash; May 2025</span>
+                    </p>
+                    <p>
+                      Supervised by Prof. Kian-Ming Lim. I proposed and
+                      implemented MIRA-Trans, a Multi-head Inertial
+                      Recognition Architecture with Transformer.
+                    </p>
 
-                      <ul class="link-row">
-                        <li>
-                          <a class="btn btn-sm btn-line" href="https://arxiv.org/">
-                            Paper<span class="visually-hidden"> for [Title of the fifth paper]</span>
-                          </a>
-                        </li>
+                    <details class="pub-details">
+                      <summary>What I did</summary>
+                      <ul>
+                        <li>The model outperformed several state-of-the-art models from the past five
+                            years on sensor-based activity recognition datasets such as MotionSense.</li>
+                        <li>I am still working with my supervisor on a manuscript for publication.</li>
                       </ul>
+                    </details>
 
-                      <div class="pub-extra">
-                        <details class="pub-details">
-                          <summary>Abstract</summary>
-                          <p>[Abstract of the paper: the problem, what we did, and the main result, in four or five sentences.]</p>
-                        </details>
-                        <details class="pub-details">
-                          <summary>BibTeX</summary>
-                          <pre class="bibtex" id="bib-5">@article{zhang2024fifth,
-  title   = {[Title of the fifth paper]},
-  author  = {Zhang, Bin and [Co-author]},
-  journal = {arXiv preprint arXiv:[number]},
-  year    = {2024}
-}</pre>
-                          <button class="btn btn-sm btn-line mb-3" type="button" data-copy="bib-5">Copy BibTeX</button>
-                        </details>
-                      </div>
-                    </div>
+                    <ul class="tag-list" aria-label="Methods and tools">
+                      <li class="tag">Deep learning</li>
+                      <li class="tag">Transformer</li>
+                      <li class="tag">Sensor data</li>
+                    </ul>
+                  </article>
+                </li>
+
+              </ul>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ---------- Year block: 2023 ---------- -->
+        <div class="year-group">
+          <div class="row">
+            <div class="col-lg-2">
+              <h3 class="year-title">2023</h3>
+            </div>
+            <div class="col-lg-10">
+              <ul class="pub-list">
+
+                <li class="pub" data-type="undergraduate">
+                  <article>
+                    <h4 class="pub-title">Strategies for the Iterated Prisoner's Dilemma</h4>
+                    <p class="pub-meta">
+                      <span class="tag tag-type">Undergraduate</span>
+                      <span class="pub-venue">Research assistant, Ningbo, China</span>
+                      <span class="meta">May 2023 &ndash; Sep 2023</span>
+                    </p>
+                    <p>
+                      A team study that used game theory and evolutionary
+                      computation to develop and refine 12 strategies for
+                      repeated play.
+                    </p>
+
+                    <details class="pub-details">
+                      <summary>What I did</summary>
+                      <ul>
+                        <li>Implemented the strategies in C++.</li>
+                        <li>Ran more than 1,000 simulations to compare them under varying conditions
+                            and used the results to refine their decision rules.</li>
+                      </ul>
+                    </details>
+
+                    <ul class="tag-list" aria-label="Methods and tools">
+                      <li class="tag">Game theory</li>
+                      <li class="tag">Evolutionary computation</li>
+                      <li class="tag">C++</li>
+                    </ul>
+                  </article>
+                </li>
+
+                <li class="pub" data-type="undergraduate">
+                  <article>
+                    <h4 class="pub-title">Applying Sperner's Lemma to Fair Division in Resource Allocation</h4>
+                    <p class="pub-meta">
+                      <span class="tag tag-type">Undergraduate</span>
+                      <span class="pub-venue">Student research team leader, Ningbo, China</span>
+                      <span class="meta">Mar 2023 &ndash; Jun 2023</span>
+                    </p>
+                    <p>
+                      Led a student team that applied Sperner's Lemma and
+                      fixed-point theorems to fair division problems, with a
+                      focus on computational methods.
+                    </p>
+
+                    <details class="pub-details">
+                      <summary>What I did</summary>
+                      <ul>
+                        <li>Examined more than 50 cases with Python and mathematical software.</li>
+                        <li>Presented the findings to over 100 students and faculty.</li>
+                        <li>The team received the Excellent Research Group Award from the Faculty of Science.</li>
+                      </ul>
+                    </details>
+
+                    <ul class="tag-list" aria-label="Methods and tools">
+                      <li class="tag">Fair division</li>
+                      <li class="tag">Fixed-point theorems</li>
+                      <li class="tag">Python</li>
+                    </ul>
                   </article>
                 </li>
 
@@ -433,7 +315,7 @@
 
       </div>
     </section>
-    <!-- ==================== Publications End ==================== -->
+    <!-- ==================== Projects List End ==================== -->
 
   </main>
 
@@ -447,12 +329,10 @@
         <!-- the year is filled in by assets/js/main.js -->
         <p>&copy; <span id="year">2026</span> Bin Zhang &middot; Montr&eacute;al, Canada</p>
 
-        <!-- TODO: same links as on the home page, keep them in sync -->
+        <!-- same links as on the home page, keep them in sync -->
         <ul class="footer-links">
-          <li><a href="mailto:your.email@example.com">Email</a></li>
+          <li><a href="mailto:brady.binzhang@gmail.com">Email</a></li>
           <li><a href="https://github.com/brady0127">GitHub</a></li>
-          <li><a href="https://scholar.google.com/">Google Scholar</a></li>
-          <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
         </ul>
       </div>
       <p class="footer-note">Be the glitch in their system.</p>

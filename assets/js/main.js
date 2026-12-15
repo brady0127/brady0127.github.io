@@ -8,9 +8,8 @@
      2. Typing effect on logo (every page)
      3. Footer year           (every page)
      4. Back-to-top button    (every page)
-     5. Publication filter    (research.html)
-     6. Copy BibTeX button    (research.html)
-     7. Contact form          (others.html)
+     5. Project filter        (research.html)
+     6. Contact form          (others.html)
 
    The <script> tag sits at the end of <body>, so the HTML already exists
    when this runs. Each block first checks if its element is on the current
@@ -118,10 +117,10 @@ if (topButton) {
 }
 
 
-/* ==== 5. Publication filter =============================================
-   Each button has data-filter="conference" (or journal, preprint, all) and
-   each paper has data-type="...". Clicking a button hides the papers whose
-   type does not match. A year block with no visible paper is hidden too,
+/* ==== 5. Project filter =============================================
+   Each button has data-filter="graduate" (or undergraduate, all) and each
+   project has data-type="...". Clicking a button hides the projects whose
+   type does not match. A year block with no visible project is hidden too,
    so there are no empty "2025" headings left over. */
 var filterButtons = document.querySelectorAll(".filter-btn");
 var papers = document.querySelectorAll(".pub");
@@ -149,7 +148,7 @@ function filterPapers(type) {
 
   // this paragraph has aria-live, so screen readers announce the new count
   if (filterStatus) {
-    filterStatus.textContent = "Showing " + shown + " of " + papers.length + " publications.";
+    filterStatus.textContent = "Showing " + shown + " of " + papers.length + " projects.";
   }
 }
 
@@ -173,33 +172,7 @@ if (filterButtons.length > 0) {
 }
 
 
-/* ==== 6. Copy BibTeX ====================================================
-   A copy button has data-copy="bib-1"; that is the id of the <pre> holding
-   the BibTeX entry. The button text changes for 2 seconds as feedback. */
-var copyButtons = document.querySelectorAll("[data-copy]");
-
-copyButtons.forEach(function (button) {
-  button.addEventListener("click", function () {
-    var source = document.getElementById(button.dataset.copy);
-
-    if (!source || !navigator.clipboard) {
-      return;   // very old browser: the text can still be selected by hand
-    }
-
-    navigator.clipboard.writeText(source.textContent.trim()).then(function () {
-      var oldText = button.textContent;
-
-      button.textContent = "Copied!";
-
-      setTimeout(function () {
-        button.textContent = oldText;
-      }, 2000);
-    });
-  });
-});
-
-
-/* ==== 7. Contact form ===================================================
+/* ==== 6. Contact form ===================================================
    GitHub Pages only serves static files, there is no server-side code that
    could receive a form (week 10: web server vs. what a static host does).
    So instead of posting the data, I build a "mailto:" link from the fields

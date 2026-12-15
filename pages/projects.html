@@ -3,11 +3,12 @@
 <!--
   projects.html  -  PROJECTS PAGE  (page 4 of 6 in my approved sitemap)
 
-  Purpose (from my proposal): the non-thesis work, i.e. internship projects
-  and personal projects, newest first, each with a link to its GitHub repo.
+  Purpose (from my proposal): the non-thesis work, i.e. internships and
+  course / personal projects, newest first, with a link to the code where
+  the code is public.
 
-  Blocks: Header -> Page title -> Internship projects (cards)
-          -> Personal projects (cards) -> Footer
+  Blocks: Header -> Page title -> Internships (cards)
+          -> Course and personal projects (cards) -> Footer
 -->
 <head>
   <meta charset="UTF-8">
@@ -102,117 +103,113 @@
       <div class="container">
         <h1>Projects</h1>
         <p class="lead-text">
-          Work outside my thesis: projects from internships and things I built
-          in my own time. Newest first, each with a link to the code.
+          Work outside my research: four internships and the projects I built
+          in courses or in my own time. Newest first.
         </p>
       </div>
     </div>
     <!-- ==================== Page Title End ==================== -->
 
 
-    <!-- ==================== Internship Projects Start ==================== -->
-    <!-- Bootstrap cards in a grid. Each column is
-           col-md-6  = 2 cards per row on tablets
-           col-lg-4  = 3 cards per row on laptops
-         and with no class for small screens it is 1 card per row on phones.
-         Every card is an <article> because it makes sense on its own.
-         h-100 (via .project-card) makes the cards in a row the same height.
-         TODO: replace the placeholder projects with my real ones. -->
+    <!-- ==================== Internships Start ==================== -->
+    <!-- Bootstrap cards in a grid. col-md-6 = two cards per row from
+         tablets up; with no class for small screens it is one card per row
+         on phones. Every card is an <article> because it makes sense on
+         its own. h-100 (via .project-card) makes the cards in a row the
+         same height.
+         Card structure: title -> dates + place -> text -> tools -->
     <section class="section" aria-labelledby="internTitle">
       <div class="container">
 
         <div class="section-head">
-          <h2 id="internTitle">Internship projects</h2>
+          <h2 id="internTitle">Internships</h2>
         </div>
 
         <div class="row g-4">
 
-          <!-- ---------- Card structure (same for all six) ----------
-               image  ->  title + dates + text + tools  ->  links -->
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6">
             <article class="card project-card">
-              <img class="card-img-top" src="../assets/img/project-1.svg" width="800" height="450"
-                   alt="[Describe the screenshot: e.g. dashboard with three summary panels]">
               <div class="card-body">
-                <h3 class="card-title">[Project one title]</h3>
-                <p class="meta">
-                  <time datetime="2026-06">Jun 2026</time> &ndash;
-                  <time datetime="2026-08">Aug 2026</time> &middot; [Company]
-                </p>
-                <p class="card-text">[What the project was, what my part was, and one result with a number if possible.]</p>
-                <!-- the tools are a list of keywords, so <ul> + .tag -->
-                <ul class="tag-list" aria-label="Tools used">
-                  <li class="tag">[Tool]</li>
-                  <li class="tag">[Tool]</li>
-                  <li class="tag">[Tool]</li>
-                </ul>
-              </div>
-              <div class="card-footer">
-                <ul class="link-row">
-                  <li>
-                    <!-- the hidden text makes each "Code" link unique for
-                         screen readers, otherwise there are six "Code"s -->
-                    <a class="btn btn-sm btn-line" href="https://github.com/brady0127">
-                      <i class="bi bi-github" aria-hidden="true"></i> Code<span class="visually-hidden"> of [Project one title] on GitHub</span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-md-6 col-lg-4">
-            <article class="card project-card">
-              <img class="card-img-top" src="../assets/img/project-2.svg" width="800" height="450"
-                   alt="[Describe the screenshot: e.g. report page with a text summary]">
-              <div class="card-body">
-                <h3 class="card-title">[Project two title]</h3>
+                <h3 class="card-title">Data Engineer Intern, Inspur</h3>
                 <p class="meta">
                   <time datetime="2025-06">Jun 2025</time> &ndash;
-                  <time datetime="2025-08">Aug 2025</time> &middot; [Company]
+                  <time datetime="2025-09">Sep 2025</time> &middot; Shandong, China
                 </p>
-                <p class="card-text">[What the project was, what my part was, and one result with a number if possible.]</p>
+                <p class="card-text">
+                  Cleaned and analysed more than 10 TB of digital media and e-commerce data,
+                  and helped train and test a sales forecasting model; my changes improved its
+                  prediction accuracy by 5%.
+                </p>
                 <ul class="tag-list" aria-label="Tools used">
-                  <li class="tag">[Tool]</li>
-                  <li class="tag">[Tool]</li>
-                </ul>
-              </div>
-              <div class="card-footer">
-                <ul class="link-row">
-                  <li>
-                    <a class="btn btn-sm btn-line" href="https://github.com/brady0127">
-                      <i class="bi bi-github" aria-hidden="true"></i> Code<span class="visually-hidden"> of [Project two title] on GitHub</span>
-                    </a>
-                  </li>
+                  <li class="tag">Python</li>
+                  <li class="tag">SQL</li>
+                  <li class="tag">Excel</li>
                 </ul>
               </div>
             </article>
           </div>
 
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6">
             <article class="card project-card">
-              <img class="card-img-top" src="../assets/img/project-3.svg" width="800" height="450"
-                   alt="[Describe the screenshot: e.g. chart showing how the data is split]">
               <div class="card-body">
-                <h3 class="card-title">[Project three title]</h3>
+                <h3 class="card-title">Big Data Engineer Intern, Beijing Computing Center</h3>
                 <p class="meta">
-                  <time datetime="2025-01">Jan 2025</time> &ndash;
-                  <time datetime="2025-04">Apr 2025</time> &middot; [Course or team]
+                  <time datetime="2024-07">Jul 2024</time> &ndash;
+                  <time datetime="2024-09">Sep 2024</time> &middot; Beijing, China
                 </p>
-                <p class="card-text">[What the project was, what my part was, and one result with a number if possible.]</p>
+                <p class="card-text">
+                  Built and tuned data pipelines for datasets over 10 TB and helped refine
+                  real-time ingestion, which cut data latency by 2 hours. Wrote up the
+                  findings in a 25-page research report.
+                </p>
                 <ul class="tag-list" aria-label="Tools used">
-                  <li class="tag">[Tool]</li>
-                  <li class="tag">[Tool]</li>
-                  <li class="tag">[Tool]</li>
+                  <li class="tag">Python</li>
+                  <li class="tag">Scala</li>
+                  <li class="tag">Hadoop</li>
+                  <li class="tag">Spark</li>
+                  <li class="tag">SQL</li>
                 </ul>
               </div>
-              <div class="card-footer">
-                <ul class="link-row">
-                  <li>
-                    <a class="btn btn-sm btn-line" href="https://github.com/brady0127">
-                      <i class="bi bi-github" aria-hidden="true"></i> Code<span class="visually-hidden"> of [Project three title] on GitHub</span>
-                    </a>
-                  </li>
+            </article>
+          </div>
+
+          <div class="col-md-6">
+            <article class="card project-card">
+              <div class="card-body">
+                <h3 class="card-title">Data Analyst Intern, Likai Numerical Control Technology</h3>
+                <p class="meta">
+                  <time datetime="2023-05">May 2023</time> &ndash;
+                  <time datetime="2023-07">Jul 2023</time> &middot; Shandong, China
+                </p>
+                <p class="card-text">
+                  Analysed over 5,000 records of machine usage and production output to find
+                  bottlenecks. The 30-page report that came out of it reduced process downtime
+                  by 10%.
+                </p>
+                <ul class="tag-list" aria-label="Tools used">
+                  <li class="tag">Python</li>
+                  <li class="tag">SQL</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6">
+            <article class="card project-card">
+              <div class="card-body">
+                <h3 class="card-title">Business Analysis Trainee, Meituan B&amp;B</h3>
+                <p class="meta">
+                  <time datetime="2022-04">Apr 2022</time> &ndash;
+                  <time datetime="2022-05">May 2022</time> &middot; Ningbo, China
+                </p>
+                <p class="card-text">
+                  Studied customer preferences and booking patterns in over 5,000 records from
+                  the online homestay market and wrote a 20-page report. Received the
+                  Outstanding Graduate Award of the programme.
+                </p>
+                <ul class="tag-list" aria-label="Tools used">
+                  <li class="tag">SQL</li>
+                  <li class="tag">Python</li>
                 </ul>
               </div>
             </article>
@@ -221,108 +218,97 @@
         </div>
       </div>
     </section>
-    <!-- ==================== Internship Projects End ==================== -->
+    <!-- ==================== Internships End ==================== -->
 
 
-    <!-- ==================== Personal Projects Start ==================== -->
-    <!-- Same grid and same card, so both groups look like one family. -->
+    <!-- ==================== Course and Personal Projects Start ==================== -->
+    <!-- Same card, but three per row on laptops (col-lg-4), so both
+         groups look like one family. -->
     <section class="section" aria-labelledby="personalTitle">
       <div class="container">
 
         <div class="section-head">
-          <h2 id="personalTitle">Personal projects</h2>
+          <h2 id="personalTitle">Course and personal projects</h2>
         </div>
 
         <div class="row g-4">
 
           <div class="col-md-6 col-lg-4">
             <article class="card project-card">
-              <img class="card-img-top" src="../assets/img/project-2.svg" width="800" height="450"
-                   alt="Layout sketch of this website with a picture on the left and text on the right">
+              <div class="card-body">
+                <h3 class="card-title">Credit Card Default Prediction</h3>
+                <p class="meta">
+                  <time datetime="2026-09">Sep 2026</time> &ndash;
+                  <time datetime="2026-12">Dec 2026</time> &middot; McGill, Data Mining course
+                </p>
+                <p class="card-text">
+                  Compared a decision tree and KNN on five nested feature sets to predict
+                  next-month default for 30,000 clients. Reached 82% accuracy with only 6 of
+                  the 23 variables.
+                </p>
+                <ul class="tag-list" aria-label="Tools used">
+                  <li class="tag">Python</li>
+                  <li class="tag">pandas</li>
+                  <li class="tag">scikit-learn</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card project-card">
+              <div class="card-body">
+                <h3 class="card-title">Geographic Information Retrieval and Mapping</h3>
+                <p class="meta">
+                  <time datetime="2023-09">Sep 2023</time> &ndash;
+                  <time datetime="2024-05">May 2024</time> &middot; Glasgow, team project for Thales UK
+                </p>
+                <p class="card-text">
+                  Merged more than 2,000 geographic data files into one collection and built
+                  an interactive map for finding them. The project was graded in the top 15%
+                  of the course.
+                </p>
+                <ul class="tag-list" aria-label="Tools used">
+                  <li class="tag">Python</li>
+                  <li class="tag">SQL</li>
+                  <li class="tag">OpenLayers</li>
+                  <li class="tag">Vercel</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card project-card">
               <div class="card-body">
                 <h3 class="card-title">This website</h3>
-                <p class="meta"><time datetime="2026-12">Dec 2026</time> &middot; INFS 634 final project</p>
-                <p class="card-text">My personal CV website: six pages written by hand in HTML and CSS with Bootstrap, hosted on GitHub Pages.</p>
+                <p class="meta">
+                  <time datetime="2026-10">Oct 2026</time> &ndash;
+                  <time datetime="2026-12">Dec 2026</time> &middot; McGill, INFS 634
+                </p>
+                <p class="card-text">
+                  The site you are looking at: six pages written by hand, with a light and a
+                  dark theme, and no framework or build step.
+                </p>
                 <ul class="tag-list" aria-label="Tools used">
                   <li class="tag">HTML</li>
                   <li class="tag">CSS</li>
                   <li class="tag">Bootstrap</li>
+                  <li class="tag">JavaScript</li>
                 </ul>
               </div>
               <div class="card-footer">
-                <ul class="link-row">
-                  <li>
-                    <a class="btn btn-sm btn-line" href="https://github.com/brady0127/brady0127.github.io">
-                      <i class="bi bi-github" aria-hidden="true"></i> Code<span class="visually-hidden"> of this website on GitHub</span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-md-6 col-lg-4">
-            <article class="card project-card">
-              <img class="card-img-top" src="../assets/img/project-3.svg" width="800" height="450"
-                   alt="[Describe the screenshot: e.g. ring chart next to a short legend]">
-              <div class="card-body">
-                <h3 class="card-title">[Project five title]</h3>
-                <p class="meta"><time datetime="2026-02">Feb 2026</time> &middot; Solo project</p>
-                <p class="card-text">[Why I built it, what it does, and what I learned from it.]</p>
-                <ul class="tag-list" aria-label="Tools used">
-                  <li class="tag">[Tool]</li>
-                  <li class="tag">[Tool]</li>
-                </ul>
-              </div>
-              <div class="card-footer">
-                <ul class="link-row">
-                  <li>
-                    <a class="btn btn-sm btn-line" href="https://github.com/brady0127">
-                      <i class="bi bi-github" aria-hidden="true"></i> Code<span class="visually-hidden"> of [Project five title] on GitHub</span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-md-6 col-lg-4">
-            <article class="card project-card">
-              <img class="card-img-top" src="../assets/img/project-1.svg" width="800" height="450"
-                   alt="[Describe the screenshot: e.g. home screen with three tiles]">
-              <div class="card-body">
-                <h3 class="card-title">[Project six title]</h3>
-                <p class="meta"><time datetime="2025-10">Oct 2025</time> &middot; Solo project</p>
-                <p class="card-text">[Why I built it, what it does, and what I learned from it.]</p>
-                <ul class="tag-list" aria-label="Tools used">
-                  <li class="tag">[Tool]</li>
-                  <li class="tag">[Tool]</li>
-                  <li class="tag">[Tool]</li>
-                </ul>
-              </div>
-              <div class="card-footer">
-                <ul class="link-row">
-                  <li>
-                    <a class="btn btn-sm btn-line" href="https://github.com/brady0127">
-                      <i class="bi bi-github" aria-hidden="true"></i> Code<span class="visually-hidden"> of [Project six title] on GitHub</span>
-                    </a>
-                  </li>
-                </ul>
+                <a class="btn btn-sm btn-line" href="https://github.com/brady0127/brady0127.github.io">
+                  <i class="bi bi-github" aria-hidden="true"></i> Code<span class="visually-hidden"> of This website on GitHub</span>
+                </a>
               </div>
             </article>
           </div>
 
         </div>
-
-        <!-- everything else lives on GitHub -->
-        <p class="mt-5 mb-0">
-          More small experiments are on
-          <a href="https://github.com/brady0127">my GitHub profile</a>.
-        </p>
-
       </div>
     </section>
-    <!-- ==================== Personal Projects End ==================== -->
+    <!-- ==================== Course and Personal Projects End ==================== -->
 
   </main>
 
@@ -336,12 +322,10 @@
         <!-- the year is filled in by assets/js/main.js -->
         <p>&copy; <span id="year">2026</span> Bin Zhang &middot; Montr&eacute;al, Canada</p>
 
-        <!-- TODO: same links as on the home page, keep them in sync -->
+        <!-- same links as on the home page, keep them in sync -->
         <ul class="footer-links">
-          <li><a href="mailto:your.email@example.com">Email</a></li>
+          <li><a href="mailto:brady.binzhang@gmail.com">Email</a></li>
           <li><a href="https://github.com/brady0127">GitHub</a></li>
-          <li><a href="https://scholar.google.com/">Google Scholar</a></li>
-          <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
         </ul>
       </div>
       <p class="footer-note">Be the glitch in their system.</p>

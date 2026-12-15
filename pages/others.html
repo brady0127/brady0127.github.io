@@ -102,8 +102,8 @@
       <div class="container">
         <h1>Others</h1>
         <p class="lead-text">
-          The parts of my life that do not fit on a CV: the city I live in,
-          what I do on weekends, and how to get in touch.
+          The parts of my life that do not fit on a CV: where I live, the
+          cities I have been to, and how to get in touch.
         </p>
       </div>
     </div>
@@ -122,7 +122,7 @@
 
         <div class="section-head">
           <h2 id="lifeTitle">Life in Montr&eacute;al</h2>
-          <p>[One or two sentences about living and studying in this city.]</p>
+          <p>Home since September 2025, when I moved here for my master's at McGill.</p>
         </div>
 
         <div class="carousel slide life-carousel" id="lifeCarousel" aria-label="Photos of daily life">
@@ -237,14 +237,15 @@
     <!-- ==================== Hobbies End ==================== -->
 
 
-    <!-- ==================== City Start ==================== -->
+    <!-- ==================== Cities Start ==================== -->
     <!-- Table on the left (7 columns), map on the right (5 columns).
-         A table fits here because every place has the same three facts. -->
+         A table fits here because every city has the same three facts.
+         To add a city: copy one <tr> and keep the list grouped by country. -->
     <section class="section" aria-labelledby="cityTitle">
       <div class="container">
 
         <div class="section-head">
-          <h2 id="cityTitle">Places I keep going back to</h2>
+          <h2 id="cityTitle">Cities I have been to</h2>
         </div>
 
         <div class="row g-4 g-lg-5">
@@ -254,36 +255,41 @@
                  phone instead of breaking the page width -->
             <div class="table-responsive">
               <table class="table site-table">
-                <caption>My favourite places in Montr&eacute;al and what I do there</caption>
+                <caption>Places I have lived in, studied in or visited, by country</caption>
                 <thead>
                   <tr>
                     <!-- scope tells screen readers what each header labels -->
-                    <th scope="col">Place</th>
-                    <th scope="col">Area</th>
-                    <th scope="col">Why I go</th>
+                    <th scope="col">City</th>
+                    <th scope="col">Country</th>
+                    <th scope="col">What took me there</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <!-- TODO: my real list of places -->
+                  <!-- TODO: add the other cities I have travelled to -->
                   <tr>
-                    <th scope="row">[Place one]</th>
-                    <td>[Neighbourhood]</td>
-                    <td>[Reason in a few words]</td>
+                    <th scope="row">Montr&eacute;al</th>
+                    <td>Canada</td>
+                    <td>Master's at McGill, since 2025</td>
                   </tr>
                   <tr>
-                    <th scope="row">[Place two]</th>
-                    <td>[Neighbourhood]</td>
-                    <td>[Reason in a few words]</td>
+                    <th scope="row">Glasgow</th>
+                    <td>United Kingdom</td>
+                    <td>Exchange year, 2023 &ndash; 2024</td>
                   </tr>
                   <tr>
-                    <th scope="row">[Place three]</th>
-                    <td>[Neighbourhood]</td>
-                    <td>[Reason in a few words]</td>
+                    <th scope="row">Edinburgh</th>
+                    <td>United Kingdom</td>
+                    <td>A trip during my year in Scotland</td>
                   </tr>
                   <tr>
-                    <th scope="row">[Place four]</th>
-                    <td>[Neighbourhood]</td>
-                    <td>[Reason in a few words]</td>
+                    <th scope="row">Ningbo</th>
+                    <td>China</td>
+                    <td>Undergraduate degree, 2021 &ndash; 2025</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Beijing</th>
+                    <td>China</td>
+                    <td>Internship and a summer school</td>
                   </tr>
                 </tbody>
               </table>
@@ -291,19 +297,26 @@
           </div>
 
           <div class="col-lg-5">
-            <!-- Embedded OpenStreetMap, centred on downtown Montreal.
-                 The link below is the text alternative to the map. -->
-            <iframe class="map-frame" title="Map of downtown Montreal" loading="lazy"
-                    src="https://www.openstreetmap.org/export/embed.html?bbox=-73.62%2C45.48%2C-73.54%2C45.53&amp;layer=mapnik"></iframe>
+            <!-- Embedded OpenStreetMap, zoomed out far enough to show
+                 Canada, Europe and China together. The frame is a little
+                 taller than its box (.map-crop cuts off the overflow), which
+                 hides the crowded strip of small print at its bottom edge.
+                 The licence still asks for a credit, so I give it once, in
+                 the line under the map. -->
+            <div class="map-crop">
+              <iframe class="map-frame" title="World map" loading="lazy"
+                      src="https://www.openstreetmap.org/export/embed.html?bbox=-140%2C-10%2C160%2C72&amp;layer=mapnik"></iframe>
+            </div>
             <p class="meta mt-2 mb-0">
-              <a href="https://www.openstreetmap.org/#map=13/45.5050/-73.5800">Open the map of Montr&eacute;al on OpenStreetMap</a>
+              Map &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &middot;
+              <a href="https://www.openstreetmap.org/#map=2/35.0/10.0">Open a larger map</a>
             </p>
           </div>
 
         </div>
       </div>
     </section>
-    <!-- ==================== City End ==================== -->
+    <!-- ==================== Cities End ==================== -->
 
 
     <!-- ==================== Contact Start ==================== -->
@@ -322,10 +335,10 @@
                 program with the message filled in.
               </p>
             </div>
-            <!-- TODO: put my real address here (and in data-mailto below) -->
+            <!-- the same address is in data-mailto on the form -->
             <p>
               Or write to me directly:<br>
-              <a href="mailto:your.email@example.com">your.email@example.com</a>
+              <a href="mailto:brady.binzhang@gmail.com">brady.binzhang@gmail.com</a>
             </p>
           </div>
 
@@ -335,15 +348,15 @@
                    so clicking the label focuses the field and screen readers
                    read the right name.
                  - "required" and type="email" let the browser validate.
-                 - novalidate turns off the browser's default bubbles; block 7
+                 - novalidate turns off the browser's default bubbles; block 6
                    of main.js runs the same check and shows Bootstrap's
                    messages (.invalid-feedback) instead.
                  - GitHub Pages has no server to receive a POST, so main.js
                    turns the fields into a mailto: link. action is the
                    fallback if JavaScript is switched off. -->
             <form class="contact-form" id="contactForm" novalidate
-                  action="mailto:your.email@example.com" method="post" enctype="text/plain"
-                  data-mailto="your.email@example.com">
+                  action="mailto:brady.binzhang@gmail.com" method="post" enctype="text/plain"
+                  data-mailto="brady.binzhang@gmail.com">
 
               <div class="row g-3">
                 <div class="col-md-6">
@@ -405,12 +418,10 @@
         <!-- the year is filled in by assets/js/main.js -->
         <p>&copy; <span id="year">2026</span> Bin Zhang &middot; Montr&eacute;al, Canada</p>
 
-        <!-- TODO: same links as on the home page, keep them in sync -->
+        <!-- same links as on the home page, keep them in sync -->
         <ul class="footer-links">
-          <li><a href="mailto:your.email@example.com">Email</a></li>
+          <li><a href="mailto:brady.binzhang@gmail.com">Email</a></li>
           <li><a href="https://github.com/brady0127">GitHub</a></li>
-          <li><a href="https://scholar.google.com/">Google Scholar</a></li>
-          <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
         </ul>
       </div>
       <p class="footer-note">Be the glitch in their system.</p>

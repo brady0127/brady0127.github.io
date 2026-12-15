@@ -515,8 +515,8 @@ main { padding-bottom: 4rem; }
 }
 
 /* --- Paper entry ------------------------------------------------------------
-   Used on the home page (selected papers) and on the Research page, so a
-   paper looks the same wherever it appears: figure left, text right. */
+   Used on the home page and on the Research page, so a research project
+   looks the same wherever it appears: title, where + when, short text. */
 .pub-list {
   margin: 0;
   padding: 0;
@@ -526,19 +526,11 @@ main { padding-bottom: 4rem; }
 .pub { margin-bottom: 1.75rem; }
 .pub:last-child { margin-bottom: 0; }
 
-.pub-thumb {
-  width: 100%;
-  border: 1px solid var(--site-border);
-  border-radius: var(--site-radius);
-}
-
 .pub-title {
   margin-bottom: 0.2rem;
   font-size: 1.125rem;
   line-height: 1.35;
 }
-
-.pub-authors { margin-bottom: 0.1rem; }
 
 .pub-meta {
   display: flex;
@@ -562,18 +554,8 @@ main { padding-bottom: 4rem; }
 .intro { padding-top: 3.25rem; }
 
 .intro-photo {
-  margin: 0;
-}
-
-.intro-photo img {
   width: 100%;
   border-radius: var(--site-radius);
-}
-
-.intro-photo figcaption {
-  margin-top: 0.5rem;
-  font-size: var(--site-text-small);
-  color: var(--site-muted);
 }
 
 .intro h1 { margin-bottom: 0.3rem; }
@@ -754,7 +736,7 @@ main { padding-bottom: 4rem; }
 
 /* ==========================================================================
    9. RESEARCH PAGE
-   (the paper entry itself is in block 6, it is shared with the home page)
+   (the project entry itself is in block 6, it is shared with the home page)
    ========================================================================== */
 
 /* Filter buttons above the list (All / Conference / Journal / Preprint) */
@@ -796,17 +778,9 @@ main { padding-bottom: 4rem; }
   color: var(--site-muted);
 }
 
-/* <details> blocks that open the abstract / BibTeX without leaving the page.
-   They sit next to each other while closed and take the full width once
-   they are opened. */
-.pub-extra {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.25rem;
-  margin-top: 0.5rem;
-}
-
-.pub-details[open] { flex-basis: 100%; }
+/* <details> block that opens the longer description of a project without
+   leaving the page */
+.pub-details { margin-bottom: 0.6rem; }
 
 .pub-details summary {
   font-size: var(--site-text-small);
@@ -816,34 +790,17 @@ main { padding-bottom: 4rem; }
 
 .pub-details summary:hover { color: var(--site-link-hover); }
 
-.pub-details p {
-  margin-top: 0.4rem;
-  margin-bottom: 0.5rem;
+.pub-details ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
 }
 
-.bibtex {
-  margin-top: 0.4rem;
-  margin-bottom: 0.5rem;
-  padding: 0.75rem 1rem;
-  font-family: var(--site-font-mono);
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--site-ink);
-  white-space: pre-wrap;   /* wrap long lines instead of a sideways scroll */
-  background-color: var(--site-surface);
-  border: 1px solid var(--site-border);
-  border-radius: var(--site-radius);
-}
 
 
 /* ==========================================================================
    10. PROJECTS PAGE
    ========================================================================== */
 .project-card { height: 100%; }
-
-.project-card .card-img-top {
-  border-bottom: 1px solid var(--site-border);
-}
 
 .project-card .card-title {
   margin-bottom: 0.15rem;
@@ -1064,12 +1021,22 @@ main { padding-bottom: 4rem; }
   color: var(--site-ink);
 }
 
+/* The box that the map is seen through. It is 3.5rem shorter than the
+   iframe inside it and hides what sticks out, so the strip of small print
+   at the bottom edge of the embedded map is not shown. The credit that
+   the map licence asks for is written once under the map instead. */
+.map-crop {
+  height: 22rem;
+  overflow: hidden;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+}
+
 .map-frame {
   display: block;
   width: 100%;
-  height: 22rem;
-  border: 1px solid var(--site-border);
-  border-radius: var(--site-radius);
+  height: calc(100% + 3.5rem);
+  border: 0;
 }
 
 /* Contact form */
@@ -1175,7 +1142,7 @@ body,
   }
 
   .cv-frame { height: 30rem; }
-  .map-frame { height: 17rem; }
+  .map-crop { height: 17rem; }
 
   /* captions under the photo instead of on top of it, there is no room */
   .life-carousel .carousel-caption {
